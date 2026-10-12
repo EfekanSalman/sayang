@@ -5,13 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title data-i18n="garden.title">Aşk Bahçemiz – 🪴</title>
-    <link rel="stylesheet" href="styles.css">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
     <style>
-        body {
-            background: linear-gradient(to bottom, #ecfdf5, #d1fae5);
-            min-height: 100vh;
-            color: #064e3b;
-        }
 
         .garden-scene {
             position: relative;
@@ -21,7 +19,12 @@
             align-items: flex-end;
             justify-content: center;
             padding-bottom: 50px;
-            background: url('https://www.transparenttextures.com/patterns/pinstriped-suit.png');
+            background: var(--sky);
+            border-radius: 26px;
+            border: 1px solid var(--card-border);
+            overflow: hidden;
+            isolation: isolate;
+            box-shadow: var(--shadow);
         }
 
         /* Pot */
@@ -158,10 +161,12 @@
 
         /* Growth Info */
         .info-card {
-            background: white;
-            padding: 20px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            background: linear-gradient(180deg, rgba(255, 246, 236, 0.1), rgba(255, 246, 236, 0.05));
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+            padding: 22px;
+            border-radius: 22px;
+            box-shadow: var(--shadow);
             text-align: center;
             max-width: 400px;
             margin: 20px auto;
@@ -173,7 +178,9 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            background: white;
+            background: var(--bg-2);
+            border: 1px solid var(--gold);
+            color: var(--text);
             padding: 30px;
             border-radius: 24px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
@@ -196,8 +203,8 @@
         }
 
         .btn-water {
-            background: #10b981;
-            color: white;
+            background: linear-gradient(135deg, #ffd08a, #ff8fa3);
+            color: #2b0f2a;
             border: none;
             padding: 12px 30px;
             border-radius: 50px;
@@ -209,14 +216,15 @@
         }
 
         .btn-water:disabled {
-            background: #ccc;
+            background: rgba(255, 255, 255, 0.14);
+            color: var(--muted);
             cursor: not-allowed;
         }
 
         .progress-bar {
             width: 100%;
             height: 10px;
-            background: #f1f5f9;
+            background: rgba(255, 255, 255, 0.1);
             border-radius: 5px;
             margin: 15px 0;
             overflow: hidden;
@@ -225,25 +233,18 @@
         #progress-fill {
             width: 0%;
             height: 100%;
-            background: #10b981;
+            background: linear-gradient(90deg, var(--gold), var(--primary));
             transition: width 1s;
         }
     </style>
 </head>
 
 <body>
-    <header class="site-header">
-        <div class="container">
-            <div class="brand"><span class="logo">🪴</span><span data-i18n="garden.title">Aşk Bahçemiz</span></div>
-            <nav>
-                <a href="index.html">🏠 <span data-i18n="nav.home">Beranda</span></a>
-                <a href="reasons.html">🏺 <span data-i18n="reasonsJar.title">Aşk Kavanozu</span></a>
-            </nav>
-        </div>
-    </header>
+    <header class="site-header" data-site-header></header>
 
     <main class="container">
         <div class="garden-scene">
+            <div class="skyline-wrap" data-skyline style="z-index:0;height:80%"></div>
             <div class="plant" id="plant">
                 <div class="flower-head" id="flower-head">
                     <div class="petal-garden" style="transform: rotate(0deg)"></div>
@@ -276,7 +277,7 @@
             </div>
             <p id="level-text">Seviye: 0/10</p>
             <button class="btn-water" id="water-btn" onclick="waterPlant()" data-i18n="garden.waterBtn">Sula 💧</button>
-            <p id="status-msg" style="margin-top: 10px; font-size: 0.9rem; color: #64748b;"></p>
+            <p id="status-msg" style="margin-top: 10px; font-size: 0.9rem; color: var(--muted);"></p>
         </div>
     </main>
 
@@ -289,6 +290,9 @@
     </div>
 
     <script src="translations.js"></script>
+  <script src="translations-ist.js"></script>
+  <script src="site-config.js"></script>
+  <script src="site.js"></script>
     <script src="i18n.js"></script>
     <script>
         let level = parseInt(localStorage.getItem('garden_level')) || 0;

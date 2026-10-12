@@ -48,8 +48,8 @@
             opacity: 1;
         }
         .wish-content {
-            background: #1e293b;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #1d1440;
+            border: 1px solid rgba(246, 193, 119, 0.35);
             border-radius: 20px;
             padding: 30px;
             width: 100%;
@@ -63,12 +63,12 @@
             padding: 12px;
             margin: 20px 0;
             border-radius: 10px;
-            border: 1px solid #334155;
-            background: #0f172a;
+            border: 1px solid rgba(246, 193, 119, 0.4);
+            background: #140f2b;
             color: white;
         }
         .wish-btn {
-            background: #e11d48;
+            background: linear-gradient(135deg, #ffd08a, #ff8fa3); color: #2b0f2a !important;
             color: white;
             border: none;
             padding: 12px 24px;

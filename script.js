@@ -1,7 +1,9 @@
 // Envelope click + gentle pulse on hover
 const envelope = document.getElementById("envelope");
 if (envelope) {
-  envelope.addEventListener("click", () => {
+  envelope.addEventListener("click", (e) => {
+    // Açıkken mektubun üstüne tıklamak (okurken, metin seçerken) zarfı kapatmasın
+    if (envelope.classList.contains("open") && e.target.closest(".letter")) return;
     envelope.classList.toggle("open");
   });
 }
@@ -57,91 +59,129 @@ if (canvas) {
 // Leaflet Map Logic
 const mapContainer = document.getElementById('map');
 if (mapContainer && typeof L !== 'undefined') {
-  // Istanbul coordinates: 41.0082, 28.9784
-  // Palu coordinates: -0.9003, 119.8781
+  // İstanbul: 41.0082, 28.9784  ·  Palu: -0.9003, 119.8781
   const istanbul = [41.0082, 28.9784];
   const palu = [-0.9003, 119.8781];
 
+  const mapText = (key) => {
+    const lang = window.currentLang || localStorage.getItem('lang') || 'id';
+    const dict = window.translations && window.translations[lang];
+    return (dict && dict.map && dict.map[key]) || '';
+  };
+
   const map = L.map('map', {
-    center: [20, 80],
-    zoom: 3,
     zoomControl: false,
-    attributionControl: false
+    attributionControl: false,
+    minZoom: 2,
+    scrollWheelZoom: false
   });
+  map.fitBounds([palu, istanbul], { padding: [60, 60] });
 
-  // Dark Matter Tiles
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap &copy; CartoDB',
-    subdomains: 'abcd',
-    maxZoom: 19
-  }).addTo(map);
+  // Koyu harita. CARTO artık API anahtarı istiyor ("API KEY REQUIRED" karosu döndürüyor),
+  // bu yüzden anahtarsız çalışan Esri koyu gri taban harita kullanılıyor.
+  // Esri ulaşılamazsa OpenStreetMap'e düşer ve CSS ile koyulaştırılır.
+  const esri = L.tileLayer(
+    'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+    {
+      attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, FAO, NOAA, USGS | &copy; OpenStreetMap contributors',
+      maxZoom: 16
+    }
+  ).addTo(map);
 
+  let fellBack = false;
+  let tileErrors = 0;
+  esri.on('tileerror', () => {
+    if (fellBack || ++tileErrors < 3) return;
+    fellBack = true;
+    map.removeLayer(esri);
+    mapContainer.classList.add('osm-dark');
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19
+    }).addTo(map);
+  });
+  L.control.attribution({ position: 'bottomleft', prefix: false }).addTo(map);
   L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-  // Custom Icons
-  const createIcon = (emoji) => L.divIcon({
+  // Büyük daire yayı (düz çizgi yerine gerçek uçuş rotası)
+  function greatCircle(a, b, n) {
+    const rad = Math.PI / 180, deg = 180 / Math.PI;
+    const lat1 = a[0] * rad, lon1 = a[1] * rad, lat2 = b[0] * rad, lon2 = b[1] * rad;
+    const d = 2 * Math.asin(Math.sqrt(
+      Math.pow(Math.sin((lat2 - lat1) / 2), 2) +
+      Math.cos(lat1) * Math.cos(lat2) * Math.pow(Math.sin((lon2 - lon1) / 2), 2)));
+    const pts = [];
+    for (let i = 0; i <= n; i++) {
+      const f = i / n;
+      const A = Math.sin((1 - f) * d) / Math.sin(d), B = Math.sin(f * d) / Math.sin(d);
+      const x = A * Math.cos(lat1) * Math.cos(lon1) + B * Math.cos(lat2) * Math.cos(lon2);
+      const y = A * Math.cos(lat1) * Math.sin(lon1) + B * Math.cos(lat2) * Math.sin(lon2);
+      const z = A * Math.sin(lat1) + B * Math.sin(lat2);
+      pts.push([Math.atan2(z, Math.sqrt(x * x + y * y)) * deg, Math.atan2(y, x) * deg]);
+    }
+    return pts;
+  }
+
+  // Palu → İstanbul: gelen sensin
+  const arc = greatCircle(palu, istanbul, 120);
+  L.polyline(arc, { color: '#f0517a', weight: 9, opacity: 0.14, lineCap: 'round' }).addTo(map);
+  L.polyline(arc, { color: '#f6c177', weight: 2.5, opacity: 0.95, dashArray: '2 9', lineCap: 'round' }).addTo(map);
+
+  // Şehir işaretleri
+  const pin = (emoji) => L.divIcon({
     className: 'custom-marker',
-    html: `<div>${emoji}</div>`,
+    html: '<div><span>' + emoji + '</span></div>',
+    iconSize: [38, 38],
+    iconAnchor: [19, 40]
+  });
+
+  const markerIstanbul = L.marker(istanbul, { icon: pin('🕌') }).addTo(map);
+  const markerPalu = L.marker(palu, { icon: pin('🌴') }).addTo(map);
+  const tip = { permanent: true, direction: 'bottom', offset: [0, 8], className: 'city-label' };
+  markerIstanbul.bindTooltip(mapText('istanbul'), tip);
+  markerPalu.bindTooltip(mapText('palu'), tip);
+  markerIstanbul.bindPopup('<b>' + mapText('istanbul') + '</b><br>' + mapText('tipIstanbul'));
+  markerPalu.bindPopup('<b>' + mapText('palu') + '</b><br>' + mapText('tipPalu'));
+
+  document.addEventListener('langchange', () => {
+    markerIstanbul.setTooltipContent(mapText('istanbul'));
+    markerPalu.setTooltipContent(mapText('palu'));
+    markerIstanbul.setPopupContent('<b>' + mapText('istanbul') + '</b><br>' + mapText('tipIstanbul'));
+    markerPalu.setPopupContent('<b>' + mapText('palu') + '</b><br>' + mapText('tipPalu'));
+  });
+
+  // Kağıt uçak: Palu'dan İstanbul'a, rotayı izleyerek
+  const planeIcon = L.divIcon({
+    className: 'plane-icon',
+    html: '<svg viewBox="0 0 24 24" width="30" height="30" style="display:block"><path fill="#ffe3b0" stroke="#7a2a4a" stroke-width="1" stroke-linejoin="round" d="M2 3L22 12L2 21L6 12Z"/></svg>',
     iconSize: [30, 30],
     iconAnchor: [15, 15]
   });
+  const planeMarker = L.marker(arc[0], { icon: planeIcon, zIndexOffset: 1000, interactive: false }).addTo(map);
 
-  const markerIstanbul = L.marker(istanbul, { icon: createIcon('🕌') }).addTo(map);
-  const markerPalu = L.marker(palu, { icon: createIcon('🏝️') }).addTo(map);
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TRIP = 15000, PAUSE = 1800;
+  const start = performance.now();
 
-  // Bind Popups with translated text (will be updated by i18n logic if needed, but let's set initial)
-  // We can use a small helper or just set them. script.js runs after translations.js so we can try.
-  // Warning: race condition if i18n runs after. But i18n.js updates DOM, doesn't return strings.
-  // Let's rely on basic text or the text update function.
-  markerIstanbul.bindPopup("<b>Istanbul</b><br>Turkiye").openPopup();
-  markerPalu.bindPopup("<b>Palu</b><br>Indonesia");
-
-  // Flight Path (Geodesic-like curve is hard without plugins, straight line for now or simple arc points)
-  // Simple Polyline
-  const flightPath = L.polyline([istanbul, palu], {
-    color: '#f472b6',
-    weight: 2,
-    opacity: 0.6,
-    dashArray: '5, 10',
-    lineCap: 'round'
-  }).addTo(map);
-
-  // Plane Animation
-  const planeIcon = L.divIcon({
-    className: 'plane-icon',
-    html: '✈️',
-    iconSize: [24, 24],
-    iconAnchor: [12, 12]
-  });
-  const planeMarker = L.marker(istanbul, { icon: planeIcon, zIndexOffset: 1000 }).addTo(map);
-
-  // Animate plane along the line
-  let pos = 0;
-  function animatePlane() {
-    pos += 0.005;
-    if (pos > 1) pos = 0;
-
-    // Lerp between lat/lng
-    const lat = istanbul[0] + (palu[0] - istanbul[0]) * pos;
-    const lng = istanbul[1] + (palu[1] - istanbul[1]) * pos;
-
+  function animatePlane(now) {
+    const t = ((now - start) % (TRIP + PAUSE)) / TRIP;
+    const p = reduce ? 0.5 : Math.min(1, t);
+    const pos = p * (arc.length - 1);
+    const i = Math.min(arc.length - 2, Math.floor(pos));
+    const k = pos - i;
+    const lat = arc[i][0] + (arc[i + 1][0] - arc[i][0]) * k;
+    const lng = arc[i][1] + (arc[i + 1][1] - arc[i][1]) * k;
     planeMarker.setLatLng([lat, lng]);
 
-    // Calculate rotation
-    // Simple atan2 for rotation (rough)
-    const dy = palu[0] - istanbul[0];
-    const dx = palu[1] - istanbul[1];
-    // This rotation computation is very rough for lat/lng but okay for a visual toy
-    // 90 deg offset usually needed for plane icon pointing up/right
-    // let angle = Math.atan2(dy, dx) * 180 / Math.PI; 
-    // plane element rotation
-    // const planeEl = planeMarker.getElement();
-    // if (planeEl) planeEl.firstChild.style.transform = `rotate(${angle}deg)`;
+    // Ekran koordinatında yönü bul
+    const a = map.latLngToLayerPoint(arc[i]), b = map.latLngToLayerPoint(arc[i + 1]);
+    const angle = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+    const el = planeMarker.getElement();
+    if (el && el.firstChild) el.firstChild.style.transform = 'rotate(' + angle + 'deg)';
 
-    requestAnimationFrame(animatePlane);
+    if (!reduce) requestAnimationFrame(animatePlane);
   }
-  animatePlane();
-
+  requestAnimationFrame(animatePlane);
 }
 
 /* Open When Letters Logic */

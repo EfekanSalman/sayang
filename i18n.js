@@ -5,10 +5,12 @@
 const validLangs = ['tr', 'en', 'id'];
 let currentLang = localStorage.getItem('lang') || 'id';
 if (!validLangs.includes(currentLang)) currentLang = 'id';
+window.currentLang = currentLang;
 
 function setLanguage(lang) {
     if (!validLangs.includes(lang)) return;
     currentLang = lang;
+    window.currentLang = lang;
     localStorage.setItem('lang', lang);
     updateContent();
     updateActiveLangButton();
@@ -39,6 +41,9 @@ function updateContent() {
         }
     });
 
+    document.documentElement.lang = currentLang;
+    document.dispatchEvent(new CustomEvent('langchange', { detail: currentLang }));
+
     // Specific dynamic updates if needed (e.g. document title)
     // We can add data-i18n-title to body or html usually, but here manually:
     // We might want to update titles for pages slightly different structure.
@@ -60,7 +65,7 @@ function updateActiveLangButton() {
 function initLanguage() {
     // Inject language switcher into header if it exists
     const headerContainer = document.querySelector('.site-header .container');
-    if (headerContainer) {
+    if (headerContainer && !headerContainer.querySelector('.lang-switcher')) {
         const switcher = document.createElement('div');
         switcher.className = 'lang-switcher';
         switcher.innerHTML = `
@@ -87,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Load Global Effects
     const snowScript = document.createElement('script');
-    snowScript.src = 'snow.js';
+    snowScript.src = 'petals.js';
     document.body.appendChild(snowScript);
 
     const wishScript = document.createElement('script');

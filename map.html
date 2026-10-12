@@ -5,6 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="map.title">Peta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
@@ -12,16 +15,7 @@
 </head>
 
 <body>
-  <header class="site-header">
-    <div class="container">
-      <div class="brand"><span class="logo">🌍</span><span data-i18n="map.brand">Peta</span></div>
-      <nav>
-        <a href="index.html">🏠 <span data-i18n="nav.home">Beranda</span></a>
-        <a href="letter.html">💌 <span data-i18n="nav.letter">Surat</span></a>
-        <a href="reasons.html">🏺 <span data-i18n="reasonsJar.title">Aşk Kavanozu</span></a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-header" data-site-header></header>
   <main class="container">
     <div class="card map-ui">
       <div class="map-header">
@@ -33,19 +27,18 @@
         <button class="control-btn" id="zoomOut">－</button>
       </div>
       <div class="compass"><span>U</span></div>
-      <div id="map" class="leaflet-map-container" style="height: 400px; border-radius: 12px;"></div>
+      <div id="map" class="leaflet-map-container" style="height: min(64vh, 540px); min-height: 340px;"></div>
       <div id="mapTip" class="map-tooltip"></div>
     </div>
   </main>
-  <footer class="site-footer">
-    <div class="container">
-      <small data-i18n="footer.location">Istanbul ⇄ Palu</small>
-    </div>
-  </footer>
+  <footer class="site-footer" data-site-footer></footer>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="script.js"></script>
   <script src="translations.js"></script>
+  <script src="translations-ist.js"></script>
+  <script src="site-config.js"></script>
+  <script src="site.js"></script>
   <script src="i18n.js"></script>
 </body>
 

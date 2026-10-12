@@ -5,23 +5,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="postcard.title">Pos & Surat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-  <header class="site-header">
-    <div class="container">
-      <div class="brand"><span class="logo">📮</span><span data-i18n="postcard.brand">Pos Digital</span></div>
-      <nav>
-        <a href="index.html">🏠 <span data-i18n="nav.home">Beranda</span></a>
-        <a href="letter.html">💌 <span data-i18n="nav.letter">Surat</span></a>
-        <a href="plans.html">📝 <span data-i18n="nav.plans">Rencana</span></a>
-        <a href="reasons.html">🏺 <span data-i18n="reasonsJar.title">Aşk Kavanozu</span></a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-header" data-site-header></header>
   <main class="container">
-    <section class="card">
+    <section class="card postcard">
       <div class="stamp" data-i18n="postcard.stamp">✉️</div>
       <div class="postcard-left">
         <div class="paper paper-dark ruled handwriting" style="padding:16px;">
@@ -46,13 +39,12 @@
       </div>
     </section>
   </main>
-  <footer class="site-footer">
-    <div class="container">
-      <small data-i18n="footer.sentWithLove">📮 Dikirim dengan cinta</small>
-    </div>
-  </footer>
+  <footer class="site-footer" data-site-footer></footer>
   <script src="script.js"></script>
   <script src="translations.js"></script>
+  <script src="translations-ist.js"></script>
+  <script src="site-config.js"></script>
+  <script src="site.js"></script>
   <script src="i18n.js"></script>
 </body>
 
