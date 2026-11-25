@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="ist.page.learn.title">Türkçe Öğreniyoruz</title>
+  <meta name="theme-color" content="#140f2b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="site-header" data-site-header></header>
+
+  <main class="container learn">
+    <div class="card learn-card">
+      <div class="learn-top">
+        <div class="learn-modes" role="tablist">
+          <button type="button" class="learn-mode active" role="tab" data-mode="cards" data-i18n="ist.learn.modes.cards"></button>
+          <button type="button" class="learn-mode" role="tab" data-mode="quiz" data-i18n="ist.learn.modes.quiz"></button>
+          <button type="button" class="learn-mode" role="tab" data-mode="letters" data-i18n="ist.learn.modes.letters"></button>
+        </div>
+        <div class="learn-ml-wrap">
+          <small data-i18n="ist.learn.meaningIn"></small>
+          <button type="button" class="learn-ml" data-ml="id">ID</button>
+          <button type="button" class="learn-ml" data-ml="en">EN</button>
+        </div>
+      </div>
+
+      <div class="learn-progress" aria-live="polite">
+        <div class="lp-bar"><span id="learn-progress-bar"></span></div>
+        <small id="learn-progress-text"></small>
+      </div>
+
+      <div class="learn-filters" id="learn-filters">
+        <button type="button" class="learn-cat active" data-cat="all" data-i18n="ist.learn.cats.all"></button>
+        <button type="button" class="learn-cat" data-cat="greet" data-i18n="ist.learn.cats.greet"></button>
+        <button type="button" class="learn-cat" data-cat="food" data-i18n="ist.learn.cats.food"></button>
+        <button type="button" class="learn-cat" data-cat="go" data-i18n="ist.learn.cats.go"></button>
+        <button type="button" class="learn-cat" data-cat="love" data-i18n="ist.learn.cats.love"></button>
+      </div>
+
+      <div id="learn-cards-wrap"><div id="learn-cards"></div></div>
+      <div id="learn-quiz" class="learn-quiz" hidden></div>
+      <div id="learn-letters" hidden>
+        <h2 class="letters-title" data-i18n="ist.learn.lettersTitle"></h2>
+        <p class="note" data-i18n="ist.learn.lettersNote"></p>
+        <div class="letters-grid" id="learn-letters-grid"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" data-site-footer></footer>
+
+  <script src="translations.js"></script>
+  <script src="translations-ist.js"></script>
+  <script src="site-config.js"></script>
+  <script src="site.js"></script>
+  <script src="turkce.js"></script>
+  <script src="i18n.js"></script>
+</body>
+
+</html>

@@ -12,7 +12,7 @@ if (envelope) {
 const canvas = document.getElementById("gameCanvas");
 if (canvas) {
   const ctx = canvas.getContext("2d");
-  let cat = { x: 50, y: 200, speed: 2 };
+  let cat = { x: 50, y: 200, speed: 16 };
   let hearts = [
     { x: 200, y: 100 }, { x: 420, y: 80 }, { x: 150, y: 260 }, { x: 320, y: 180 }
   ];
@@ -22,7 +22,8 @@ if (canvas) {
   let score = 0;
   let love = 0; // 0..100
 
-  function drawCat() { ctx.fillText("🐱", cat.x, cat.y); }
+  function clampCat() { cat.x = Math.max(10, Math.min(canvas.width - 30, cat.x)); cat.y = Math.max(25, Math.min(canvas.height - 5, cat.y)); }
+  function drawCat() { ctx.font = "24px serif"; ctx.fillText("🐱", cat.x, cat.y); }
   function drawHearts() { hearts.forEach(h => ctx.fillText("❤️", h.x, h.y)); }
   function drawLetters() { letters.forEach(l => ctx.fillText("💌", l.x, l.y)); }
 
@@ -47,21 +48,37 @@ if (canvas) {
   }
 
   document.addEventListener("keydown", e => {
+    if (e.key.indexOf("Arrow") === 0) e.preventDefault();
     if (e.key === "ArrowRight") cat.x += cat.speed;
     if (e.key === "ArrowLeft") cat.x -= cat.speed;
     if (e.key === "ArrowUp") cat.y -= cat.speed;
     if (e.key === "ArrowDown") cat.y += cat.speed;
+    clampCat();
     update();
   });
+
+  // Dokunma / tıklama: kedi dokunulan yere doğru koşar (telefonda da oynanır)
+  function moveToPointer(e) {
+    const r = canvas.getBoundingClientRect();
+    const pt = e.touches ? e.touches[0] : e;
+    cat.x = (pt.clientX - r.left) * (canvas.width / r.width);
+    cat.y = (pt.clientY - r.top) * (canvas.height / r.height);
+    clampCat();
+    update();
+    e.preventDefault();
+  }
+  canvas.addEventListener("pointerdown", moveToPointer);
+  canvas.addEventListener("pointermove", (e) => { if (e.buttons || e.pointerType === "touch") moveToPointer(e); });
+  canvas.style.touchAction = "none";
   update();
 }
 
 // Leaflet Map Logic
 const mapContainer = document.getElementById('map');
 if (mapContainer && typeof L !== 'undefined') {
-  // İstanbul: 41.0082, 28.9784  ·  Palu: -0.9003, 119.8781
+  // İstanbul: 41.0082, 28.9784  ·  Makassar: -5.1477, 119.4327
   const istanbul = [41.0082, 28.9784];
-  const palu = [-0.9003, 119.8781];
+  const palu = [-5.1477, 119.4327];
 
   const mapText = (key) => {
     const lang = window.currentLang || localStorage.getItem('lang') || 'id';
@@ -122,7 +139,7 @@ if (mapContainer && typeof L !== 'undefined') {
     return pts;
   }
 
-  // Palu → İstanbul: gelen sensin
+  // Makassar → İstanbul: gelen sensin
   const arc = greatCircle(palu, istanbul, 120);
   L.polyline(arc, { color: '#f0517a', weight: 9, opacity: 0.14, lineCap: 'round' }).addTo(map);
   L.polyline(arc, { color: '#f6c177', weight: 2.5, opacity: 0.95, dashArray: '2 9', lineCap: 'round' }).addTo(map);
@@ -150,7 +167,7 @@ if (mapContainer && typeof L !== 'undefined') {
     markerPalu.setPopupContent('<b>' + mapText('palu') + '</b><br>' + mapText('tipPalu'));
   });
 
-  // Kağıt uçak: Palu'dan İstanbul'a, rotayı izleyerek
+  // Kağıt uçak: Makassar'dan İstanbul'a, rotayı izleyerek
   const planeIcon = L.divIcon({
     className: 'plane-icon',
     html: '<svg viewBox="0 0 24 24" width="30" height="30" style="display:block"><path fill="#ffe3b0" stroke="#7a2a4a" stroke-width="1" stroke-linejoin="round" d="M2 3L22 12L2 21L6 12Z"/></svg>',
@@ -230,8 +247,13 @@ function openLetter(type) {
 }
 
 function closeLetterModal() {
-  document.getElementById('letter-modal-overlay').classList.remove('active');
+  const m = document.getElementById('letter-modal-overlay');
+  if (m) m.classList.remove('active');
 }
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLetterModal(); });
+document.addEventListener('click', (e) => {
+  if (e.target && e.target.id === 'letter-modal-overlay') closeLetterModal();
+});
 
 /* Moon Phase Logic */
 function getMoonPhase(date) {
@@ -342,8 +364,9 @@ document.querySelectorAll('.goal-leaf').forEach(leaf => {
     tooltipEl.style.opacity = '1'; /* helper if class toggle fails */
     tooltipEl.classList.add('active');
 
-    // Hide after 3 seconds
-    setTimeout(() => {
+    // Hide after 4 seconds (önceki zamanlayıcıyı iptal et, yoksa yeni ipucu erken kapanır)
+    clearTimeout(tooltipEl._hideT);
+    tooltipEl._hideT = setTimeout(() => {
       tooltipEl.classList.remove('active');
       tooltipEl.style.opacity = '0';
     }, 4000);

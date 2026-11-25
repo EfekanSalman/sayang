@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="ist.page.play.title">Sana Özel Oyunlar</title>
+  <meta name="theme-color" content="#140f2b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="site-header" data-site-header></header>
+
+  <main class="container play">
+    <div class="arc-groups" role="tablist">
+      <div class="arc-group">
+        <span class="arc-group-label" data-grp="shoot"></span>
+        <div class="arc-tabs">
+        <button type="button" class="arc-tab" role="tab" data-game="cannon"><span class="ico">💥</span><span>Boğaz Topçusu</span></button>
+        <button type="button" class="arc-tab" role="tab" data-game="arena"><span class="ico">🌙</span><span>Gece Bekçisi</span></button>
+        <button type="button" class="arc-tab" role="tab" data-game="gallery"><span class="ico">🎪</span><span>Poligon</span></button>
+        <button type="button" class="arc-tab" role="tab" data-game="shooter"><span class="ico">🎯</span><span>Mesafe Avı</span></button>
+        <button type="button" class="arc-tab" role="tab" data-game="deck"><span class="ico">🥯</span><span data-i18n="ist.play.tabs.deck"></span></button>
+        </div>
+      </div>
+      <div class="arc-group">
+        <span class="arc-group-label" data-grp="calm"></span>
+        <div class="arc-tabs">
+        <button type="button" class="arc-tab" role="tab" data-game="story"><span class="ico">🛬</span><span data-i18n="ist.play.tabs.story"></span></button>
+        <button type="button" class="arc-tab" role="tab" data-game="stars"><span class="ico">✨</span><span data-i18n="ist.play.tabs.stars"></span></button>
+        <button type="button" class="arc-tab" role="tab" data-game="lantern"><span class="ico">🏮</span><span data-i18n="ist.play.tabs.lantern"></span></button>
+        <button type="button" class="arc-tab" role="tab" data-game="ebru"><span class="ico">🎨</span><span data-i18n="ist.play.tabs.ebru"></span></button>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var L = { tr: { shoot: '🎯 Vurmalı', calm: '🌙 Sakin' }, id: { shoot: '🎯 Tembak-tembakan', calm: '🌙 Santai' }, en: { shoot: '🎯 Shooters', calm: '🌙 Chill' } };
+        function paint() { var l = L[localStorage.getItem('lang')] || L.id; [].forEach.call(document.querySelectorAll('[data-grp]'), function (e) { e.textContent = l[e.dataset.grp]; }); }
+        paint(); document.addEventListener('langchange', paint);
+      })();
+    </script>
+
+    <!-- Boğaz Topçusu: kule yıkma -->
+    <section class="arc-panel card" id="pl-cannon">
+      <div class="arc-hud">
+        <span><small id="cn-lbl-level"></small> <b id="cn-level">1</b></span>
+        <span><small id="cn-lbl-shots"></small> <b id="cn-shots"></b></span>
+        <span><small id="cn-lbl-stars"></small> <b id="cn-stars">–</b></span>
+        <span><small id="cn-lbl-wind"></small> <b id="cn-wind">–</b></span>
+      </div>
+      <div class="arc-stage">
+        <canvas id="cn-canvas" aria-label="Cannon"></canvas>
+        <div class="arc-overlay" id="cn-overlay">
+          <div class="ov-title"></div>
+          <div class="ov-sub"></div>
+          <button type="button" class="btn ov-btn"></button>
+        </div>
+      </div>
+      <div class="arc-controls">
+        <button type="button" class="btn btn-ghost sm" id="cn-prev"></button>
+        <button type="button" class="btn btn-ghost sm" id="cn-next"></button>
+        <button type="button" class="btn btn-ghost sm" id="cn-sound" aria-label="Sound">🔊</button>
+      </div>
+    </section>
+
+    <!-- Gece Bekçisi: arena -->
+    <section class="arc-panel card" id="pl-arena">
+      <div class="arc-hud">
+        <span><small id="ar-lbl-score"></small> <b id="ar-score">0</b></span>
+        <span><small id="ar-lbl-time"></small> <b id="ar-time">0:00</b></span>
+        <span><small id="ar-lbl-level"></small> <b id="ar-level">1</b></span>
+        <span><b id="ar-hp" class="lives"></b></span>
+        <span><small id="ar-lbl-best"></small> <b id="ar-best">0</b></span>
+      </div>
+      <div class="arc-stage">
+        <canvas id="ar-canvas" aria-label="Night Watch arena"></canvas>
+        <div class="arc-overlay" id="ar-overlay">
+          <div class="ov-title"></div>
+          <div class="ov-sub"></div>
+          <div class="ar-cards" id="ar-cards" hidden></div>
+          <button type="button" class="btn ov-btn"></button>
+        </div>
+      </div>
+      <div class="arc-controls">
+        <button type="button" class="btn btn-ghost sm" id="ar-sound" aria-label="Sound">🔊</button>
+      </div>
+    </section>
+
+    <!-- Panayır Poligonu -->
+    <section class="arc-panel card" id="pl-gallery">
+      <div class="arc-hud">
+        <span><small id="gl-lbl-score"></small> <b id="gl-score">0</b></span>
+        <span><small id="gl-lbl-time"></small> <b id="gl-time">60</b></span>
+        <span><small id="gl-lbl-combo"></small> <b id="gl-combo">–</b></span>
+        <span><small id="gl-lbl-best"></small> <b id="gl-best">0</b></span>
+      </div>
+      <div class="arc-stage">
+        <canvas id="gl-canvas" aria-label="Shooting gallery" style="cursor:none"></canvas>
+        <div class="arc-overlay" id="gl-overlay">
+          <div class="ov-title"></div>
+          <div class="ov-sub"></div>
+          <button type="button" class="btn ov-btn"></button>
+        </div>
+      </div>
+      <div class="arc-controls">
+        <button type="button" class="btn btn-ghost sm" id="gl-sound" aria-label="Sound">🔊</button>
+      </div>
+    </section>
+
+    <!-- Mesafe Avı: nişancı -->
+    <section class="arc-panel card" id="pl-shooter">
+      <div class="arc-hud">
+        <span><small id="sh-lbl-score"></small> <b id="sh-score">0</b></span>
+        <span><small id="sh-lbl-wave"></small> <b id="sh-wave">0</b></span>
+        <span><b id="sh-lives" class="lives"></b></span>
+        <span><small id="sh-lbl-best"></small> <b id="sh-best">0</b></span>
+        <span hidden><small id="sh-lbl-km"></small> <b id="sh-km"></b></span>
+      </div>
+      <div class="arc-stage" style="max-width:420px">
+        <canvas id="sh-canvas" aria-label="Distance Hunt"></canvas>
+        <div class="arc-overlay" id="sh-overlay">
+          <div class="ov-title"></div>
+          <div class="ov-sub"></div>
+          <button type="button" class="btn ov-btn"></button>
+        </div>
+      </div>
+      <div class="arc-controls">
+        <button type="button" class="btn btn-ghost sm" id="sh-sound" aria-label="Sound">🔊</button>
+      </div>
+    </section>
+
+    <!-- 0) Vapur güvertesi: martılara simit -->
+    <section class="arc-panel card" id="pl-deck">
+      <div class="arc-hud">
+        <span class="deck-war" hidden><small data-i18n="ist.play.deck.score"></small> <b id="deck-score">0</b></span>
+        <span class="deck-war" hidden><small data-i18n="ist.play.deck.waveHud"></small> <b id="deck-wave">0</b></span>
+        <span class="deck-war" hidden><small data-i18n="ist.play.deck.simit"></small> <b id="deck-simits" class="lives"></b></span>
+        <span class="deck-war" hidden><small data-i18n="ist.play.deck.best"></small> <b id="deck-best">0</b></span>
+        <span class="deck-calm" hidden><small data-i18n="ist.play.deck.love"></small> <b id="deck-love">0</b></span>
+        <span class="deck-calm" hidden><small data-i18n="ist.play.deck.caught"></small> <b id="deck-caught">0</b></span>
+      </div>
+      <div class="arc-stage deck-stage">
+        <canvas id="deck-canvas" width="800" height="500" aria-label="Ferry deck"></canvas>
+        <div class="arc-overlay" id="deck-overlay">
+          <div class="ov-title" id="deck-ov-title"></div>
+          <div class="ov-sub" id="deck-ov-sub"></div>
+          <div class="deck-modes">
+            <button type="button" class="deck-mode" data-mode="calm"><b data-i18n="ist.play.deck.calm"></b><small data-i18n="ist.play.deck.calmDesc"></small></button>
+            <button type="button" class="deck-mode war" data-mode="war"><b data-i18n="ist.play.deck.war"></b><small data-i18n="ist.play.deck.warDesc"></small></button>
+          </div>
+        </div>
+        <div class="deck-note" id="deck-note" hidden></div>
+      </div>
+      <p class="arc-how" id="deck-how"></p>
+      <div class="arc-controls">
+        <button type="button" class="btn btn-ghost sm" id="deck-sound" aria-label="Sound">🔊</button>
+        <button type="button" class="btn btn-ghost sm" id="deck-menu" data-i18n="ist.play.deck.menu"></button>
+      </div>
+    </section>
+
+    <!-- 1) Hikâye -->
+    <section class="arc-panel play-panel" id="pl-story">
+      <div class="story-stage bg-airport" id="story-stage">
+        <div class="stars" data-stars="45"></div>
+        <div class="story-icon" id="story-icon" aria-hidden="true">🛬</div>
+        <div class="skyline-wrap" data-skyline></div>
+        <div class="story-box">
+          <div class="story-text" id="story-text"></div>
+          <div class="story-choices" id="story-choices"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2) Yıldızlar -->
+    <section class="arc-panel card" id="pl-stars">
+      <div class="star-chips" id="stars-tabs"></div>
+      <div class="arc-stage stars-stage">
+        <canvas id="stars-canvas" width="800" height="520" aria-label="Constellations"></canvas>
+      </div>
+      <p class="stars-msg" id="stars-msg" aria-live="polite"></p>
+      <div class="arc-controls">
+        <small id="stars-progress"></small>
+        <button type="button" class="btn btn-ghost sm" id="stars-reset" data-i18n="ist.play.stars.reset"></button>
+      </div>
+    </section>
+
+    <!-- 3) Dilek feneri -->
+    <section class="arc-panel card" id="pl-lantern">
+      <div class="lantern-sky" id="lantern-sky">
+        <div class="stars" data-stars="60"></div>
+        <div class="skyline-wrap" data-skyline></div>
+        <div class="lantern-layer" id="lantern-layer"></div>
+      </div>
+      <form class="lantern-form" id="lantern-form" autocomplete="off">
+        <input type="text" id="lantern-input" maxlength="90" data-i18n="ist.play.lantern.placeholder" aria-label="Wish">
+        <button type="submit" class="btn" data-i18n="ist.play.lantern.release"></button>
+      </form>
+      <div class="arc-controls">
+        <small id="lantern-count"></small>
+        <small data-i18n="ist.play.lantern.tip"></small>
+      </div>
+    </section>
+
+    <!-- 4) Ebru -->
+    <section class="arc-panel card" id="pl-ebru">
+      <div class="arc-stage ebru-stage">
+        <canvas id="ebru-canvas" width="720" height="480" aria-label="Ebru"></canvas>
+      </div>
+      <div class="ebru-tools">
+        <div class="ebru-colors" id="ebru-colors"></div>
+        <label class="ebru-size"><span data-i18n="ist.play.ebru.size"></span>
+          <input type="range" id="ebru-size" min="18" max="64" value="34"></label>
+        <button type="button" class="btn btn-ghost sm" id="ebru-clear" data-i18n="ist.play.ebru.clear"></button>
+        <button type="button" class="btn sm" id="ebru-save" data-i18n="ist.play.ebru.save"></button>
+      </div>
+      <p class="arc-how" data-i18n="ist.play.ebru.hint"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-site-footer></footer>
+
+  <script src="translations.js"></script>
+  <script src="translations-ist.js"></script>
+  <script src="translations-play.js"></script>
+  <script src="site-config.js"></script>
+  <script src="site.js"></script>
+  <script src="deck.js"></script>
+  <script src="shooter.js"></script>
+  <script src="gallery.js"></script>
+  <script src="arena.js"></script>
+  <script src="cannon.js"></script>
+  <script src="story.js"></script>
+  <script src="stars.js"></script>
+  <script src="lantern.js"></script>
+  <script src="ebru.js"></script>
+  <script>
+    (function () {
+      var tabs = [].slice.call(document.querySelectorAll('.arc-tab'));
+      var names = tabs.map(function (b) { return b.dataset.game; });
+      function activate(n) {
+        tabs.forEach(function (b) {
+          var on = b.dataset.game === n;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        names.forEach(function (k) {
+          document.getElementById('pl-' + k).classList.toggle('active', k === n);
+        });
+        if (n !== 'deck' && window.istDeckPause) window.istDeckPause();
+        if (n !== 'shooter' && window.istShooterPause) window.istShooterPause();
+        if (n !== 'gallery' && window.istGalleryPause) window.istGalleryPause();
+        if (n !== 'arena' && window.istArenaPause) window.istArenaPause();
+        if (n !== 'cannon' && window.istCannonPause) window.istCannonPause();
+        try { history.replaceState(null, '', '#' + n); } catch (e) { /* sessiz */ }
+        var cur = document.querySelector('.arc-tab.active'); if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) { /* sessiz */ } }
+      }
+      tabs.forEach(function (b) { b.addEventListener('click', function () { activate(b.dataset.game); }); });
+      var h = (location.hash || '').replace('#', '');
+      activate(names.indexOf(h) > -1 ? h : 'cannon');
+    })();
+  </script>
+  <script src="i18n.js"></script>
+</body>
+
+</html>

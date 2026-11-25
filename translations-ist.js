@@ -25,10 +25,10 @@
         eyebrow: 'Aynı Gökyüzü',
         title: 'Aramızda binlerce kilometre var, ama tek bir ay.',
         sub: 'İki şehrin saati, aramızdaki mesafe ve birlikte baktığımız ay.',
-        palu: 'Palu', istanbul: 'İstanbul',
+        palu: 'Makassar', istanbul: 'İstanbul',
         morning: 'sabah', afternoon: 'öğleden sonra', evening: 'akşam', night: 'gece',
         distance: 'Mesafe', km: 'km',
-        diff: 'Saat farkı', diffValue: '{n} saat', diffHint: 'İstanbul, Palu\'dan {n} saat geride',
+        diff: 'Saat farkı', diffValue: '{n} saat', diffHint: 'İstanbul, Makassar\'dan {n} saat geride',
         moon: 'Bu gece ay',
         countdown: 'Buluşmamıza kalan',
         days: 'gün', hours: 'saat', minutes: 'dakika', seconds: 'saniye',
@@ -99,16 +99,16 @@
         postcard: { title: 'Kartpostal', text: 'İstanbul\'dan sana posta.' }
       },
       page: {
-        letter: { title: 'Sana Mektup', sub: 'Boğaz\'dan Palu\'ya, bir zarfın içinde.' },
+        letter: { title: 'Sana Mektup', sub: 'Boğaz\'dan Makassar\'a, bir zarfın içinde.' },
         map: { title: 'Aramızdaki Yol', sub: 'Her kilometre, sana bir adım daha yakın.' },
         games: { title: 'Küçük Aşk Oyunları', sub: 'Sadece senin için; kazanması garanti.' },
         jar: { title: 'Aşk Kavanozu', sub: 'Seni sevmemin bitmeyen sebepleri.' },
         garden: { title: 'Aşk Bahçemiz', sub: 'Sabırla, sevgiyle, her gün biraz daha.' },
-        postcard: { title: 'İstanbul\'dan Kartpostal', sub: 'Sana, Palu\'ya.' },
+        postcard: { title: 'İstanbul\'dan Kartpostal', sub: 'Sana, Makassar\'a.' },
         plans: { title: 'Gelecek Planlarımız', sub: 'Ağaçtaki her meyve bir hayal.' },
         future: { title: 'Hayal Panosu', sub: 'Birlikte yapacaklarımız.' }
       },
-      footer: { made: 'Sevgiyle yapıldı — İstanbul ⇄ Palu' }
+      footer: { made: 'Sevgiyle yapıldı — İstanbul ⇄ Makassar' }
     },
 
     id: {
@@ -127,10 +127,10 @@
         eyebrow: 'Langit yang Sama',
         title: 'Ribuan kilometer di antara kita, tapi hanya ada satu bulan.',
         sub: 'Jam di dua kota, jarak kita, dan bulan yang kita pandang bersama.',
-        palu: 'Palu', istanbul: 'Istanbul',
+        palu: 'Makassar', istanbul: 'Istanbul',
         morning: 'pagi', afternoon: 'siang', evening: 'sore', night: 'malam',
         distance: 'Jarak', km: 'km',
-        diff: 'Beda waktu', diffValue: '{n} jam', diffHint: 'Istanbul {n} jam lebih lambat dari Palu',
+        diff: 'Beda waktu', diffValue: '{n} jam', diffHint: 'Istanbul {n} jam lebih lambat dari Makassar',
         moon: 'Bulan malam ini',
         countdown: 'Sampai kita bertemu',
         days: 'hari', hours: 'jam', minutes: 'menit', seconds: 'detik',
@@ -201,16 +201,16 @@
         postcard: { title: 'Kartu Pos', text: 'Pos dari Istanbul untukmu.' }
       },
       page: {
-        letter: { title: 'Surat untukmu', sub: 'Dari Bosphorus ke Palu, di dalam sebuah amplop.' },
+        letter: { title: 'Surat untukmu', sub: 'Dari Bosphorus ke Makassar, di dalam sebuah amplop.' },
         map: { title: 'Jalan di Antara Kita', sub: 'Setiap kilometer, selangkah lebih dekat denganmu.' },
         games: { title: 'Permainan Cinta Kecil', sub: 'Khusus untukmu; dijamin menang.' },
         jar: { title: 'Toples Cinta', sub: 'Alasan yang tak ada habisnya untuk mencintaimu.' },
         garden: { title: 'Taman Cinta Kita', sub: 'Dengan sabar dan sayang, sedikit demi sedikit setiap hari.' },
-        postcard: { title: 'Kartu Pos dari Istanbul', sub: 'Untukmu, di Palu.' },
+        postcard: { title: 'Kartu Pos dari Istanbul', sub: 'Untukmu, di Makassar.' },
         plans: { title: 'Rencana Masa Depan Kita', sub: 'Setiap buah di pohon adalah sebuah impian.' },
         future: { title: 'Papan Impian', sub: 'Hal-hal yang akan kita lakukan bersama.' }
       },
-      footer: { made: 'Dibuat dengan cinta — Istanbul ⇄ Palu' }
+      footer: { made: 'Dibuat dengan cinta — Istanbul ⇄ Makassar' }
     },
 
     en: {
@@ -229,10 +229,10 @@
         eyebrow: 'The Same Sky',
         title: 'Thousands of kilometres between us, but only one moon.',
         sub: 'The time in both cities, the distance between us, and the moon we look at together.',
-        palu: 'Palu', istanbul: 'Istanbul',
+        palu: 'Makassar', istanbul: 'Istanbul',
         morning: 'morning', afternoon: 'afternoon', evening: 'evening', night: 'night',
         distance: 'Distance', km: 'km',
-        diff: 'Time difference', diffValue: '{n} hours', diffHint: 'Istanbul is {n} hours behind Palu',
+        diff: 'Time difference', diffValue: '{n} hours', diffHint: 'Istanbul is {n} hours behind Makassar',
         moon: 'Tonight\'s moon',
         countdown: 'Until we meet',
         days: 'days', hours: 'hours', minutes: 'minutes', seconds: 'seconds',
@@ -303,18 +303,166 @@
         postcard: { title: 'Postcard', text: 'Mail from Istanbul, just for you.' }
       },
       page: {
-        letter: { title: 'A Letter for You', sub: 'From the Bosphorus to Palu, inside an envelope.' },
+        letter: { title: 'A Letter for You', sub: 'From the Bosphorus to Makassar, inside an envelope.' },
         map: { title: 'The Road Between Us', sub: 'Every kilometre, one step closer to you.' },
         games: { title: 'Little Love Games', sub: 'Just for you — winning guaranteed.' },
         jar: { title: 'The Love Jar', sub: 'Endless reasons why I love you.' },
         garden: { title: 'Our Love Garden', sub: 'With patience and care, a little more each day.' },
-        postcard: { title: 'Postcard from Istanbul', sub: 'To you, in Palu.' },
+        postcard: { title: 'Postcard from Istanbul', sub: 'To you, in Makassar.' },
         plans: { title: 'Our Future Plans', sub: 'Every fruit on the tree is a dream.' },
         future: { title: 'Dream Board', sub: 'Everything we\'ll do together.' }
       },
-      footer: { made: 'Made with love — Istanbul ⇄ Palu' }
+      footer: { made: 'Made with love — Istanbul ⇄ Makassar' }
     }
   };
+
+  /* ───────── Türkçe kursu, oyun salonu, kazı kazan ───────── */
+  var ist2 = {
+    tr: {
+      world: {
+        learn: { title: 'Türkçe Dersi', text: 'İstanbul\'da lazım olacak cümleler. Dinle, çevir, test et.' },
+        scratch: { title: 'Kazı Kazan', text: 'Altını kazı, sürprizi gör.' },
+        arcade: { title: 'Oyun Salonu', text: 'Kedi koşusu, vapur, bulmaca ve hafıza oyunu.' },
+        minigames: { title: 'Mini Oyunlar', text: 'Küçük, kazanması garanti oyunlar.' }
+      },
+      nav: { learn: 'Türkçe', scratch: 'Sürprizler', minigames: 'Mini Oyunlar' },
+      page: {
+        arcade: { title: 'Oyun Salonu', sub: 'Gerçekten oynanan oyunlar. Rekorunu kır.' },
+        learn: { title: 'Türkçe Öğreniyoruz', sub: 'İstanbul\'da işine yarayacak cümleler — ve birkaç tanesi de kalbine.' },
+        scratch: { title: 'Kazı Kazan', sub: 'Kazı ve sürprizi gör.' }
+      },
+      arcade: {
+        score: 'Puan', best: 'Rekor', start: 'Başla', again: 'Tekrar Oyna', moves: 'Hamle', time: 'Süre', lives: 'Can', progress: 'Yol',
+        newBest: 'Yeni rekor! 🎉', paused: 'Dokun ya da boşluğa bas',
+        tabs: { run: 'Kedi Koşusu', ferry: 'Vapur', puzzle: 'Siluet', memory: 'Hafıza' },
+        run: { title: 'Kedi Koşusu', how: 'Zıplamak için boşluk, ↑ ya da ekrana dokun. Kalpleri topla; takılırsan sadece yavaşlarsın.', over: 'Eve vardık! 🏠' },
+        ferry: { title: 'Boğaz Vapuru', how: 'Vapuru fare, parmak ya da ←/→ ile yönlendir. Kalp, simit ve laleleri yakala; demir sadece seni biraz oyalar.', over: 'İskeleye vardık! ⚓' },
+        puzzle: { title: 'Siluet Bulmacası', how: 'Parçaları boş kareye kaydırarak İstanbul\'u tamamla.', win: 'Tamamladın! İstanbul önünde.', preview: 'Resme bak', shuffle: 'Karıştır' },
+        memory: { title: 'İstanbul Hafızası', how: 'Aynı yerleri bul ve eşleştir.', win: 'Hepsini buldun! 💗' }
+      },
+      learn: {
+        modes: { cards: 'Kartlar', quiz: 'Test', letters: 'Harfler' },
+        meaningIn: 'Anlam dili', listen: 'Dinle', flip: 'Çevirmek için dokun', know: 'Biliyorum', again: 'Tekrar',
+        learned: '{n}/{total} cümle öğrenildi', quizQ: 'Bu ne demek?', quizQ2: 'Türkçesi hangisi?',
+        score: 'Doğru: {n}/{total}', next: 'Sonraki', restart: 'Yeniden', noVoice: 'Bu tarayıcıda sesli okuma yok.',
+        cats: { all: 'Hepsi', greet: 'Selamlaşma', food: 'Yeme içme', go: 'Yolda', love: 'Kalbe dair' },
+        lettersTitle: 'Türkçe harfler nasıl okunur?',
+        lettersNote: 'Türkçe okunduğu gibi yazılır: her harf hep aynı sesi verir.',
+        perfect: 'Kusursuz! İstanbul\'da kaybolmazsın 💗', good: 'Çok iyi! Biraz daha pratik, hazırsın.', tryAgain: 'Güzel başlangıç. Tekrar deneyelim?'
+      },
+      scratch: {
+        hint: 'Parmağınla ya da fareyle kazı', done: '{n}/{total} sürpriz açıldı', reset: 'Hepsini kapat',
+        allDone: 'Hepsini açtın! 💞',
+        c1: 'İstanbul\'da ilk yapacağımız şey: sana sıkıca sarılmak. Valizler beklesin.',
+        c2: 'İlk akşam Galata\'da gün batımını izleyeceğiz. Kule şahidimiz olacak.',
+        c3: 'Sana ilk simidi ben alacağım. İkiye bölüp paylaşacağız.',
+        c4: 'Bir akşam Kadıköy\'de dondurma, sokak kedileri ve bitmeyen sohbet.',
+        c5: 'Vapurda kulağına bir şarkı fısıldayacağım. Martılar duymasın.',
+        c6: 'Boğaz\'da yürürken elini bırakmayacağım. Kaybolursak birlikte kaybolacağız.',
+        c7: 'Türk kahvesi içeceğiz, sonra fincanın dibindeki falı birlikte okuyacağız.',
+        c8: 'Dönüş günü yaklaşınca "bir gün daha" diyeceğiz. Ve söz: yine geleceksin.'
+      }
+    },
+    id: {
+      world: {
+        learn: { title: 'Bahasa Turki', text: 'Kalimat yang berguna di Istanbul. Dengarkan, balik, uji.' },
+        scratch: { title: 'Gosok Kejutan', text: 'Gosok dan lihat kejutannya.' },
+        arcade: { title: 'Ruang Permainan', text: 'Kucing lari, feri, teka-teki, dan memori.' },
+        minigames: { title: 'Mini Game', text: 'Permainan kecil yang pasti kamu menangkan.' }
+      },
+      nav: { learn: 'Bahasa Turki', scratch: 'Kejutan', minigames: 'Mini Game' },
+      page: {
+        arcade: { title: 'Ruang Permainan', sub: 'Permainan yang benar-benar bisa dimainkan. Pecahkan rekormu.' },
+        learn: { title: 'Belajar Bahasa Turki', sub: 'Kalimat yang berguna di Istanbul — dan beberapa untuk hatimu.' },
+        scratch: { title: 'Gosok Kejutan', sub: 'Gosok dan lihat kejutannya.' }
+      },
+      arcade: {
+        score: 'Skor', best: 'Rekor', start: 'Mulai', again: 'Main Lagi', moves: 'Langkah', time: 'Waktu', lives: 'Nyawa', progress: 'Perjalanan',
+        newBest: 'Rekor baru! 🎉', paused: 'Ketuk atau tekan spasi',
+        tabs: { run: 'Kucing Lari', ferry: 'Feri', puzzle: 'Siluet', memory: 'Memori' },
+        run: { title: 'Kucing Lari', how: 'Tekan spasi, ↑ atau ketuk layar untuk melompat. Kumpulkan hati; kalau tersandung, kamu hanya melambat.', over: 'Kita sampai rumah! 🏠' },
+        ferry: { title: 'Feri Bosphorus', how: 'Arahkan feri dengan mouse, jari, atau ←/→. Tangkap hati, simit, dan tulip; jangkar hanya menunda sebentar.', over: 'Kita sampai di dermaga! ⚓' },
+        puzzle: { title: 'Teka-teki Siluet', how: 'Geser potongan ke kotak kosong untuk melengkapi Istanbul.', win: 'Selesai! Istanbul di depan matamu.', preview: 'Lihat gambar', shuffle: 'Acak' },
+        memory: { title: 'Memori Istanbul', how: 'Temukan dan cocokkan tempat yang sama.', win: 'Semuanya ketemu! 💗' }
+      },
+      learn: {
+        modes: { cards: 'Kartu', quiz: 'Kuis', letters: 'Huruf' },
+        meaningIn: 'Bahasa arti', listen: 'Dengarkan', flip: 'Ketuk untuk membalik', know: 'Aku tahu', again: 'Ulangi',
+        learned: '{n}/{total} kalimat dipelajari', quizQ: 'Apa artinya?', quizQ2: 'Mana yang bahasa Turkinya?',
+        score: 'Benar: {n}/{total}', next: 'Lanjut', restart: 'Ulangi', noVoice: 'Browser ini tidak mendukung suara.',
+        cats: { all: 'Semua', greet: 'Sapaan', food: 'Makan & minum', go: 'Di jalan', love: 'Untuk hati' },
+        lettersTitle: 'Cara membaca huruf Turki',
+        lettersNote: 'Bahasa Turki dibaca seperti ditulis: setiap huruf selalu berbunyi sama.',
+        perfect: 'Sempurna! Kamu tidak akan tersesat di Istanbul 💗', good: 'Bagus sekali! Sedikit latihan lagi, kamu siap.', tryAgain: 'Awal yang bagus. Coba lagi?'
+      },
+      scratch: {
+        hint: 'Gosok dengan jari atau mouse', done: '{n}/{total} kejutan terbuka', reset: 'Tutup semuanya',
+        allDone: 'Semuanya terbuka! 💞',
+        c1: 'Hal pertama yang kita lakukan di Istanbul: memelukmu erat-erat. Koper boleh menunggu.',
+        c2: 'Malam pertama kita menonton matahari terbenam di Galata. Menara itu jadi saksi kita.',
+        c3: 'Simit pertamamu aku yang beli. Kita bagi dua.',
+        c4: 'Suatu malam di Kadıköy: es krim, kucing jalanan, dan obrolan yang tak habis.',
+        c5: 'Di atas feri aku akan membisikkan sebuah lagu di telingamu. Jangan sampai camar mendengar.',
+        c6: 'Saat berjalan di tepi Bosphorus aku tak akan melepas tanganmu. Kalau tersesat, kita tersesat bersama.',
+        c7: 'Kita akan minum kopi Turki, lalu membaca ramalan dari ampas di dasar cangkir bersama-sama.',
+        c8: 'Saat hari pulang mendekat, kita akan bilang "satu hari lagi". Dan janji: kamu akan datang lagi.'
+      }
+    },
+    en: {
+      world: {
+        learn: { title: 'Turkish Lessons', text: 'Phrases for Istanbul. Listen, flip, quiz yourself.' },
+        scratch: { title: 'Scratch & Reveal', text: 'Scratch the foil, see the surprise.' },
+        arcade: { title: 'Game Room', text: 'Cat run, ferry, puzzle and memory.' },
+        minigames: { title: 'Mini Games', text: 'Tiny games you are guaranteed to win.' }
+      },
+      nav: { learn: 'Turkish', scratch: 'Surprises', minigames: 'Mini Games' },
+      page: {
+        arcade: { title: 'Game Room', sub: 'Games you can actually play. Beat your record.' },
+        learn: { title: 'Learning Turkish', sub: 'Phrases for Istanbul — and a few for your heart.' },
+        scratch: { title: 'Scratch & Reveal', sub: 'Scratch and see the surprise.' }
+      },
+      arcade: {
+        score: 'Score', best: 'Best', start: 'Start', again: 'Play Again', moves: 'Moves', time: 'Time', lives: 'Lives', progress: 'Journey',
+        newBest: 'New record! 🎉', paused: 'Tap or press space',
+        tabs: { run: 'Cat Run', ferry: 'Ferry', puzzle: 'Skyline', memory: 'Memory' },
+        run: { title: 'Cat Run', how: 'Press space, ↑ or tap the screen to jump. Collect hearts; if you trip you only slow down.', over: 'Home at last! 🏠' },
+        ferry: { title: 'Bosphorus Ferry', how: 'Steer the ferry with the mouse, your finger or ←/→. Catch hearts, simit and tulips; anchors just delay you.', over: 'We reached the pier! ⚓' },
+        puzzle: { title: 'Skyline Puzzle', how: 'Slide the pieces into the empty square to complete Istanbul.', win: 'Done! Istanbul is yours.', preview: 'Show picture', shuffle: 'Shuffle' },
+        memory: { title: 'Istanbul Memory', how: 'Find and match the same places.', win: 'You found them all! 💗' }
+      },
+      learn: {
+        modes: { cards: 'Cards', quiz: 'Quiz', letters: 'Letters' },
+        meaningIn: 'Meaning in', listen: 'Listen', flip: 'Tap to flip', know: 'I know it', again: 'Again',
+        learned: '{n}/{total} phrases learned', quizQ: 'What does it mean?', quizQ2: 'Which one is the Turkish?',
+        score: 'Correct: {n}/{total}', next: 'Next', restart: 'Restart', noVoice: 'Speech is not available in this browser.',
+        cats: { all: 'All', greet: 'Greetings', food: 'Food & drink', go: 'Getting around', love: 'For the heart' },
+        lettersTitle: 'How Turkish letters sound',
+        lettersNote: 'Turkish is written the way it is read: every letter always makes the same sound.',
+        perfect: 'Perfect! You won\'t get lost in Istanbul 💗', good: 'Very good! A little more practice and you\'re ready.', tryAgain: 'Nice start. Shall we try again?'
+      },
+      scratch: {
+        hint: 'Scratch with your finger or mouse', done: '{n}/{total} surprises revealed', reset: 'Cover them all again',
+        allDone: 'You revealed them all! 💞',
+        c1: 'The first thing we\'ll do in Istanbul: hold you tight. The suitcases can wait.',
+        c2: 'Our first evening, we\'ll watch the sunset from Galata. The tower will be our witness.',
+        c3: 'I\'ll buy your very first simit. We\'ll split it in two.',
+        c4: 'One evening in Kadıköy: ice cream, street cats and conversation that never ends.',
+        c5: 'On the ferry I\'ll whisper a song in your ear. Don\'t let the seagulls hear.',
+        c6: 'Walking by the Bosphorus I won\'t let go of your hand. If we get lost, we\'ll get lost together.',
+        c7: 'We\'ll drink Turkish coffee, then read the fortune in the cup together.',
+        c8: 'When the day to leave gets close, we\'ll say "one more day". And a promise: you\'ll come back.'
+      }
+    }
+  };
+
+  function merge(dst, src) {
+    Object.keys(src).forEach(function (k) {
+      if (src[k] && typeof src[k] === 'object') { dst[k] = dst[k] || {}; merge(dst[k], src[k]); }
+      else dst[k] = src[k];
+    });
+    return dst;
+  }
+  Object.keys(ist2).forEach(function (l) { merge(ist[l], ist2[l]); });
 
   /* Gerçek büyük daire mesafesi (haversine) — eski 14.311 km yanlıştı */
   function haversine(lat1, lon1, lat2, lon2) {
@@ -324,7 +472,7 @@
       Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.pow(Math.sin(dLon / 2), 2);
     return 2 * R * Math.asin(Math.sqrt(a));
   }
-  var km = Math.round(haversine(41.0082, 28.9784, -0.9003, 119.8781));
+  var km = Math.round(haversine(41.0082, 28.9784, -5.1477, 119.4327));
   window.ISTANBUL_PALU_KM = km;
 
   /* Eski çevirideki boşluklar:
@@ -350,6 +498,6 @@
     t.game = Object.assign({}, extra[lang].game, t.game || {});
     var loc = lang === 'tr' ? 'tr-TR' : (lang === 'id' ? 'id-ID' : 'en-GB');
     var city = lang === 'tr' ? 'İstanbul' : 'Istanbul';
-    if (t.map) t.map.distance = city + ' ⇄ Palu • ' + km.toLocaleString(loc) + ' km';
+    if (t.map) t.map.distance = city + ' ⇄ Makassar • ' + km.toLocaleString(loc) + ' km';
   });
 })();

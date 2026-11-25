@@ -146,14 +146,21 @@
         const jar = document.getElementById('reasons-jar');
         const note = document.getElementById('note');
         let isAnimating = false;
+        let lastIdx = -1;
 
         jar.addEventListener('click', () => {
             if (isAnimating) return;
             isAnimating = true;
 
-            const lang = localStorage.getItem('lang') || 'id';
-            const reasons = translations[lang].reasonsJar.reasons;
-            const randomReason = reasons[Math.floor(Math.random() * reasons.length)];
+            let lang = 'id';
+            try { lang = localStorage.getItem('lang') || 'id'; } catch (e) { /* sessiz */ }
+            const dict = translations[lang] || translations.id;
+            const reasons = (dict.reasonsJar && dict.reasonsJar.reasons) || [];
+            if (!reasons.length) { isAnimating = false; return; }
+            let idx = Math.floor(Math.random() * reasons.length);
+            if (reasons.length > 1 && idx === lastIdx) idx = (idx + 1) % reasons.length;
+            lastIdx = idx;
+            const randomReason = reasons[idx];
 
             note.textContent = randomReason;
             note.classList.remove('active');

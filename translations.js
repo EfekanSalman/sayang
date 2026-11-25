@@ -59,7 +59,7 @@ const translations = {
             g5: {
                 title: "Kalp Hackleme",
                 desc: "Şifreyi çözebilir misin?",
-                hint: "İpucu: Senin en sevdiğin renk? (İngilizce)",
+                hint: "İpucu: Bizim renklerimiz? (iki renk, istediğin dilde)",
                 placeholder: "Şifre...",
                 check: "Dene",
                 success: "Şifreyi bilmene gerek yoktu. Zaten içindesin. 💖",
@@ -98,7 +98,7 @@ const translations = {
             },
             g9: {
                 title: "Aşk Yolu",
-                desc: "İstanbul'dan Palu'ya koş!",
+                desc: "İstanbul'dan Makassar'a koş!",
                 start: "Koşmaya Başla",
                 gameOver: "Yoruldun mu? ❤️",
                 success: "Kavuştuk! 😍"
@@ -127,7 +127,7 @@ const translations = {
         },
         footer: {
             madeWith: "Sevgiyle yapıldı ❤",
-            location: "İstanbul ⇄ Palu",
+            location: "İstanbul ⇄ Makassar",
             sentWithLove: "Sevgiyle gönderildi 📮",
             beautifulTomorrow: "Birlikte güzel yarınlara"
         },
@@ -186,10 +186,10 @@ const translations = {
             brand: "Senin İçin",
             stampCity: "İSTANBUL",
             stampType: "POSTA • UÇAK",
-            stampRoute: "✈️ İstanbul → Palu",
+            stampRoute: "✈️ İstanbul → Makassar",
             greeting: "Canım ❤️",
             p1: "Mesafeler olsa da kalbim hep seninle; her gün doğumunda, her şarkıda sen varsın.",
-            p2: "Bir gün İstanbul ve Palu haritada iki uzak nokta değil, el ele durduğumuz aynı yer olacak.",
+            p2: "Bir gün İstanbul ve Makassar haritada iki uzak nokta değil, el ele durduğumuz aynı yer olacak.",
             check1: "Sen gül, ben dünyayı güllerle donatayım.",
             check2: "Yağmurda yürüyelim, güneşte dans edelim.",
             check3: "Her mesafeyi kalbimizle aşacağız.",
@@ -207,11 +207,11 @@ const translations = {
         map: {
             title: "Harita",
             brand: "Harita",
-            distance: "İstanbul ⇄ Palu • 14,311 km",
+            distance: "İstanbul ⇄ Makassar • 10,421 km",
             istanbul: "İstanbul",
-            palu: "Palu",
+            palu: "Makassar",
             tipIstanbul: "İstanbul • Türkiye",
-            tipPalu: "Palu • Endonezya"
+            tipPalu: "Makassar • Endonezya"
         },
         plans: {
             title: "Gelecek Planları",
@@ -243,7 +243,7 @@ const translations = {
                 funPark: "Lunapark / eğlence → birlikte çocuklar gibi eğlenmek.",
                 cooking: "Senin yemeklerini yemek → birlikte hazırlamak.",
                 familyVisit: "Aileni ziyaret → hepsiyle tanışmak.",
-                beachWalk: "Palu sahilinde yürüyüş → gün batımında.",
+                beachWalk: "Makassar sahilinde yürüyüş → gün batımında.",
                 tradition: "Geleneksel festival / pazar gezmesi → kültürünü yaşamak.",
                 travel: "Karşılıklı ziyaretler.",
                 birthday: "Doğum günü veya yıl dönümü kutlamak.",
@@ -267,7 +267,7 @@ const translations = {
             check3: "Kalbimin en narin esintisi hep sen olacaksın.",
             signature: "— Kalbinin kıyısında",
             from: "Gönderen: Canım — Türkiye",
-            to: "Alıcı: Biriciğim — Palu, Endonezya"
+            to: "Alıcı: Biriciğim — Makassar, Endonezya"
         },
         future: {
             title: "Gelecek Panosu",
@@ -338,7 +338,7 @@ const translations = {
             g5: {
                 title: "Heart Hacking",
                 desc: "Can you crack the code?",
-                hint: "Hint: Your favorite color? (English)",
+                hint: "Hint: Our colors? (two of them, any language)",
                 placeholder: "Password...",
                 check: "Try",
                 success: "You didn't need the password. You're already inside. 💖",
@@ -377,7 +377,7 @@ const translations = {
             },
             g9: {
                 title: "Love Path",
-                desc: "Run from Istanbul to Palu!",
+                desc: "Run from Istanbul to Makassar!",
                 start: "Start Running",
                 gameOver: "Are you tired? ❤️",
                 success: "Together at last! 😍"
@@ -406,7 +406,7 @@ const translations = {
         },
         footer: {
             madeWith: "Made with ❤",
-            location: "Istanbul ⇄ Palu",
+            location: "Istanbul ⇄ Makassar",
             sentWithLove: "Sent with love 📮",
             beautifulTomorrow: "Together towards a beautiful tomorrow"
         },
@@ -479,10 +479,10 @@ const translations = {
             brand: "For You",
             stampCity: "ISTANBUL",
             stampType: "POST • AIR MAIL",
-            stampRoute: "✈️ Istanbul → Palu",
+            stampRoute: "✈️ Istanbul → Makassar",
             greeting: "My Dear ❤️",
             p1: "Even though we are miles apart, my heart is always with you—in every sunrise, in every song.",
-            p2: "One day, Istanbul and Palu won't just be dots on a map, but the same place where we stand hand in hand.",
+            p2: "One day, Istanbul and Makassar won't just be dots on a map, but the same place where we stand hand in hand.",
             check1: "You laugh, and I will decorate the world with roses.",
             check2: "We will walk in the rain, and dance in the sun.",
             check3: "We will bridge every distance with our hearts.",
@@ -500,11 +500,11 @@ const translations = {
         map: {
             title: "Map",
             brand: "Map",
-            distance: "Istanbul ⇄ Palu • 14,311 km",
+            distance: "Istanbul ⇄ Makassar • 10,421 km",
             istanbul: "Istanbul",
-            palu: "Palu",
+            palu: "Makassar",
             tipIstanbul: "Istanbul • Turkey",
-            tipPalu: "Palu • Indonesia"
+            tipPalu: "Makassar • Indonesia"
         },
         plans: {
             title: "Future Plans",
@@ -536,7 +536,7 @@ const translations = {
                 funPark: "Amusement park → having fun like kids together.",
                 cooking: "Eating your cooking → preparing together.",
                 familyVisit: "Visiting family → meeting everyone.",
-                beachWalk: "Walking on Palu beach → at sunset.",
+                beachWalk: "Walking on Makassar beach → at sunset.",
                 tradition: "Traditional festival / market walk → experiencing your culture.",
                 travel: "Visiting each other.",
                 birthday: "Celebrating birthday or anniversary together.",
@@ -560,7 +560,7 @@ const translations = {
             check3: "I will always be the gentle spring breeze in your heart.",
             signature: "— By your heart's side",
             from: "From: Canim — Turkey",
-            to: "To: My Love — Palu, Indonesia"
+            to: "To: My Love — Makassar, Indonesia"
         },
         future: {
             title: "Future Board",
@@ -649,7 +649,7 @@ const translations = {
             g5: {
                 title: "Peretas Hati",
                 desc: "Bisakah kau memecahkan kodenya?",
-                hint: "Petunjuk: Warna favoritmu? (Bahasa Inggris)",
+                hint: "Petunjuk: Warna kita? (dua warna, bahasa apa pun)",
                 placeholder: "Kata sandi...",
                 check: "Coba",
                 success: "Kau tak butuh kata sandi. Kau sudah ada di dalam. 💖",
@@ -688,7 +688,7 @@ const translations = {
             },
             g9: {
                 title: "Jalan Cinta",
-                desc: "Lari dari Istanbul ke Palu!",
+                desc: "Lari dari Istanbul ke Makassar!",
                 start: "Mulai Berlari",
                 gameOver: "Apakah kamu lelah? ❤️",
                 success: "Bersama akhirnya! 😍"
@@ -717,7 +717,7 @@ const translations = {
         },
         footer: {
             madeWith: "Dibuat dengan ❤",
-            location: "Istanbul ⇄ Palu",
+            location: "Istanbul ⇄ Makassar",
             sentWithLove: "Dikirim dengan cinta 📮",
             beautifulTomorrow: "Bersama menuju hari esok yang indah"
         },
@@ -776,10 +776,10 @@ const translations = {
             brand: "Untukmu",
             stampCity: "ISTANBUL",
             stampType: "POST • AIR MAIL",
-            stampRoute: "✈️ Istanbul → Palu",
+            stampRoute: "✈️ Istanbul → Makassar",
             greeting: "Sayang ❤️",
             p1: "Meskipun terpisah jarak, hatiku selalu bersamamu—setiap matahari terbit, setiap lagu mengingatkanku padamu.",
-            p2: "Suatu hari, Istanbul dan Palu bukan hanya akan menjadi titik di peta, tetapi tempat yang sama di mana kita berdiri bersama, jari-jari saling bertautan.",
+            p2: "Suatu hari, Istanbul dan Makassar bukan hanya akan menjadi titik di peta, tetapi tempat yang sama di mana kita berdiri bersama, jari-jari saling bertautan.",
             check1: "Kau tertawa, dan aku akan menghiasi dunia dengan mawar.",
             check2: "Kita akan berjalan di bawah hujan, dan menari di bawah mentari.",
             check3: "Kita akan memperkecil setiap jarak dengan hati kita.",
@@ -797,11 +797,11 @@ const translations = {
         map: {
             title: "Peta",
             brand: "Peta",
-            distance: "Istanbul ⇄ Palu • 14,311 km",
+            distance: "Istanbul ⇄ Makassar • 10,421 km",
             istanbul: "Istanbul",
-            palu: "Palu",
+            palu: "Makassar",
             tipIstanbul: "Istanbul • Turki",
-            tipPalu: "Palu • Indonesia"
+            tipPalu: "Makassar • Indonesia"
         },
         plans: {
             title: "Rencana Masa Depan",
@@ -833,7 +833,7 @@ const translations = {
                 funPark: "Taman bermain / hiburan ringan → bersenang-senang bersama.",
                 cooking: "Makan masakanmu → menyiapkan bersama.",
                 familyVisit: "Kunjungan keluarga di desamu → bertemu dengan keluarganya.",
-                beachWalk: "Berjalan di pantai Palu → saat matahari terbenam.",
+                beachWalk: "Berjalan di pantai Makassar → saat matahari terbenam.",
                 tradition: "Festival tradisional / jalan-jalan di pasar → menikmati budaya Indonesia bersama.",
                 travel: "Saling mengunjungi.",
                 birthday: "Merayakan ulang tahun atau hari jadi bersama.",
@@ -857,7 +857,7 @@ const translations = {
             check3: "Aku akan selalu menjadi hembusan angin musim semi yang lembut di hatimu.",
             signature: "— Di sisi hatimu",
             from: "Pengirim: Canim — Turki",
-            to: "Penerima: My Sayang — Palu, Indonesia"
+            to: "Penerima: My Sayang — Makassar, Indonesia"
         },
         future: {
             title: "Masa Depan",

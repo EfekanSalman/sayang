@@ -8,6 +8,6 @@
 */
 window.SITE_CONFIG = {
   visitDate: '',
-  since: '',
+  since: '2025-08-21',
   fromName: 'Canım'
 };

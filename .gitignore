@@ -25,20 +25,3 @@ dist-ssr
 
 # React denemesi yedeği
 _react-yedek/
-
-# Beyin (ikinci beyin) — yerel hafıza ve ajan bağlantıları, siteye ait değil
-.agents/
-.claude/
-.codex/
-.omp/
-.opencode/
-AGENTS.md
-CLAUDE.md
-beyin.py
-.beyin-runtime.json
-.beyin-version
-Beyni Güncelle.*
-🔮 850-Companion/
-daily/
-knowledge/
-receipts/

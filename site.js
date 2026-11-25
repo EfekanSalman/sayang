@@ -101,6 +101,7 @@
   }
 
   var skylineCount = 0;
+  window.ISTANBUL_SKYLINE = function () { return skyline(); };
 
   function skyline() {
     var p = 'sk' + (++skylineCount) + '-';
@@ -230,10 +231,10 @@
     ['index.html', 'ist.nav.home'],
     ['index.html#rota', 'ist.nav.route'],
     ['letter.html', 'ist.nav.letter'],
-    ['map.html', 'ist.nav.map'],
-    ['romantic_games.html', 'ist.nav.games'],
-    ['reasons.html', 'ist.nav.jar'],
-    ['garden.html', 'ist.nav.garden']
+    ['turkce.html', 'ist.nav.learn'],
+    ['oyunlar.html', 'ist.nav.games'],
+    ['kazi.html', 'ist.nav.scratch'],
+    ['map.html', 'ist.nav.map']
   ];
 
   function buildHeader() {
@@ -246,7 +247,7 @@
 
     var links = NAV.map(function (n) {
       var file = n[0].split('#')[0], hash = n[0].indexOf('#') > -1;
-      var active = !hash && file === page;
+      var active = !hash && (file === page || (file === 'oyunlar.html' && (page === 'romantic_games.html' || page === 'game.html' || page === 'arcade.html')));
       return '<a href="' + n[0] + '"' + (active ? ' class="active" aria-current="page"' : '') + ' data-i18n="' + n[1] + '"></a>';
     }).join('');
 
@@ -254,7 +255,7 @@
       '<div class="container">' +
       '<a class="brand" href="index.html" aria-label="Untukmu">' +
       '<span class="logo">' + TULIP + '</span>' +
-      '<span class="brand-text"><span class="brand-name">Untukmu</span><small>Istanbul ⇄ Palu</small></span>' +
+      '<span class="brand-text"><span class="brand-name">Untukmu</span><small>Istanbul ⇄ Makassar</small></span>' +
       '</a>' +
       '<nav class="main-nav" id="main-nav" aria-label="Menu">' + links + '</nav>' +
       '<div class="lang-switcher" role="group" aria-label="Language">' +
@@ -292,6 +293,9 @@
       '<div class="container">' +
       '<small data-i18n="ist.footer.made"></small>' +
       '<nav>' +
+      '<a href="reasons.html" data-i18n="ist.nav.jar"></a>' +
+      '<a href="garden.html" data-i18n="ist.nav.garden"></a>' +
+      '<a href="romantic_games.html" data-i18n="ist.nav.minigames"></a>' +
       '<a href="postcard.html" data-i18n="ist.nav.postcard"></a>' +
       '<a href="future.html" data-i18n="ist.nav.future"></a>' +
       '<a href="plans.html" data-i18n="ist.nav.plans"></a>' +
@@ -303,6 +307,7 @@
 
   var PAGE_KEYS = {
     'letter.html': 'letter', 'map.html': 'map', 'romantic_games.html': 'games', 'game.html': 'games',
+    'arcade.html': 'arcade', 'oyunlar.html': 'play', 'turkce.html': 'learn', 'kazi.html': 'scratch',
     'reasons.html': 'jar', 'garden.html': 'garden', 'postcard.html': 'postcard',
     'plans.html': 'plans', 'future.html': 'future'
   };
@@ -317,7 +322,7 @@
       '<div class="stars"></div>' +
       '<div class="skyline-wrap">' + skyline() + '</div>' +
       '<div class="banner-copy">' +
-      '<span class="eyebrow">Istanbul ⇄ Palu</span>' +
+      '<span class="eyebrow">Istanbul ⇄ Makassar</span>' +
       '<h1 data-i18n="ist.page.' + key + '.title"></h1>' +
       '<p data-i18n="ist.page.' + key + '.sub"></p>' +
       '</div>';

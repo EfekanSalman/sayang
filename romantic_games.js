@@ -2,10 +2,15 @@
 let currentGameId = 0;
 let game2Completed = false;
 
+let game2CloseTries = 0;
+let lastFocusEl = null;
+
 function openGame(id) {
+    lastFocusEl = document.activeElement;
     currentGameId = id;
     // Reset trap for game 2
-    if (id === 2) game2Completed = false;
+    if (id === 2) { game2Completed = false; game2CloseTries = 0; }
+    document.body.style.overflow = 'hidden';
 
     document.getElementById('modal-overlay').classList.add('active');
 
@@ -16,39 +21,64 @@ function openGame(id) {
     document.getElementById(`view-game-${id}`).classList.add('active');
 
     // Initialize specific game if needed
+    if (id === 1) resetGame1();
+    if (id === 4) resetGame4();
+    if (id === 5) resetGame5();
     if (id === 6) initGame6();
     if (id === 2) resetGame2();
     if (id === 7) resetGame7();
     if (id === 8) initGame8();
     if (id === 9) initGame9();
     if (id === 10) initGame10();
+
+    const closeBtn = document.querySelector('.close-modal');
+    if (closeBtn) closeBtn.focus();
 }
 
 function closeGame() {
     // Game 2 Constraint: Cannot close unless "Yes" is clicked
-    if (currentGameId === 2 && !game2Completed) {
+    // (Şaka: 3. denemede kullanıcıyı asla kilitlemeyiz.)
+    if (currentGameId === 2 && !game2Completed && game2CloseTries < 2) {
+        game2CloseTries++;
         showToast(getTrans('games.g2.warning'));
         return;
     }
 
     document.getElementById('modal-overlay').classList.remove('active');
+    document.body.style.overflow = '';
     currentGameId = 0;
+    window.onkeydown = null;
+    if (lastFocusEl && lastFocusEl.focus) { try { lastFocusEl.focus(); } catch (e) { /* sessiz */ } }
     // Stop any running animations by clearing intervals or flags if needed
     game8Active = false;
     game9Active = false;
     game10Active = false;
 }
 
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && currentGameId) closeGame();
+});
+document.addEventListener('click', (e) => {
+    if (currentGameId && e.target && e.target.id === 'modal-overlay') closeGame();
+});
+
 // Helpers for translations
 function getTrans(path) {
-    const lang = localStorage.getItem('lang') || 'id';
-    const t = translations[lang];
-    return path.split('.').reduce((obj, key) => obj && obj[key], t) || "";
+    let lang = 'id';
+    try { lang = localStorage.getItem('lang') || 'id'; } catch (e) { /* sessiz */ }
+    const t = translations[lang] || translations.id;
+    const v = path.split('.').reduce((obj, key) => obj && obj[key], t);
+    return v == null ? "" : v;
 }
 
 /* Game 1: Heart Grow - DISTINCT EFFECTS */
 let heartScale = 1;
 const MAX_HEART_SCALE = 2.5; // Limit growth
+function resetGame1() {
+    heartScale = 1;
+    const heart = document.querySelector('.big-heart');
+    if (heart) heart.style.transform = 'scale(1)';
+}
 function game1Choose(key) {
     const heart = document.querySelector('.big-heart');
 
@@ -56,7 +86,8 @@ function game1Choose(key) {
     if (heartScale < MAX_HEART_SCALE) {
         if (key === 'opt1') heartScale += 0.1;
         else if (key === 'opt2') heartScale += 0.25;
-        else if (key === 'opt3') heartScale += 0.4; // Slightly reduced jump
+        else if (key === 'opt3') heartScale += 0.4;
+        heartScale = Math.min(heartScale, MAX_HEART_SCALE);
     }
 
     // Effect always plays
@@ -117,6 +148,7 @@ function resetGame2() {
     document.getElementById('game2-buttons').style.display = 'flex';
     document.getElementById('game2-message').textContent = "";
     document.getElementById('game2-message').style.fontSize = '18px';
+    document.getElementById('game2-message').style.fontWeight = '';
 }
 function game2Unsure() {
     unsureClicks++;
@@ -126,20 +158,19 @@ function game2Unsure() {
 
     // Grow using font-size to push layout instead of overlapping
     // Base size assumption ~16px. We grow significantly.
-    const newSize = 16 + (unsureClicks * 12);
-    const newPadX = 20 + (unsureClicks * 5);
-    const newPadY = 10 + (unsureClicks * 2);
+    const cap = Math.min(unsureClicks, 8);
+    const newSize = 16 + (cap * 8);
+    const newPadX = 20 + (cap * 4);
+    const newPadY = 10 + (cap * 2);
 
     btnYes.style.fontSize = `${newSize}px`;
     btnYes.style.padding = `${newPadY}px ${newPadX}px`;
 
     if (unsureClicks === 1) msg.textContent = getTrans('games.g2.msg1');
-    else if (unsureClicks >= 3 && unsureClicks < 12) msg.textContent = getTrans('games.g2.msg2');
-    else if (unsureClicks >= 12) {
-        btnUnsure.style.display = 'none';
+    else if (unsureClicks < 6) msg.textContent = getTrans('games.g2.msg2');
+    else {
         msg.textContent = getTrans('games.g2.msg3');
-    } else {
-        msg.textContent = getTrans('games.g2.msg3');
+        if (unsureClicks >= 8) btnUnsure.style.display = 'none';
     }
 }
 
@@ -147,7 +178,7 @@ function game2Yes() {
     game2Completed = true;
     const msg = document.getElementById('game2-message');
     msg.textContent = getTrans('games.g2.final');
-    msg.style.fontSize = '32px';
+    msg.style.fontSize = 'clamp(22px, 6vw, 32px)';
     msg.style.fontWeight = 'bold';
 
     document.getElementById('game2-buttons').style.display = 'none';
@@ -185,23 +216,49 @@ function showToast(text) {
 }
 
 /* Game 4: RNG Message */
+let game4Timer = null;
+function resetGame4() {
+    clearInterval(game4Timer); game4Timer = null;
+    const display = document.getElementById('rng-display');
+    display.textContent = '...';
+    display.style.color = '';
+}
 function game4Spin() {
+    if (game4Timer) return; // dönerken tekrar basmayı yok say
     const display = document.getElementById('rng-display');
     const msgs = getTrans('games.g4.messages');
-    if (!Array.isArray(msgs)) return;
+    if (!Array.isArray(msgs) || !msgs.length) return;
 
-    let count = 0;
-    let interval = setInterval(() => {
-        display.textContent = msgs[Math.floor(Math.random() * msgs.length)];
+    display.style.color = '';
+    let count = 0, lastIdx = -1;
+    game4Timer = setInterval(() => {
+        let idx = Math.floor(Math.random() * msgs.length);
+        if (msgs.length > 1 && idx === lastIdx) idx = (idx + 1) % msgs.length;
+        lastIdx = idx;
+        display.textContent = msgs[idx];
         count++;
         if (count > 15) {
-            clearInterval(interval);
+            clearInterval(game4Timer); game4Timer = null;
             display.style.color = 'var(--primary)';
         }
     }, 100);
 }
 
 /* Game 5: Hack - UPDATED LOGIC */
+function resetGame5() {
+    const lock = document.getElementById('lock-icon');
+    lock.textContent = '🔒❤️';
+    lock.style.filter = 'grayscale(1)';
+    const hint = document.getElementById('hack-hint');
+    hint.textContent = getTrans('games.g5.hint');
+    hint.style.color = '';
+    const input = document.getElementById('hack-input');
+    input.value = '';
+    if (!input.dataset.bound) {
+        input.dataset.bound = '1';
+        input.addEventListener('keydown', (e) => { if (e.key === 'Enter') game5Check(); });
+    }
+}
 function game5Check() {
     const input = document.getElementById('hack-input').value.toLowerCase().trim();
     const lock = document.getElementById('lock-icon');
@@ -210,11 +267,12 @@ function game5Check() {
     // Acceptable colors: red, white in TR, EN, ID
     const accepted = [
         'red', 'white',             // EN
-        'kırmızı', 'beyaz',         // TR
-        'merah', 'putih'            // ID
+        'kırmızı', 'kirmizi', 'beyaz', 'kirmizi beyaz', 'kırmızı beyaz', // TR
+        'merah', 'putih', 'merah putih', 'merah dan putih', 'red and white'  // ID
     ];
+    const norm = input.replace(/İ/g, 'i').replace(/\s+/g, ' ');
 
-    if (accepted.includes(input)) {
+    if (accepted.includes(norm)) {
         lock.style.filter = 'grayscale(0)';
         lock.textContent = '🔓💖';
         hint.textContent = getTrans('games.g5.success');
@@ -226,13 +284,14 @@ function game5Check() {
 }
 
 /* Game 6: Future Sim */
+const SIM_BTN = 'type="button" style="font:inherit;color:inherit;display:block"';
 function initGame6() {
     const container = document.getElementById('sim-content');
     container.innerHTML = `
     <p style="font-size:18px;">${getTrans('games.g6.step1')}</p>
-    <div class="sim-choice" onclick="game6Step(1)">${getTrans('games.g6.c1')}</div>
-    <div class="sim-choice" onclick="game6Step(2)">${getTrans('games.g6.c2')}</div>
-    <div class="sim-choice" onclick="game6Step(3)">${getTrans('games.g6.c3')}</div>
+    <button class="sim-choice" ${SIM_BTN} onclick="game6Step(1)">${getTrans('games.g6.c1')}</button>
+    <button class="sim-choice" ${SIM_BTN} onclick="game6Step(2)">${getTrans('games.g6.c2')}</button>
+    <button class="sim-choice" ${SIM_BTN} onclick="game6Step(3)">${getTrans('games.g6.c3')}</button>
   `;
 }
 
@@ -240,8 +299,8 @@ function game6Step() {
     const container = document.getElementById('sim-content');
     container.innerHTML = `
     <p style="font-size:18px;">${getTrans('games.g6.step2')}</p>
-    <div class="sim-choice" onclick="game6Finish()">${getTrans('games.g6.c4')}</div>
-    <div class="sim-choice" onclick="game6Finish()">${getTrans('games.g6.c5')}</div>
+    <button class="sim-choice" ${SIM_BTN} onclick="game6Finish()">${getTrans('games.g6.c4')}</button>
+    <button class="sim-choice" ${SIM_BTN} onclick="game6Finish()">${getTrans('games.g6.c5')}</button>
   `;
 }
 
@@ -250,6 +309,7 @@ function game6Finish() {
     container.innerHTML = `
     <h3 style="color:var(--primary); font-size:24px;">${getTrans('games.g6.finalTitle')}</h3>
     <p>${getTrans('games.g6.finalText')}</p>
+    <button class="btn" type="button" style="margin-top:16px" onclick="initGame6()">${gtxt('again')}</button>
   `;
 }
 
@@ -271,104 +331,128 @@ function game7Choose(optIndex) {
     else text = getTrans('games.g7.result3');
 
     result.textContent = text;
+    const again = document.createElement('div');
+    again.style.marginTop = '16px';
+    again.innerHTML = `<button class="btn" type="button" onclick="resetGame7()">${gtxt('again')}</button>`;
+    result.appendChild(again);
 }
 
 /* Common UI Helper */
-function drawGameOver(ctx, canvas, score, best, titleKey) {
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    ctx.fillStyle = 'white';
-    ctx.textAlign = 'center';
-
-    ctx.font = 'bold 32px sans-serif';
-    ctx.fillText(getTrans('games.g8.gameOver'), canvas.width / 2, canvas.height / 2 - 60);
-
-    ctx.font = '20px sans-serif';
-    ctx.fillText(`${getTrans('games.g8.score')}: ${score}`, canvas.width / 2, canvas.height / 2 - 10);
-    if (best) {
-        ctx.font = '16px sans-serif';
-        ctx.fillStyle = 'var(--primary)';
-        ctx.fillText(`${getTrans('games.g10.best')}: ${best}`, canvas.width / 2, canvas.height / 2 + 20);
+/* ───────── Ortak: kaybetmesiz, sonu mesajlı mini oyunlar ───────── */
+const GENTLE_TXT = {
+    tr: {
+        g8: 'Kalbin doldu 💖', g8h: 'Sepeti kaydır, kalpleri ve çiçekleri topla.',
+        g9: 'Kavuştuk! 😍', g9h: 'Zıplamak için dokun / Boşluk. Takılırsan sadece biraz yavaşlarsın.',
+        g10: 'Kalbin gökyüzüne ulaştı ✨', g10h: 'Kalbi uçurmak için dokun. Çarparsan nazikçe geri sekersin.',
+        again: 'Tekrar oyna', bumped: 'Hoop!'
+    },
+    id: {
+        g8: 'Hatimu penuh 💖', g8h: 'Geser keranjang, tangkap hati dan bunga.',
+        g9: 'Kita bertemu! 😍', g9h: 'Ketuk / Spasi untuk melompat. Kalau tersandung, kamu hanya melambat.',
+        g10: 'Hatimu sampai ke langit ✨', g10h: 'Ketuk untuk terbang. Kalau menabrak, kamu memantul pelan.',
+        again: 'Main lagi', bumped: 'Ups!'
+    },
+    en: {
+        g8: 'Your heart is full 💖', g8h: 'Slide the basket, catch hearts and flowers.',
+        g9: 'Together at last! 😍', g9h: 'Tap / Space to jump. If you trip, you only slow down.',
+        g10: 'Your heart reached the sky ✨', g10h: 'Tap to flutter. If you bump, you just bounce softly.',
+        again: 'Play again', bumped: 'Oops!'
     }
-
-    ctx.fillStyle = 'white';
-    ctx.font = '18px sans-serif';
-    ctx.fillText(getTrans('games.g8.restart'), canvas.width / 2, canvas.height / 2 + 80);
-
-    ctx.font = '40px serif';
-    ctx.fillText('🔄', canvas.width / 2, canvas.height / 2 + 130);
+};
+function gtxt(k) {
+    const l = localStorage.getItem('lang') || 'id';
+    return (GENTLE_TXT[l] || GENTLE_TXT.id)[k];
 }
 
-/* Game 8: Catch the Love */
+function drawHint(ctx, canvas, text) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,255,255,0.55)';
+    ctx.font = '13px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(text, canvas.width / 2, canvas.height - 10);
+    ctx.restore();
+}
+
+function drawFinish(ctx, canvas, title) {
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = 'white';
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 26px sans-serif';
+    ctx.fillText(title, canvas.width / 2, canvas.height / 2 - 20);
+    ctx.font = '18px sans-serif';
+    ctx.fillText(gtxt('again'), canvas.width / 2, canvas.height / 2 + 30);
+    ctx.font = '36px serif';
+    ctx.fillText('🔄', canvas.width / 2, canvas.height / 2 + 80);
+}
+
+/* Game 8: Kalp Yakalama — kaçırılanlar sadece kaybolur, 12 tane toplayınca biter */
 let game8Active = false;
 let game8State = 'playing';
 function initGame8() {
     game8Active = true;
     game8State = 'playing';
+    const GOAL = 12;
     const canvas = document.getElementById('g8-canvas');
     const ctx = canvas.getContext('2d');
     const scoreEl = document.getElementById('g8-score');
-    let score = 0;
-    let basket = { x: 175, y: 350, w: 50, h: 20 };
-    let items = [];
+    let caught = 0, items = [], last = 0, spawnT = 0;
+    const basket = { x: canvas.width / 2 - 30, y: canvas.height - 50, w: 60, h: 24 };
+    scoreEl.textContent = `0 / ${GOAL}`;
 
-    canvas.onmousemove = (e) => {
-        if (game8State !== 'playing') return;
+    const moveTo = (clientX) => {
         const rect = canvas.getBoundingClientRect();
-        basket.x = (e.clientX - rect.left) * (canvas.width / rect.width) - basket.w / 2;
+        basket.x = Math.max(0, Math.min(canvas.width - basket.w, (clientX - rect.left) * (canvas.width / rect.width) - basket.w / 2));
     };
-    canvas.ontouchmove = (e) => {
-        if (game8State !== 'playing') return;
-        const rect = canvas.getBoundingClientRect();
-        basket.x = (e.touches[0].clientX - rect.left) * (canvas.width / rect.width) - basket.w / 2;
-        e.preventDefault();
-    };
-    canvas.onclick = () => {
-        if (game8State === 'gameover') initGame8();
-    };
+    canvas.onmousemove = (e) => { if (game8State === 'playing') moveTo(e.clientX); };
+    canvas.ontouchmove = (e) => { if (game8State === 'playing') moveTo(e.touches[0].clientX); e.preventDefault(); };
+    canvas.onclick = () => { if (game8State === 'done') initGame8(); };
 
-    function spawn() {
-        if (!game8Active || game8State !== 'playing') return;
-        items.push({ x: Math.random() * (canvas.width - 20), y: -20, s: Math.random() * 2 + 1, char: Math.random() > 0.5 ? '❤️' : '🌸' });
-        setTimeout(spawn, 1000);
-    }
-    spawn();
-
-    function loop() {
+    function loop(ts) {
         if (!game8Active) return;
-        if (game8State === 'gameover') {
-            drawGameOver(ctx, canvas, score, null, 'games.g8.title');
-            return;
+        const dt = Math.min(0.05, (ts - (last || ts)) / 1000); last = ts;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        if (game8State === 'done') { drawFinish(ctx, canvas, gtxt('g8')); return; }
+
+        spawnT -= dt;
+        if (spawnT <= 0) {
+            items.push({ x: 15 + Math.random() * (canvas.width - 40), y: -20, v: 70 + Math.random() * 50, c: Math.random() > 0.4 ? '❤️' : '🌸' });
+            spawnT = 0.8;
         }
 
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = '#e11d48';
-        ctx.fillRect(basket.x, basket.y, basket.w, basket.h);
-        ctx.fillStyle = 'white';
-        ctx.font = '20px serif';
-        ctx.textAlign = 'left';
-        ctx.fillText('🧺', basket.x + 15, basket.y + 15);
-
-        items.forEach((p, i) => {
-            p.y += p.s;
-            ctx.fillText(p.char, p.x, p.y);
-
-            if (p.y > basket.y && p.y < basket.y + basket.h && p.x > basket.x && p.x < basket.x + basket.w) {
-                score++;
-                scoreEl.textContent = score;
-                items.splice(i, 1);
-            } else if (p.y > canvas.height) {
-                game8State = 'gameover';
+        ctx.textAlign = 'center';
+        ctx.font = '26px serif';
+        items = items.filter((p) => {
+            p.y += p.v * dt;
+            ctx.globalAlpha = p.y > canvas.height - 20 ? Math.max(0, (canvas.height - p.y) / 20) : 1;
+            ctx.fillText(p.c, p.x, p.y);
+            ctx.globalAlpha = 1;
+            if (p.y > basket.y && p.y < basket.y + basket.h + 10 && p.x > basket.x - 8 && p.x < basket.x + basket.w + 8) {
+                caught++;
+                scoreEl.textContent = `${caught} / ${GOAL}`;
+                return false;
             }
+            return p.y < canvas.height;
         });
 
+        ctx.font = '38px serif';
+        ctx.fillText('🧺', basket.x + basket.w / 2, basket.y + 28);
+
+        // dolan kalp
+        ctx.fillStyle = 'rgba(255,255,255,0.15)';
+        ctx.fillRect(40, 12, canvas.width - 80, 8);
+        ctx.fillStyle = '#fb7185';
+        ctx.fillRect(40, 12, (canvas.width - 80) * (caught / GOAL), 8);
+        drawHint(ctx, canvas, gtxt('g8h'));
+
+        if (caught >= GOAL) game8State = 'done';
         requestAnimationFrame(loop);
     }
-    loop();
+    requestAnimationFrame(loop);
 }
 
-/* Game 9: Long Distance Runner (Istanbul to Palu) */
+/* Game 9: Aşk Yolu — takılırsan yavaşlarsın, mesafeyi bitirince kavuşursun */
 let game9Active = false;
 let game9State = 'playing';
 function initGame9() {
@@ -376,180 +460,123 @@ function initGame9() {
     game9State = 'playing';
     const canvas = document.getElementById('g9-canvas');
     const ctx = canvas.getContext('2d');
-    let player = { x: 50, y: 150, w: 30, h: 30, dy: 0, jump: -8, ground: 150 };
-    let gravity = 0.4;
-    let obstacles = [];
-    let frame = 0;
-    const targetDistance = 14311;
-    let jumpParticles = [];
+    const targetDistance = 10421;
+    const GROUND = 150;
+    const player = { x: 60, y: GROUND, dy: 0 };
+    let obstacles = [], parts = [], dist = 0, speed = 1, slowT = 0, spawnD = 260, last = 0, bumpMsg = 0;
 
-    const handleAction = () => {
-        if (game9State === 'gameover') initGame9();
-        else if (player.y === player.ground) {
-            player.dy = player.jump;
-            createJumpParticle(player.x, player.y);
-        }
+    const jump = () => {
+        if (game9State === 'done') return initGame9();
+        if (player.y >= GROUND) { player.dy = -8; for (let i = 0; i < 3; i++) parts.push({ x: player.x, y: player.y, vx: Math.random() - 0.5, vy: -Math.random() * 2, life: 1 }); }
     };
+    window.onkeydown = (e) => { if (e.code === 'Space' && currentGameId === 9) { e.preventDefault(); jump(); } };
+    canvas.onclick = jump;
 
-    window.onkeydown = (e) => { if (e.code === 'Space') handleAction(); };
-    canvas.onclick = handleAction;
-
-    function createJumpParticle(x, y) {
-        for (let i = 0; i < 3; i++) jumpParticles.push({ x, y, vx: Math.random() - 0.5, vy: -Math.random() * 2, life: 1 });
-    }
-
-    function loop() {
+    function loop(ts) {
         if (!game9Active) return;
-        if (game9State === 'gameover') {
-            drawGameOver(ctx, canvas, Math.floor((frame / 2000) * targetDistance), null, 'games.g9.title');
-            return;
-        }
-
+        const dt = Math.min(0.05, (ts - (last || ts)) / 1000) * 60; last = ts;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        frame++;
-        const bgX1 = -(frame * 0.5) % canvas.width;
-        const bgX2 = -(frame * 1.5) % canvas.width;
+        if (game9State === 'done') { drawFinish(ctx, canvas, gtxt('g9')); return; }
 
-        ctx.fillStyle = 'rgba(255,255,255,0.05)';
-        ctx.textAlign = 'left';
-        ctx.fillText('🏙️      🏔️      🏙️', bgX1, 100);
-        ctx.fillText('🏙️      🏔️      🏙️', bgX1 + canvas.width, 100);
+        const v = slowT > 0 ? 0.45 : 1; slowT = Math.max(0, slowT - dt);
+        dist += 2.3 * v * dt;
+        const progress = Math.min(dist / 3600, 1);
+        const km = Math.floor(progress * targetDistance);
 
-        ctx.fillStyle = 'rgba(255,255,255,0.1)';
-        ctx.fillText('☁️    🌳    ☁️    🌲', bgX2, 140);
-        ctx.fillText('☁️    🌳    ☁️    🌲', bgX2 + canvas.width, 140);
+        ctx.textAlign = 'left'; ctx.font = '16px serif';
+        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        const b1 = -(dist * 0.5) % canvas.width, b2 = -(dist * 1.5) % canvas.width;
+        ctx.fillText('🏙️      🕌      🏙️      🌉', b1, 100); ctx.fillText('🏙️      🕌      🏙️      🌉', b1 + canvas.width, 100);
+        ctx.fillStyle = 'rgba(255,255,255,0.14)';
+        ctx.fillText('☁️    🌴    ☁️    🌊', b2, 140); ctx.fillText('☁️    🌴    ☁️    🌊', b2 + canvas.width, 140);
 
-        const progress = Math.min((frame / 2000), 1);
-        const currentKm = Math.floor(progress * targetDistance);
+        ctx.fillStyle = 'rgba(255,255,255,0.2)'; ctx.fillRect(50, 10, canvas.width - 100, 10);
+        ctx.fillStyle = '#fb7185'; ctx.fillRect(50, 10, (canvas.width - 100) * progress, 10);
+        ctx.fillStyle = 'white'; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`İstanbul ✈️ Makassar: ${km.toLocaleString()} km`, canvas.width / 2, 36);
 
-        ctx.fillStyle = 'rgba(255,255,255,0.2)';
-        ctx.fillRect(50, 10, canvas.width - 100, 10);
-        ctx.fillStyle = 'var(--primary)';
-        ctx.fillRect(50, 10, (canvas.width - 100) * progress, 10);
-        ctx.fillStyle = 'white';
-        ctx.font = '12px sans-serif';
-        ctx.fillText(`TR ✈️ ID: ${currentKm} km`, canvas.width / 2 - 40, 35);
+        parts = parts.filter((p) => { p.x += p.vx; p.y += p.vy; p.life -= 0.02; ctx.globalAlpha = Math.max(0, p.life); ctx.font = '14px serif'; ctx.fillText('❤️', p.x, p.y); ctx.globalAlpha = 1; return p.life > 0; });
 
-        jumpParticles.forEach((p, i) => {
-            p.x += p.vx; p.y += p.vy; p.life -= 0.02;
-            ctx.globalAlpha = p.life;
-            ctx.fillText('❤️', p.x, p.y);
-            if (p.life <= 0) jumpParticles.splice(i, 1);
-        });
+        player.dy += 0.4 * dt; player.y += player.dy * dt;
+        if (player.y > GROUND) { player.y = GROUND; player.dy = 0; }
+        ctx.globalAlpha = slowT > 0 && Math.floor(ts / 80) % 2 ? 0.4 : 1;
+        ctx.font = '30px serif'; ctx.fillText('🏃‍♀️', player.x, player.y);
         ctx.globalAlpha = 1;
 
-        player.dy += gravity;
-        player.y += player.dy;
-        if (player.y > player.ground) { player.y = player.ground; player.dy = 0; }
-        ctx.font = '30px serif';
-        ctx.fillText('🏃‍♀️', player.x, player.y);
-
-        if (frame % 100 === 0) obstacles.push({ x: 600, y: 155, char: Math.random() > 0.5 ? '🌵' : '🧱' });
-
-        obstacles.forEach((o, i) => {
-            o.x -= 4;
-            ctx.fillText(o.char, o.x, o.y);
-            if (o.x < -30) obstacles.splice(i, 1);
-            if (Math.abs(player.x - o.x) < 25 && Math.abs(player.y - o.y) < 25) {
-                game9State = 'gameover';
-            }
+        spawnD -= 2.3 * v * dt;
+        if (spawnD <= 0) { obstacles.push({ x: canvas.width + 20, c: Math.random() > 0.5 ? '🌵' : '🧱', hit: false }); spawnD = 200 + Math.random() * 120; }
+        obstacles = obstacles.filter((o) => {
+            o.x -= 4 * v * dt;
+            ctx.font = '28px serif'; ctx.fillText(o.c, o.x, GROUND + 5);
+            if (!o.hit && Math.abs(player.x - o.x) < 22 && player.y > GROUND - 24) { o.hit = true; slowT = 40; bumpMsg = 40; }
+            return o.x > -40;
         });
+        if (bumpMsg > 0) { bumpMsg -= dt; ctx.font = 'bold 14px sans-serif'; ctx.fillStyle = '#fda4af'; ctx.fillText(gtxt('bumped'), player.x + 10, GROUND - 40); }
+        drawHint(ctx, canvas, gtxt('g9h'));
 
-        if (progress >= 1) {
-            game9State = 'success';
-            drawGameOver(ctx, canvas, targetDistance, null, 'games.g9.success');
-            return;
-        }
-
+        if (progress >= 1) game9State = 'done';
         requestAnimationFrame(loop);
     }
-    loop();
+    requestAnimationFrame(loop);
 }
 
-/* Game 10: Flappy Heart */
+/* Game 10: Flappy Heart — çarparsan yumuşakça geri sekersin, 12 geçit geçince biter */
 let game10Active = false;
 let game10State = 'playing';
 function initGame10() {
     game10Active = true;
     game10State = 'playing';
+    const GOAL = 12;
     const canvas = document.getElementById('g10-canvas');
     const ctx = canvas.getContext('2d');
     const scoreEl = document.getElementById('g10-score');
-    let score = 0;
-    let bestScore = localStorage.getItem('g10_best') || 0;
-    let heart = { x: 50, y: 250, v: 0, gravity: 0.2, jump: -4.5, angle: 0 };
-    let pipes = [];
-    let bgScroll = 0;
+    let passed = 0, pipes = [], bg = 0, last = 0, bump = 0;
+    const heart = { x: 70, y: 250, v: 0 };
+    scoreEl.textContent = `0 / ${GOAL}`;
 
-    canvas.onclick = () => {
-        if (game10State === 'gameover') initGame10();
-        else heart.v = heart.jump;
-    };
+    canvas.onclick = () => { if (game10State === 'done') initGame10(); else heart.v = -4.2; };
+    canvas.ontouchstart = (e) => { e.preventDefault(); canvas.onclick(); };
 
-    function loop() {
+    function loop(ts) {
         if (!game10Active) return;
-        if (game10State === 'gameover') {
-            drawGameOver(ctx, canvas, score, bestScore, 'games.g10.title');
-            return;
-        }
-
+        const dt = Math.min(0.05, (ts - (last || ts)) / 1000) * 60; last = ts;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (game10State === 'done') { drawFinish(ctx, canvas, gtxt('g10')); return; }
 
-        bgScroll -= 0.5;
-        ctx.fillStyle = 'rgba(255,255,255,0.08)';
-        ctx.font = '40px serif';
-        ctx.textAlign = 'left';
-        for (let i = 0; i < 5; i++) {
-            ctx.fillText('☁️', (bgScroll % 200) + i * 200, 100);
-            ctx.fillText('☁️', (bgScroll * 1.5 % 300) + i * 300, 300);
+        bg -= 0.5 * dt;
+        ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.font = '40px serif'; ctx.textAlign = 'left';
+        for (let i = 0; i < 5; i++) { ctx.fillText('☁️', (bg % 200) + i * 200, 100); ctx.fillText('☁️', (bg * 1.5 % 300) + i * 300, 300); }
+
+        heart.v += 0.18 * dt; heart.y += heart.v * dt;
+        if (heart.y > canvas.height - 20) { heart.y = canvas.height - 20; heart.v = -3; bump = 20; }
+        if (heart.y < 20) { heart.y = 20; heart.v = 1; }
+
+        if (!pipes.length || pipes[pipes.length - 1].x < 200) {
+            const gap = 190, top = 50 + Math.random() * (canvas.height - gap - 100);
+            pipes.push({ x: canvas.width + 10, top, bottom: top + gap, passed: false });
         }
-
-        heart.v += heart.gravity;
-        heart.y += heart.v;
-        heart.angle = Math.min(Math.PI / 4, Math.max(-Math.PI / 4, heart.v * 0.1));
-
-        ctx.save();
-        ctx.translate(heart.x + 15, heart.y - 15);
-        ctx.rotate(heart.angle);
-        ctx.font = '30px serif';
-        ctx.fillText('❤️', -15, 15);
-        ctx.restore();
-
-        if (pipes.length === 0 || pipes[pipes.length - 1].x < 220) {
-            let gap = 160;
-            let topH = 50 + Math.random() * (canvas.height - gap - 100);
-            pipes.push({ x: 400, top: topH, bottom: topH + gap, passed: false });
-        }
-
-        pipes.forEach((p, i) => {
-            p.x -= 2;
+        pipes = pipes.filter((p) => {
+            p.x -= 1.8 * dt;
             ctx.fillStyle = 'rgba(255,255,255,0.25)';
-            ctx.beginPath();
-            ctx.roundRect(p.x, 0, 45, p.top, [0, 0, 10, 10]);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.roundRect(p.x, p.bottom, 45, canvas.height - p.bottom, [10, 10, 0, 0]);
-            ctx.fill();
-
-            if (!p.passed && p.x < heart.x) {
-                score++;
-                p.passed = true;
-                scoreEl.innerHTML = `${score} <small>(Best: ${bestScore})</small>`;
+            ctx.beginPath(); ctx.roundRect(p.x, 0, 45, p.top, [0, 0, 10, 10]); ctx.fill();
+            ctx.beginPath(); ctx.roundRect(p.x, p.bottom, 45, canvas.height - p.bottom, [10, 10, 0, 0]); ctx.fill();
+            if (p.x < heart.x + 14 && p.x + 45 > heart.x - 14) {
+                if (heart.y - 14 < p.top) { heart.y = p.top + 14; heart.v = 2; bump = 20; }
+                else if (heart.y + 14 > p.bottom) { heart.y = p.bottom - 14; heart.v = -3.5; bump = 20; }
             }
-            if (p.x < -50) pipes.splice(i, 1);
-
-            if (p.x < heart.x + 25 && p.x + 45 > heart.x && (heart.y - 20 < p.top || heart.y > p.bottom)) {
-                game10State = 'gameover';
-                if (score > bestScore) localStorage.setItem('g10_best', score);
-            }
+            if (!p.passed && p.x + 45 < heart.x) { p.passed = true; passed++; scoreEl.textContent = `${passed} / ${GOAL}`; }
+            return p.x > -60;
         });
 
-        if (heart.y > canvas.height || heart.y < 0) {
-            game10State = 'gameover';
-            if (score > bestScore) localStorage.setItem('g10_best', score);
-        }
+        bump = Math.max(0, bump - dt);
+        ctx.font = '30px serif'; ctx.textAlign = 'center';
+        ctx.globalAlpha = bump > 0 && Math.floor(ts / 80) % 2 ? 0.45 : 1;
+        ctx.fillText('❤️', heart.x, heart.y + 10);
+        ctx.globalAlpha = 1;
+        drawHint(ctx, canvas, gtxt('g10h'));
 
+        if (passed >= GOAL) game10State = 'done';
         requestAnimationFrame(loop);
     }
-    loop();
+    requestAnimationFrame(loop);
 }
