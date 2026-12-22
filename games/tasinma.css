@@ -1,0 +1,52 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100dvh;
+  font-family: "Manrope", system-ui, sans-serif;
+  color: #f3e9dc;
+  background: radial-gradient(900px 600px at 80% 0%, #4a2552, transparent 70%), #130f24;
+}
+
+button, a { font: inherit; color: inherit; cursor: pointer; }
+
+.tb-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 12px 10px; }
+.tb-top a, .tb-top button { white-space: nowrap; min-width: 40px; min-height: 40px; display: grid; place-items: center; padding: 0 14px; border-radius: 99px; border: 1px solid rgba(243, 233, 220, .2); background: rgba(243, 233, 220, .06); text-decoration: none; }
+.tb-dots { display: flex; gap: 6px; }
+.tb-top .tb-dots button { padding: 0; font-size: 1.1rem; }
+.tb-top .tb-dots button.on { background: #ffab76; border-color: #ffab76; }
+.tb-top .tb-dots button:disabled { opacity: .35; cursor: default; }
+
+main { width: min(100%, 900px, calc((100dvh - 320px) * 900 / 700)); min-width: min(100%, 560px); margin: 0 auto; padding: 0 8px 20px; text-align: center; }
+h1 { font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: clamp(1.4rem, 4vw, 2rem); }
+.tb-hint { min-height: 1.5em; margin: 2px 0 8px; font-size: .92rem; color: #ffd2a8; }
+
+.tb-stage { border-radius: 24px; overflow: hidden; box-shadow: 0 30px 70px -30px #000; line-height: 0; }
+#tb-svg { width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+#tb-svg .grab { cursor: grab; }
+#tb-svg .held { cursor: grabbing; filter: drop-shadow(0 14px 8px rgba(0, 0, 0, .35)); }
+#tb-svg .spot { cursor: pointer; animation: pulse 1.4s ease-in-out infinite; }
+#tb-svg .box { cursor: pointer; }
+#tb-svg .wig { animation: wig 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+#tb-svg .pop { animation: pop .45s cubic-bezier(.2, 1.8, .4, 1); transform-box: fill-box; transform-origin: 50% 100%; }
+#tb-svg .heart { animation: rise 1.6s ease-out forwards; pointer-events: none; }
+@keyframes pulse { 50% { opacity: .45; } }
+@keyframes wig { 0%, 86%, 100% { transform: rotate(0); } 90% { transform: rotate(-3deg); } 95% { transform: rotate(3deg); } }
+@keyframes pop { from { transform: scale(.2); } }
+@keyframes rise { from { opacity: 1; } to { opacity: 0; transform: translateY(-110px); } }
+
+.tb-say { min-height: 3.4em; display: flex; align-items: center; justify-content: center; margin: 10px 0; padding: 0 6px; font-family: "Caveat", cursive; font-size: clamp(1.3rem, 4.5vw, 1.7rem); line-height: 1.15; }
+.tb-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
+.tb-walls { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: #c9c2d6; }
+.tb-walls button { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(243, 233, 220, .3); }
+.tb-walls button.on { border-color: #fff; box-shadow: 0 0 0 3px #ffab76; }
+.tb-next, .tb-card button, .tb-card a { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; padding: 0 24px; border: 0; border-radius: 99px; background: linear-gradient(120deg, #ffab76, #ff6f7d); color: #2a0f1c; font-weight: 800; text-decoration: none; }
+.tb-card .ghost { background: transparent; border: 1px solid rgba(243, 233, 220, .3); color: #f3e9dc; }
+
+.tb-modal { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 18px; background: rgba(10, 8, 20, .74); overflow: auto; }
+.tb-card { width: min(100%, 460px); padding: 30px 24px; border-radius: 28px; background: #221a38; border: 1px solid rgba(243, 233, 220, .16); text-align: center; }
+.tb-card h2 { font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: 1.8rem; margin-bottom: 10px; }
+.tb-card p { font-family: "Caveat", cursive; font-size: 1.45rem; line-height: 1.2; margin-bottom: 18px; white-space: pre-line; }
+.tb-card div { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+@media (prefers-reduced-motion: reduce) { #tb-svg * { animation: none !important; } }

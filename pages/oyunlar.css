@@ -59,3 +59,9 @@
 .big-game.home { grid-column: 1 / -1; background: linear-gradient(180deg, #7ea2d8, #c9b6dd 60%, #f2c4ae); }
 .big-game.home svg { aspect-ratio: 800 / 220; }
 @media (max-width: 720px) { .big-game.home svg { aspect-ratio: 400 / 220; } }
+.big-game.move { grid-column: 1 / -1; background: linear-gradient(180deg, #5c3d78, #c0684f); }
+.big-game.move svg { aspect-ratio: 800 / 220; }
+@media (max-width: 720px) { .big-game.move svg { aspect-ratio: 400 / 220; } }
+.big-game.meet { grid-column: 1 / -1; background: linear-gradient(180deg, #3a2458, #e0846a); }
+.big-game.meet svg { aspect-ratio: 800 / 220; }
+@media (max-width: 720px) { .big-game.meet svg { aspect-ratio: 400 / 220; } }
