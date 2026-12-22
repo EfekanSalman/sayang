@@ -137,6 +137,8 @@
     noise = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
     var d = noise.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   }
+  // phones only unlock sound on a finished tap, not on pointerdown
+  ['touchend', 'click'].forEach(function (t) { document.addEventListener(t, audio, true); });
   function tone(f, dur, type, vol, at, slide) {
     if (!AC || muted) return;
     var t = at || AC.currentTime, o = AC.createOscillator(), g = AC.createGain();

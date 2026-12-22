@@ -103,6 +103,13 @@
 
   /* ---------- sound ---------- */
   let ac;
+  // phones only unlock sound on a finished tap, not on pointerdown
+  ['touchend', 'click'].forEach(t => document.addEventListener(t, () => {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+    } catch (_) { /* no audio */ }
+  }, true));
   function tone(freq, dur = .12, type = 'sine', vol = .07, delay = 0) {
     if (!S.sound) return;
     try {

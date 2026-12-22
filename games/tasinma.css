@@ -50,3 +50,16 @@ h1 { font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: clamp
 .tb-card div { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 
 @media (prefers-reduced-motion: reduce) { #tb-svg * { animation: none !important; } }
+
+/* phone held sideways: text and controls on the left, the whole room on the right */
+@media (orientation: landscape) and (max-height: 520px) {
+  .tb-top { padding: 6px 10px; }
+  main { display: grid; grid-template-columns: minmax(0, 230px) auto; grid-template-rows: auto auto 1fr auto; justify-content: center; align-content: start; column-gap: 16px; width: 100%; min-width: 0; padding-bottom: 4px; }
+  h1 { grid-column: 1; font-size: 1.1rem; }
+  .tb-hint { grid-column: 1; }
+  .tb-stage { grid-column: 2; grid-row: 1 / span 4; align-self: start; width: min(calc((100dvh - 62px) * 900 / 700), calc(100vw - 270px)); border-radius: 18px; }
+  .tb-say { grid-column: 1; grid-row: 3; font-size: 1.15rem; margin: 4px 0; }
+  .tb-row { grid-column: 1; grid-row: 4; gap: 8px; }
+  .tb-walls button { width: 28px; height: 28px; }
+  .tb-next { min-height: 38px; }
+}
