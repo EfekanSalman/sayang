@@ -7,37 +7,66 @@
   <title data-i18n="postcard.title">Pos & Surat</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,200..600;1,9..144,200..600&family=Manrope:wght@400..800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="pages/postcard.css">
 </head>
 
-<body>
+<body class="cinema postcard-page">
   <header class="site-header" data-site-header></header>
-  <main class="container">
-    <section class="card postcard">
-      <div class="stamp" data-i18n="postcard.stamp">✉️</div>
-      <div class="postcard-left">
-        <div class="paper paper-dark ruled handwriting" style="padding:16px;">
-          <h2 data-i18n="postcard.greeting">Sayangku,</h2>
-          <p data-i18n="postcard.p1">Meskipun kau jauh, aku membisikkan namamu pada cahaya pertama setiap pagi. Bahkan
-            di tengah kebisingan kota, kau ada di tempat paling sunyi di hatiku.</p>
-          <div class="heart-divider"></div>
-          <p data-i18n="postcard.p2">Suatu hari kita akan melihat dari jendela yang sama; menyeruput kopi dari cangkir
-            yang sama, dan mengucapkan harapan di bawah langit yang sama.</p>
-          <ul class="promise-list">
-            <li data-i18n="postcard.check1">Aku akan memperkecil setiap jarak, selangkah demi selangkah.</li>
-            <li data-i18n="postcard.check2">Aku akan mengumpulkan momen-momen terindah, agar kau tersenyum.</li>
-            <li data-i18n="postcard.check3">Aku akan selalu menjadi hembusan angin musim semi yang lembut di hatimu.
-            </li>
-          </ul>
-          <p class="signature" data-i18n="postcard.signature">— Di sisi hatimu</p>
-        </div>
+  <main class="container pc-main">
+    <div class="pc-tilt">
+      <div class="pc" id="pc">
+        <section class="pc-face pc-front">
+          <svg class="scene" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="pcSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0d24"/><stop offset=".45" stop-color="#2b2158"/><stop offset=".75" stop-color="#a8486a"/><stop offset="1" stop-color="#ffab76"/></linearGradient>
+              <linearGradient id="pcSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a3f61"/><stop offset=".3" stop-color="#2a1b47"/><stop offset="1" stop-color="#07080f"/></linearGradient>
+              <radialGradient id="pcHalo"><stop offset="0" stop-color="#ffdfb8" stop-opacity=".6"/><stop offset="1" stop-color="#ffdfb8" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="800" height="400" fill="url(#pcSky)"/>
+            <circle cx="640" cy="120" r="120" fill="url(#pcHalo)"/><circle cx="640" cy="120" r="34" fill="#fbe8c4"/>
+            <g fill="#fff"><circle cx="70" cy="60" r="1.5"/><circle cx="170" cy="120" r="1"/><circle cx="260" cy="45" r="1.6"/><circle cx="380" cy="90" r="1"/><circle cx="470" cy="40" r="1.3"/><circle cx="740" cy="55" r="1.2"/><circle cx="520" cy="150" r="1"/><circle cx="110" cy="180" r="1.2"/></g>
+            <path d="M0 350q90-34 190-14t210-22 210 18 190-8v76H0z" fill="#3a1f4a"/>
+            <g fill="#0b0716">
+              <path d="M130.0 400v-46.0h32.0a20.0 20.0 0 0 1 40.0 0h4.0v-26.0a44.0 44.0 0 0 1 88.0 0v26.0h4.0a20.0 20.0 0 0 1 40.0 0h32.0v46.0zM112.0 400v-190.0l4.0 -28.0l4.0 28.0v190.0zM140.0 400v-150.0l4.0 -28.0l4.0 28.0v150.0zM352.0 400v-150.0l4.0 -28.0l4.0 28.0v150.0zM380.0 400v-190.0l4.0 -28.0l4.0 28.0v190.0z"/>
+              <path d="M430.6 400v-28.5h19.8a12.4 12.4 0 0 1 24.8 0h2.5v-16.1a27.3 27.3 0 0 1 54.6 0v16.1h2.5a12.4 12.4 0 0 1 24.8 0h19.8v28.5zM419.4 400v-117.8l2.5 -17.4l2.5 17.4v117.8zM436.8 400v-93.0l2.5 -17.4l2.5 17.4v93.0zM568.2 400v-93.0l2.5 -17.4l2.5 17.4v93.0zM585.6 400v-117.8l2.5 -17.4l2.5 17.4v117.8z"/>
+              <path d="M668 400V300h-8v-12h8v-22h-6l30-52 30 52h-6v22h8v12h-8v100z"/>
+              <path d="M0 400v-30h40v-12h34v24h46v-20h30v26h600v-34h50v46z"/>
+            </g>
+            <g fill="#ffd394"><rect x="60" y="372" width="3" height="4"/><rect x="95" y="380" width="3" height="4"/><rect x="130" y="366" width="3" height="4"/><rect x="520" y="378" width="3" height="4"/><rect x="560" y="362" width="3" height="4"/><rect x="600" y="382" width="3" height="4"/><rect x="668" y="338" width="3" height="4"/><rect x="690" y="338" width="3" height="4"/><rect x="712" y="338" width="3" height="4"/><rect x="740" y="376" width="3" height="4"/><rect x="300" y="384" width="3" height="4"/><rect x="345" y="384" width="3" height="4"/><rect x="390" y="384" width="3" height="4"/><rect x="770" y="384" width="3" height="4"/><rect x="30" y="386" width="3" height="4"/></g>
+            <rect y="398" width="800" height="122" fill="url(#pcSea)"/>
+            <g class="glint" stroke="#ffdcae" stroke-linecap="round" stroke-width="2"><path d="M612 414h56M626 430h30M598 448h70M634 466h26M610 486h48"/></g>
+            <g class="glint two" stroke="#ff9d9d" stroke-linecap="round" stroke-width="1.6" opacity=".5"><path d="M120 424h60M300 452h90M430 420h44M200 484h70M480 476h60M730 436h40"/></g>
+            <g class="boat" fill="#080611"><path d="M300 430h110l-12 16h-86z"/><path d="M316 416h72v14h-72zM332 406h38v10h-38zM346 392h10v14h-10z"/><g fill="#ffd394"><path d="M324 420h5v5h-5zM338 420h5v5h-5zM352 420h5v5h-5zM366 420h5v5h-5z"/></g></g>
+          </svg>
+          <p class="pc-title">Istanbul</p>
+        </section>
+        <section class="pc-face pc-back">
+          <div class="pc-msg">
+            <h2 data-i18n="postcard.greeting">Sayangku,</h2>
+            <p data-i18n="postcard.p1"></p>
+            <p data-i18n="postcard.p2"></p>
+            <ul>
+              <li data-i18n="postcard.check1"></li>
+              <li data-i18n="postcard.check2"></li>
+              <li data-i18n="postcard.check3"></li>
+            </ul>
+            <p class="signature" data-i18n="postcard.signature"></p>
+          </div>
+          <div class="pc-addr">
+            <div class="pc-post" aria-hidden="true">
+              <svg class="pc-mark" viewBox="0 0 170 90"><circle cx="45" cy="45" r="38"/><circle cx="45" cy="45" r="28"/><text x="45" y="43">ISTANBUL</text><text x="45" y="57">TR</text><path d="M88 28q10-8 20 0t20 0 20 0 18 0M88 44q10-8 20 0t20 0 20 0 18 0M88 60q10-8 20 0t20 0 20 0 18 0"/></svg>
+              <svg class="pc-stamp" viewBox="0 0 80 96"><rect width="80" height="96" fill="#fbf1de"/><rect x="7" y="7" width="66" height="82" fill="#1b1c46"/><circle cx="56" cy="24" r="8" fill="#fbe8c4"/><path d="M7 70q20-12 34-4t32-6v29H7z" fill="#c0586a"/><path d="M28 74V42h-4v-5h4v-8h-3l12-18 12 18h-3v8h4v5h-4v32z" fill="#0b0716"/></svg>
+            </div>
+            <address data-i18n="postcard.from"></address>
+            <address class="to" data-i18n="postcard.to"></address>
+          </div>
+        </section>
       </div>
-      <div class="postcard-right">
-        <address class="from" data-i18n="postcard.from">Pengirim: Canim — Turki</address>
-        <address class="to" data-i18n="postcard.to">Penerima: My Sayang — Makassar, Indonesia</address>
-      </div>
-    </section>
+    </div>
+    <div class="pc-actions"><button type="button" class="btn" id="flipBtn" aria-pressed="false"></button></div>
   </main>
   <footer class="site-footer" data-site-footer></footer>
   <script src="script.js"></script>
@@ -45,7 +74,9 @@
   <script src="translations-ist.js"></script>
   <script src="site-config.js"></script>
   <script src="site.js"></script>
+  <script src="pages/postcard.js"></script>
   <script src="i18n.js"></script>
+  <script src="fx.js"></script>
 </body>
 
 </html>

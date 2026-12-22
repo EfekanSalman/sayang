@@ -6,40 +6,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="ist.meta.title">Untukmu — Istanbul menunggumu</title>
   <meta name="description" content="Istanbul ⇄ Makassar — surat, peta, dan impian untukmu.">
-  <meta name="theme-color" content="#140f2b">
+  <meta name="theme-color" content="#06070f">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,200..600;1,9..144,200..600&family=Manrope:wght@400..800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="home.css">
 </head>
 
-<body>
+<body class="cinema">
   <header class="site-header" data-site-header></header>
 
   <main class="landing">
 
     <!-- ═════════ Hero ═════════ -->
-    <section class="hero-istanbul" id="top">
-      <div class="stars" data-stars="90"></div>
-      <div class="hero-moon" id="heroMoon"></div>
-
-      <svg class="hero-plane" viewBox="0 0 120 30" aria-hidden="true">
-        <path d="M2 15 18 11 26 3H31L27 11H46L52 7H56L53 12H64C68 12 70 14 70 15 70 16 68 18 64 18H53L56 23H52L46 19H27L31 27H26L18 19Z" fill="currentColor" />
-        <path d="M76 15H118" stroke="currentColor" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" opacity=".6" />
-      </svg>
-
-      <div class="hero-copy">
-        <span class="eyebrow">Makassar ✈ Istanbul</span>
-        <h1 data-i18n="ist.hero.title">Istanbul menunggumu</h1>
-        <p class="lead" data-i18n="ist.hero.sub"></p>
-        <div class="hero-cta">
-          <a class="btn" href="#rota" data-i18n="ist.hero.ctaRoute"></a>
-          <a class="btn btn-ghost" href="letter.html" data-i18n="ist.hero.ctaLetter"></a>
+    <section class="sea-hero" id="top">
+      <canvas id="sea" aria-hidden="true"></canvas>
+      <div class="sea-copy">
+        <p class="sea-kicker" data-home="kicker">Makassar ✈ Istanbul</p>
+        <h1 class="sea-title">Istanbul menunggumu</h1>
+        <p class="sea-lead" data-i18n="ist.hero.sub"></p>
+        <div class="sea-cta">
+          <a class="btn" href="letter.html" data-i18n="ist.hero.ctaLetter"></a>
+          <a class="btn btn-ghost" href="#rota" data-i18n="ist.hero.ctaRoute"></a>
         </div>
       </div>
+      <span class="sea-hint" data-home="hint"></span>
+    </section>
 
-      <div class="skyline-wrap" data-skyline></div>
-      <a class="scroll-hint" href="#sky"><span data-i18n="ist.hero.scroll"></span></a>
+    <!-- ═════════ Yolculuk ═════════ -->
+    <section class="journey" id="journey">
+      <div class="journey-stick">
+        <canvas aria-hidden="true"></canvas>
+        <div class="journey-head">
+          <span class="eyebrow" data-home="journeyEyebrow"></span>
+          <h2 data-home="journeyTitle"></h2>
+        </div>
+        <div class="journey-hud">
+          <div class="journey-km"><b id="journeyKm">10.421</b><small data-home="km"></small></div>
+          <p class="journey-note" id="journeyNote"></p>
+        </div>
+      </div>
     </section>
 
     <!-- ═════════ Aynı gökyüzü ═════════ -->
@@ -96,9 +104,9 @@
     </section>
 
     <!-- ═════════ Rota ═════════ -->
-    <section class="section" id="rota">
-      <div class="container">
-        <div class="section-head reveal">
+    <section class="gallery-sec" id="rota">
+      <div class="gallery-stick">
+        <div class="section-head">
           <span class="eyebrow" data-i18n="ist.route.eyebrow"></span>
           <h2 class="section-title" data-i18n="ist.route.title"></h2>
           <p class="section-sub" data-i18n="ist.route.sub"></p>
@@ -107,7 +115,7 @@
 
         <div class="places" id="places"></div>
 
-        <div class="route-summary reveal">
+        <div class="route-summary">
           <span class="route-count" id="routeCount"></span>
           <button class="btn btn-ghost" type="button" id="copyWishes" data-i18n="ist.route.copy"></button>
         </div>
@@ -115,7 +123,7 @@
     </section>
 
     <!-- ═════════ Bir gün ═════════ -->
-    <section class="section" id="gun">
+    <section class="section day-sec" id="gun">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow" data-i18n="ist.day.eyebrow"></span>
@@ -124,6 +132,15 @@
           <div class="ornament"></div>
         </div>
 
+        <div class="day-layout">
+        <div class="day-dial" aria-hidden="true">
+          <b id="dayClock">08:30</b>
+          <svg viewBox="0 0 400 220">
+            <path d="M20 200 A180 180 0 0 1 380 200" fill="none" stroke="rgba(243,233,220,.25)" stroke-dasharray="2 8"/>
+            <path d="M0 200 H400" stroke="rgba(243,233,220,.2)"/>
+            <g class="orb" id="dayOrb" style="transform:translate(20px,200px)"><circle r="17" fill="#ffcf9a"/><circle r="34" fill="#ffcf9a" opacity=".14"/></g>
+          </svg>
+        </div>
         <div class="day">
           <div class="day-step reveal">
             <div class="day-time" data-i18n="ist.day.s1.time">08:30</div>
@@ -150,6 +167,7 @@
             <div class="day-card"><h3 data-i18n="ist.day.s6.title"></h3><p data-i18n="ist.day.s6.text"></p></div>
           </div>
         </div>
+        </div>
       </div>
     </section>
 
@@ -162,20 +180,9 @@
           <p class="section-sub" data-i18n="ist.food.sub"></p>
           <div class="ornament"></div>
         </div>
-        <div class="chips reveal">
-          <span class="chip">Simit</span>
-          <span class="chip">Çay</span>
-          <span class="chip">Türk Kahvesi</span>
-          <span class="chip">Baklava</span>
-          <span class="chip">Lokum</span>
-          <span class="chip">Balık Ekmek</span>
-          <span class="chip">Künefe</span>
-          <span class="chip">Menemen</span>
-          <span class="chip">Kumpir</span>
-          <span class="chip">Salep</span>
-          <span class="chip">Dondurma</span>
-        </div>
       </div>
+      <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Simit</span><span>Çay</span><span>Türk Kahvesi</span><span>Baklava</span><span>Lokum</span><span>Balık Ekmek</span><span>Simit</span><span>Çay</span><span>Türk Kahvesi</span><span>Baklava</span><span>Lokum</span><span>Balık Ekmek</span></div></div>
+      <div class="marquee rev" aria-hidden="true"><div class="marquee-track"><span>Künefe</span><span>Menemen</span><span>Kumpir</span><span>Salep</span><span>Dondurma</span><span>Künefe</span><span>Menemen</span><span>Kumpir</span><span>Salep</span><span>Dondurma</span></div></div>
     </section>
 
     <!-- ═════════ Söz ═════════ -->
@@ -219,15 +226,15 @@
           <div class="ornament"></div>
         </div>
         <div class="world">
-          <a class="reveal" href="letter.html"><span class="w-icon">💌</span><h3 data-i18n="ist.world.letter.title"></h3><p data-i18n="ist.world.letter.text"></p></a>
-          <a class="reveal" href="turkce.html" style="--d:80ms"><span class="w-icon">🗣️</span><h3 data-i18n="ist.world.learn.title"></h3><p data-i18n="ist.world.learn.text"></p></a>
-          <a class="reveal" href="oyunlar.html" style="--d:160ms"><span class="w-icon">🎮</span><h3 data-i18n="ist.world.arcade.title"></h3><p data-i18n="ist.world.arcade.text"></p></a>
-          <a class="reveal" href="kazi.html"><span class="w-icon">✨</span><h3 data-i18n="ist.world.scratch.title"></h3><p data-i18n="ist.world.scratch.text"></p></a>
-          <a class="reveal" href="map.html" style="--d:80ms"><span class="w-icon">🧭</span><h3 data-i18n="ist.world.map.title"></h3><p data-i18n="ist.world.map.text"></p></a>
-          <a class="reveal" href="reasons.html" style="--d:160ms"><span class="w-icon">🏺</span><h3 data-i18n="ist.world.jar.title"></h3><p data-i18n="ist.world.jar.text"></p></a>
-          <a class="reveal" href="garden.html"><span class="w-icon">🌷</span><h3 data-i18n="ist.world.garden.title"></h3><p data-i18n="ist.world.garden.text"></p></a>
-          <a class="reveal" href="postcard.html" style="--d:80ms"><span class="w-icon">📮</span><h3 data-i18n="ist.world.postcard.title"></h3><p data-i18n="ist.world.postcard.text"></p></a>
-          <a class="reveal" href="romantic_games.html" style="--d:160ms"><span class="w-icon">🎲</span><h3 data-i18n="ist.world.minigames.title"></h3><p data-i18n="ist.world.minigames.text"></p></a>
+          <a class="reveal" href="letter.html"><i class="fill"></i><span class="w-icon">💌</span><h3 data-i18n="ist.world.letter.title"></h3><p data-i18n="ist.world.letter.text"></p></a>
+          <a class="reveal" href="turkce.html" style="--d:80ms"><i class="fill"></i><span class="w-icon">🗣️</span><h3 data-i18n="ist.world.learn.title"></h3><p data-i18n="ist.world.learn.text"></p></a>
+          <a class="reveal" href="oyunlar.html" style="--d:160ms"><i class="fill"></i><span class="w-icon">🎮</span><h3 data-i18n="ist.world.arcade.title"></h3><p data-i18n="ist.world.arcade.text"></p></a>
+          <a class="reveal" href="kazi.html"><i class="fill"></i><span class="w-icon">✨</span><h3 data-i18n="ist.world.scratch.title"></h3><p data-i18n="ist.world.scratch.text"></p></a>
+          <a class="reveal" href="map.html" style="--d:80ms"><i class="fill"></i><span class="w-icon">🧭</span><h3 data-i18n="ist.world.map.title"></h3><p data-i18n="ist.world.map.text"></p></a>
+          <a class="reveal" href="reasons.html" style="--d:160ms"><i class="fill"></i><span class="w-icon">🏺</span><h3 data-i18n="ist.world.jar.title"></h3><p data-i18n="ist.world.jar.text"></p></a>
+          <a class="reveal" href="garden.html"><i class="fill"></i><span class="w-icon">🌷</span><h3 data-i18n="ist.world.garden.title"></h3><p data-i18n="ist.world.garden.text"></p></a>
+          <a class="reveal" href="postcard.html" style="--d:80ms"><i class="fill"></i><span class="w-icon">📮</span><h3 data-i18n="ist.world.postcard.title"></h3><p data-i18n="ist.world.postcard.text"></p></a>
+          <a class="reveal" href="romantic_games.html" style="--d:160ms"><i class="fill"></i><span class="w-icon">🎲</span><h3 data-i18n="ist.world.minigames.title"></h3><p data-i18n="ist.world.minigames.text"></p></a>
         </div>
       </div>
     </section>
@@ -243,6 +250,7 @@
   <script src="site.js"></script>
   <script src="places-data.js"></script>
   <script src="istanbul.js"></script>
+  <script src="home.js"></script>
   <script>
     (function () {
       var el = document.getElementById('promiseSign');
@@ -250,6 +258,7 @@
     })();
   </script>
   <script src="i18n.js"></script>
+  <script src="fx.js"></script>
 </body>
 
 </html>

@@ -7,85 +7,98 @@
   <title data-i18n="letter.title">Surat Digital</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,200..600;1,9..144,200..600&family=Manrope:wght@400..800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="pages/letter.css">
 </head>
 
-<body>
+<body class="cinema letter-page">
   <header class="site-header" data-site-header></header>
-  <main class="container">
-    <div class="card">
-      <div class="envelope" id="envelope">
-        <div class="flap"></div>
-        <div class="pocket"></div>
-        <div class="seal">💗</div>
-        <div class="letter paper paper-dark ruled handwriting">
-          <div class="postal-stamp">
-            <div class="city" data-i18n="letter.stampCity">ISTANBUL</div><span data-i18n="letter.stampType">POST • AIR
-              MAIL</span>
+  <main class="container letter-main">
+    <section class="letter-stage">
+      <canvas class="dust" aria-hidden="true"></canvas>
+      <div class="env" id="envelope">
+        <div class="env-wrap">
+          <div class="env-clip">
+            <div class="env-body">
+              <div class="env-back"></div>
+              <div class="env-sheet" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <div class="env-front"></div>
+              <div class="env-flap"><b class="face out"></b><b class="face in"></b></div>
+              <p class="env-to" data-l="letter.greeting" aria-hidden="true">Sayang</p>
+              <button type="button" class="wax" id="waxSeal">
+                <span class="half l"></span><span class="half r"></span>
+              </button>
+            </div>
           </div>
-          <div class="stamp" data-i18n="letter.stampRoute">✈️ Istanbul → Makassar</div>
-          <h2 data-i18n="letter.greeting">Sayang ❤️</h2>
-          <p data-i18n="letter.p1">Meskipun terpisah jarak, hatiku selalu bersamamu—setiap matahari terbit, setiap lagu
-            mengingatkanku padamu.</p>
-          <div class="heart-divider"></div>
-          <p data-i18n="letter.p2">Suatu hari, Istanbul dan Makassar bukan hanya akan menjadi titik di peta, tetapi tempat
-            yang sama di mana kita berdiri bersama, jari-jari saling bertautan.</p>
-          <ul class="promise-list">
-            <li data-i18n="letter.check1">Kau tertawa, dan aku akan menghiasi dunia dengan mawar.</li>
-            <li data-i18n="letter.check2">Kita akan berjalan di bawah hujan, dan menari di bawah mentari.</li>
-            <li data-i18n="letter.check3">Kita akan memperkecil setiap jarak dengan hati kita.</li>
-          </ul>
-          <p class="ps" data-i18n="letter.ps">P.S. Dalam surat berikutnya, aku akan menulis tentang saat pertama aku
-            melihatmu.</p>
-          <p class="signature" data-i18n="letter.signature">— Selalu milikmu</p>
+        </div>
+
+        <div class="letter">
+          <div class="sheet-clip">
+            <article class="sheet" tabindex="-1" aria-live="off">
+              <header class="sheet-top">
+                <p class="route" data-l="letter.stampRoute">Istanbul → Makassar</p>
+                <svg class="postmark" viewBox="0 0 120 120" aria-hidden="true">
+                  <defs><path id="pmArc" d="M60 60m-42 0a42 42 0 1 1 84 0a42 42 0 1 1-84 0"/></defs>
+                  <circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="32"/>
+                  <text><textPath href="#pmArc" id="pmText">ISTANBUL</textPath></text>
+                  <path class="tulip" d="M60 74V62M60 62c-9 0-12-7-11-17 5 2 8 4 11 8 3-4 6-6 11-8 1 10-2 17-11 17zM60 72c-6-1-9-4-10-8 5 0 9 3 10 8zm0 0c6-1 9-4 10-8-5 0-9 3-10 8z"/>
+                </svg>
+              </header>
+              <h2 class="write" data-l="letter.greeting">Sayang</h2>
+              <p class="write" data-l="letter.p1"></p>
+              <p class="write" data-l="letter.p2"></p>
+              <ul>
+                <li class="write" data-l="letter.check1"></li>
+                <li class="write" data-l="letter.check2"></li>
+                <li class="write" data-l="letter.check3"></li>
+              </ul>
+              <p class="write ps" data-l="letter.ps"></p>
+              <p class="write sign" data-l="letter.signature"></p>
+            </article>
+          </div>
         </div>
       </div>
-      <p class="center"><button class="btn" onclick="document.getElementById('envelope').classList.toggle('open')"
-          data-i18n="letter.btnToggle">Buka / Tutup ✉️</button></p>
-    </div>
+
+      <div class="letter-actions">
+        <button type="button" class="btn" id="openBtn"></button>
+        <button type="button" class="btn btn-ghost" id="skipBtn" hidden></button>
+      </div>
+    </section>
 
     <!-- Open When Section -->
-    <section id="open-when-section" style="margin-top: 40px; text-align: center;">
-      <h2 data-i18n="openWhen.title" style="margin-bottom: 24px; color: var(--primary);">Buka Saat... 💌</h2>
-      <div class="open-when-grid">
-
-        <!-- Sad -->
-        <div class="mini-envelope" onclick="openLetter('sad')">
-          <div class="mini-flap"></div>
-          <div class="mini-seal">😢</div>
-          <div class="mini-label" data-i18n="openWhen.sad.label">Üzgün Olduğunda</div>
-        </div>
-
-        <!-- Miss You -->
-        <div class="mini-envelope" onclick="openLetter('miss')">
-          <div class="mini-flap"></div>
-          <div class="mini-seal">🥺</div>
-          <div class="mini-label" data-i18n="openWhen.miss.label">Beni Özlediğinde</div>
-        </div>
-
-        <!-- Fight -->
-        <div class="mini-envelope" onclick="openLetter('fight')">
-          <div class="mini-flap"></div>
-          <div class="mini-seal">😠</div>
-          <div class="mini-label" data-i18n="openWhen.fight.label">Kavga Ettiğimizde</div>
-        </div>
-
-        <!-- Sleep -->
-        <div class="mini-envelope" onclick="openLetter('sleep')">
-          <div class="mini-flap"></div>
-          <div class="mini-seal">😴</div>
-          <div class="mini-label" data-i18n="openWhen.sleep.label">Uyumadan Önce</div>
-        </div>
-
+    <section id="open-when-section" class="when-sec">
+      <h2 data-i18n="openWhen.title">Buka Saat...</h2>
+      <div class="when-grid">
+        <button type="button" class="when" data-open="sad" onclick="openLetter('sad')">
+          <span class="when-flap" aria-hidden="true"></span>
+          <span class="when-wax" aria-hidden="true">I</span>
+          <span class="when-label" data-i18n="openWhen.sad.label"></span>
+        </button>
+        <button type="button" class="when" data-open="miss" onclick="openLetter('miss')">
+          <span class="when-flap" aria-hidden="true"></span>
+          <span class="when-wax" aria-hidden="true">II</span>
+          <span class="when-label" data-i18n="openWhen.miss.label"></span>
+        </button>
+        <button type="button" class="when" data-open="fight" onclick="openLetter('fight')">
+          <span class="when-flap" aria-hidden="true"></span>
+          <span class="when-wax" aria-hidden="true">III</span>
+          <span class="when-label" data-i18n="openWhen.fight.label"></span>
+        </button>
+        <button type="button" class="when" data-open="sleep" onclick="openLetter('sleep')">
+          <span class="when-flap" aria-hidden="true"></span>
+          <span class="when-wax" aria-hidden="true">IV</span>
+          <span class="when-label" data-i18n="openWhen.sleep.label"></span>
+        </button>
       </div>
     </section>
 
     <!-- Modal for Open When Letters -->
-    <div id="letter-modal-overlay" class="modal-overlay">
+    <div id="letter-modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-content letter-modal-content">
-        <button class="close-modal" onclick="closeLetterModal()">×</button>
-        <div class="paper paper-dark rules handwriting">
+        <button type="button" class="close-modal" onclick="closeLetterModal()" aria-label="Close">×</button>
+        <div class="paper paper-dark handwriting when-paper">
           <h2 id="modal-title">...</h2>
           <div id="modal-body">...</div>
           <p class="signature" data-i18n="letter.signature">— Selalu milikmu</p>
@@ -99,7 +112,9 @@
   <script src="translations-ist.js"></script>
   <script src="site-config.js"></script>
   <script src="site.js"></script>
+  <script src="pages/letter.js"></script>
   <script src="i18n.js"></script>
+  <script src="fx.js"></script>
 </body>
 
 </html>

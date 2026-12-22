@@ -5,163 +5,121 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="ist.page.play.title">Sana Özel Oyunlar</title>
-  <meta name="theme-color" content="#140f2b">
+  <meta name="theme-color" content="#06070f">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,200..600;1,9..144,200..600&family=Manrope:wght@400..800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="pages/oyunlar.css">
 </head>
 
-<body>
+<body class="cinema play-page">
   <header class="site-header" data-site-header></header>
 
   <main class="container play">
+    <div class="big-games">
+      <a class="big-game home" href="yuva.html">
+        <svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <circle cx="110" cy="64" r="28" fill="#fff0c2"/>
+          <path d="M0 160h60v-20q40-50 80 0h20v-70h6v70h30v-62l18-20 18 20v62h24v20h544v60H0z" fill="#4d3f70" opacity=".8"/>
+          <path d="M520 160v-86h6v86M680 160v-86h6v86M430 160q93-20 93-86q80 96 160 0q0 66 80 86" fill="none" stroke="#4d3f70" stroke-width="4"/>
+          <rect y="176" width="800" height="44" fill="#8a5240"/>
+          <g transform="translate(330 70)"><circle cx="0" cy="32" r="22" fill="#d9a07c"/><path d="M-25 40q-2-36 25-36t25 36q-22-28-50 0z" fill="#2a1430"/><path d="M-24 110q2-52 24-52t24 52z" fill="#e8647f"/></g>
+          <g transform="translate(400 62)"><circle cx="0" cy="32" r="23" fill="#f0c3a0"/><path d="M-23 28q4-36 46-12l-2 12q-18-16-44 0z" fill="#3b2318"/><path d="M-26 118q2-60 26-60t26 60z" fill="#3f6fa8"/></g>
+          <g fill="#f0c3a0"><circle cx="278" cy="148" r="13"/><circle cx="458" cy="150" r="13"/><circle cx="494" cy="154" r="11"/></g>
+          <g fill="#ffd27a"><path d="M262 178q2-20 16-20t16 20z"/><path d="M442 178q2-18 16-18t16 18z" fill="#8fd0c4"/><path d="M481 178q2-14 13-14t13 14z" fill="#ff9db0"/></g>
+          <g fill="#f4a45c"><ellipse cx="208" cy="164" rx="20" ry="15"/><circle cx="224" cy="145" r="14"/><path d="M212 139v-18l12 10zM236 139v-18l-12 10z"/></g>
+          <g fill="#c98f5e"><ellipse cx="560" cy="160" rx="28" ry="19"/><circle cx="582" cy="138" r="17"/><ellipse cx="596" cy="140" rx="8" ry="15" fill="#7d4f30"/></g>
+          <g stroke="#3f8f5a" stroke-width="5" fill="none"><path d="M650 176v-36M700 176v-30"/></g><path d="M638 128l6 16h12l6-16-12 8z" fill="#e8495a"/><circle cx="700" cy="140" r="11" fill="#f8f4ea"/><circle cx="700" cy="140" r="4" fill="#f2c14e"/>
+        </svg>
+        <span class="big-copy"><b data-big="homeName"></b><small data-big="homeText"></small><em data-big="play"></em></span>
+      </a>
+      <a class="big-game legend" href="legend.html">
+        <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <circle cx="200" cy="96" r="66" fill="#ffd58a" opacity=".85"/>
+          <path d="M0 190l60-48 46 34 60-58 52 60 56-40 56 36 70-30v76H0z" fill="#2b1236"/>
+          <circle cx="292" cy="112" r="46" fill="#7d5aa6"/><path d="M262 76l-14-28 30 17zM322 76l14-28-30 17z" fill="#f3e9dc"/>
+          <circle cx="292" cy="102" r="17" fill="#f3e9dc"/><circle cx="288" cy="104" r="8" fill="#c22f45"/>
+          <path d="M270 136q22 16 44 0" fill="none" stroke="#2b1236" stroke-width="7" stroke-linecap="round"/>
+          <g stroke-linecap="round" fill="none"><path d="M112 134l-20 56M118 134l26 54" stroke="#4a1d2c" stroke-width="12"/><path d="M118 112l44-26" stroke="#c22f45" stroke-width="10"/><path d="M160 88q34-14 56-52" stroke="#f3e9dc" stroke-width="7"/></g>
+          <path d="M94 138l12-40h20l14 40z" fill="#c22f45" stroke="#ffd58a" stroke-width="3"/><circle cx="116" cy="82" r="17" fill="#f2c4a2"/><path d="M98 76q16-34 36 0zM116 52v-14" fill="#1f6f78" stroke="#ffd58a" stroke-width="3"/>
+        </svg>
+        <span class="big-copy"><b data-big="legendName"></b><small data-big="legendText"></small><em data-big="play"></em></span>
+      </a>
+      <a class="big-game warung" href="warung.html">
+        <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect x="130" y="24" width="140" height="92" rx="26" fill="#3d2a63" stroke="#f8e8c6" stroke-width="5"/><circle cx="238" cy="54" r="14" fill="#f8e8c6"/>
+          <path d="M134 108h30q14-30 30 0h20V70l8-14 8 14v38h38v6H134z" fill="#0b0a1c"/>
+          <rect y="168" width="400" height="52" fill="#4a241f"/><rect y="162" width="400" height="10" fill="#c98a54"/>
+          <g transform="translate(168 112)"><path d="M0 0h26q-10 20 0 30 6 14-2 22H2q-8-8-2-22 10-10 0-30z" fill="#b5332b" stroke="#f3e9dc" stroke-width="3"/></g>
+          <ellipse cx="236" cy="160" rx="30" ry="9" fill="none" stroke="#d99a3e" stroke-width="10"/>
+          <circle cx="82" cy="106" r="25" fill="#e8b490"/><path d="M57 104q2-38 50-22l-4 16q-20-14-46 6z" fill="#2a1430"/><path d="M50 168q4-38 32-38t32 38z" fill="#2f8f96"/>
+          <circle cx="318" cy="106" r="25" fill="#c98f6c"/><circle cx="318" cy="70" r="15" fill="#1d0f24"/><path d="M292 108q0-32 26-32t26 32q-26-22-52 0z" fill="#1d0f24"/><path d="M286 168q4-38 32-38t32 38z" fill="#ff7b8d"/>
+          <path d="M200 82c-14-10-20-18-11-24 6-3 10 1 11 4 1-3 5-7 11-4 9 6 3 14-11 24z" fill="#ff7b8d" transform="translate(0 4)"/>
+        </svg>
+        <span class="big-copy"><b data-big="warungName"></b><small data-big="warungText"></small><em data-big="play"></em></span>
+      </a>
+      <a class="big-game sky" href="sky.html">
+        <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <circle cx="320" cy="48" r="24" fill="#f8e8c6"/>
+          <path d="M0 185h60v-20h12v-30h4v30h14q20-34 40 0h16v-44h4v44h30q28-44 56 0h12v-55l8-14 8 14v55h136v35H0z" fill="#0b0a1c"/>
+          <g fill="#ffd9a8"><rect x="197" y="28" width="6" height="22" rx="3"/><rect x="178" y="48" width="5" height="18" rx="2"/><rect x="217" y="48" width="5" height="18" rx="2"/></g>
+          <path d="M200 72c7 9 9 24 9 34l38 27v11l-38-11v22l14 13v9l-23-7-23 7v-9l14-13v-22l-38 11v-11l38-27c0-10 2-25 9-34z" fill="#e8495a" stroke="#f3e9dc" stroke-width="3"/>
+        </svg>
+        <span class="big-copy"><b data-big="skyName"></b><small data-big="skyText"></small><em data-big="play"></em></span>
+      </a>
+      <a class="big-game fight" href="fight.html">
+        <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <circle cx="200" cy="92" r="62" fill="#ff8f6b" opacity=".35"/>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M100 100l8 45-28 52M108 145l34 50M102 108l34 14 26-16M102 108l18 30 30-14" stroke="#ff7b8d" stroke-width="15"/>
+            <path d="M302 92l-6 58-30 47M296 150l36 46M298 102l-42 20-30-10M298 102l-22 36-34 2" stroke="#3aa8a0" stroke-width="22"/>
+          </g>
+          <circle cx="97" cy="72" r="24" fill="#f6cbb0"/><path d="M73 72c0-36 52-34 46-2-18-4-30-12-46 2z" fill="#2a1430"/>
+          <circle cx="306" cy="58" r="33" fill="#2f8f96" stroke="#bfe9e2" stroke-width="3"/><path d="M285 50l18 7M327 50l-14 8" stroke="#08060f" stroke-width="5"/>
+          <path d="M197 90l8 17 19-7-11 17 17 11-20 2 2 21-14-15-14 15 2-21-20-2 17-11-11-17 19 7z" fill="#ffe2a8"/>
+        </svg>
+        <span class="big-copy"><b data-big="fightName"></b><small data-big="fightText"></small><em data-big="play"></em></span>
+      </a>
+    </div>
     <div class="arc-groups" role="tablist">
       <div class="arc-group">
-        <span class="arc-group-label" data-grp="shoot"></span>
-        <div class="arc-tabs">
-        <button type="button" class="arc-tab" role="tab" data-game="cannon"><span class="ico">💥</span><span>Boğaz Topçusu</span></button>
-        <button type="button" class="arc-tab" role="tab" data-game="arena"><span class="ico">🌙</span><span>Gece Bekçisi</span></button>
-        <button type="button" class="arc-tab" role="tab" data-game="gallery"><span class="ico">🎪</span><span>Poligon</span></button>
-        <button type="button" class="arc-tab" role="tab" data-game="shooter"><span class="ico">🎯</span><span>Mesafe Avı</span></button>
-        <button type="button" class="arc-tab" role="tab" data-game="deck"><span class="ico">🥯</span><span data-i18n="ist.play.tabs.deck"></span></button>
-        </div>
-      </div>
-      <div class="arc-group">
         <span class="arc-group-label" data-grp="calm"></span>
-        <div class="arc-tabs">
-        <button type="button" class="arc-tab" role="tab" data-game="story"><span class="ico">🛬</span><span data-i18n="ist.play.tabs.story"></span></button>
-        <button type="button" class="arc-tab" role="tab" data-game="stars"><span class="ico">✨</span><span data-i18n="ist.play.tabs.stars"></span></button>
-        <button type="button" class="arc-tab" role="tab" data-game="lantern"><span class="ico">🏮</span><span data-i18n="ist.play.tabs.lantern"></span></button>
-        <button type="button" class="arc-tab" role="tab" data-game="ebru"><span class="ico">🎨</span><span data-i18n="ist.play.tabs.ebru"></span></button>
+        <div class="arc-tabs calm">
+          <button type="button" class="arc-tab" role="tab" data-game="story"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 27l34-12-7 9 3 14-9-10-10 4-2 8-3-10z"/></svg><b data-gn="story"></b><small data-gd="story"></small></button>
+          <button type="button" class="arc-tab" role="tab" data-game="stars"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 35 18 17l12 9 10-15"/><circle cx="8" cy="35" r="3"/><circle cx="18" cy="17" r="3"/><circle cx="30" cy="26" r="3"/><circle cx="40" cy="11" r="3"/></svg><b data-gn="stars"></b><small data-gd="stars"></small></button>
+          <button type="button" class="arc-tab" role="tab" data-game="lantern"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 9h16l5 23H11zM15 32l3 6h12l3-6M24 20c5 6 2 9 0 9s-5-3 0-9"/></svg><b data-gn="lantern"></b><small data-gd="lantern"></small></button>
+          <button type="button" class="arc-tab" role="tab" data-game="ebru"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c8 11 13 17 13 24a13 13 0 0 1-26 0c0-7 5-13 13-24z"/><path d="M17 30c4-5 9 4 14-2"/></svg><b data-gn="ebru"></b><small data-gd="ebru"></small></button>
         </div>
       </div>
     </div>
     <script>
       (function () {
-        var L = { tr: { shoot: '🎯 Vurmalı', calm: '🌙 Sakin' }, id: { shoot: '🎯 Tembak-tembakan', calm: '🌙 Santai' }, en: { shoot: '🎯 Shooters', calm: '🌙 Chill' } };
-        function paint() { var l = L[localStorage.getItem('lang')] || L.id; [].forEach.call(document.querySelectorAll('[data-grp]'), function (e) { e.textContent = l[e.dataset.grp]; }); }
+        var L = {
+          tr: { shoot: 'Vurmalı, kırmalı', calm: 'Sakin', cannon: ['Boğaz Topçusu', 'Kuleleri yık'], slash: ['Mesafe Kesen', 'Yolu kes, yaklaş'], gallery: ['Poligon', 'Üç silah, iki boss'], shooter: ['Mesafe Avı', 'Nişan al'], deck: ['Vapur', 'Martılara simit'], story: ['Hikâye', 'Sen seç'], stars: ['Yıldızlar', 'Gökyüzünü birleştir'], lantern: ['Dilek Feneri', 'Bir dilek bırak'], ebru: ['Ebru', 'Suya resim'] },
+          id: { shoot: 'Tembak dan hancurkan', calm: 'Santai', cannon: ['Meriam Bosphorus', 'Robohkan menara'], slash: ['Pemotong Jarak', 'Tebas, mendekat'], gallery: ['Arena Tembak', 'Tiga senjata, dua bos'], shooter: ['Pemburu Jarak', 'Bidik'], deck: ['Feri', 'Simit untuk camar'], story: ['Cerita', 'Kamu yang pilih'], stars: ['Bintang', 'Hubungkan langit'], lantern: ['Lampion', 'Lepas harapan'], ebru: ['Ebru', 'Melukis di air'] },
+          en: { shoot: 'Shoot and smash', calm: 'Chill', cannon: ['Bosphorus Cannon', 'Topple towers'], slash: ['Distance Slicer', 'Slash your way closer'], gallery: ['Shooting Gallery', 'Three guns, two bosses'], shooter: ['Distance Hunt', 'Take aim'], deck: ['Ferry', 'Simit for gulls'], story: ['Story', 'You choose'], stars: ['Stars', 'Join the sky'], lantern: ['Lantern', 'Release a wish'], ebru: ['Ebru', 'Paint on water'] }
+        };
+        var B = {
+          tr: { homeName: 'Bizim Yuva', homeText: 'İstanbul manzaralı evimiz: üç bebek, kedi, köpek, çiçekler.', legendName: 'İki Destan', legendText: 'Selcan Hatun ve Sawerigading yan yana. Sürüler, dört efsane boss.', warungName: 'Warung Kita', warungText: 'Çay ocağımız, warung’umuz. Birlikte pişir, evimizi döşe.', skyName: 'Gökyüzü Savaşı', skyText: 'İstanbul’dan Makassar’a uç. Dört bölüm, dört dev boss.', fightName: 'Sokak Dövüşü', fightText: 'Mesafeyi, saat farkını, bekleyişi döv. Beş rakip.', play: 'Oyna →' },
+          id: { homeName: 'Rumah Kita', homeText: 'Rumah kita dengan pemandangan Istanbul: tiga bayi, kucing, anjing, bunga.', legendName: 'Dua Legenda', legendText: 'Selcan Hatun dan Sawerigading berdampingan. Gerombolan musuh, empat bos legenda.', warungName: 'Warung Kita', warungText: 'Kedai teh dan warung kita. Masak berdua, hias rumah kita.', skyName: 'Perang Langit', skyText: 'Terbang dari Istanbul ke Makassar. Empat babak, empat bos raksasa.', fightName: 'Duel Jalanan', fightText: 'Hajar jarak, beda waktu, dan penantian. Lima lawan.', play: 'Main →' },
+          en: { homeName: 'Our Home', homeText: 'Our house with a view of Istanbul: three babies, a cat, a dog, flowers.', legendName: 'Two Legends', legendText: 'Selcan Hatun and Sawerigading side by side. Hordes and four legendary bosses.', warungName: 'Warung Kita', warungText: 'Our tea stall and warung. Cook together, furnish our home.', skyName: 'Sky War', skyText: 'Fly from Istanbul to Makassar. Four stages, four giant bosses.', fightName: 'Street Duel', fightText: 'Beat up distance, the time gap and the waiting. Five rivals.', play: 'Play →' }
+        };
+        function paint() {
+          var bt = B[localStorage.getItem('lang')] || B.id;
+          [].forEach.call(document.querySelectorAll('[data-big]'), function (e) { e.textContent = bt[e.dataset.big]; });
+          var l = L[localStorage.getItem('lang')] || L.id;
+          [].forEach.call(document.querySelectorAll('[data-grp]'), function (e) { e.textContent = l[e.dataset.grp]; });
+          [].forEach.call(document.querySelectorAll('[data-gn]'), function (e) { e.textContent = l[e.dataset.gn][0]; });
+          [].forEach.call(document.querySelectorAll('[data-gd]'), function (e) { e.textContent = l[e.dataset.gd][1]; });
+        }
         paint(); document.addEventListener('langchange', paint);
+        window.istSoundIcon = function (off) {
+          return '<svg class="snd" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>' + (off ? '<path d="M16 9l5 6M21 9l-5 6"/>' : '<path d="M16 9c2 2 2 4 0 6M18.5 6.5c3.5 3.5 3.5 7.5 0 11"/>') + '</svg>';
+        };
       })();
     </script>
-
-    <!-- Boğaz Topçusu: kule yıkma -->
-    <section class="arc-panel card" id="pl-cannon">
-      <div class="arc-hud">
-        <span><small id="cn-lbl-level"></small> <b id="cn-level">1</b></span>
-        <span><small id="cn-lbl-shots"></small> <b id="cn-shots"></b></span>
-        <span><small id="cn-lbl-stars"></small> <b id="cn-stars">–</b></span>
-        <span><small id="cn-lbl-wind"></small> <b id="cn-wind">–</b></span>
-      </div>
-      <div class="arc-stage">
-        <canvas id="cn-canvas" aria-label="Cannon"></canvas>
-        <div class="arc-overlay" id="cn-overlay">
-          <div class="ov-title"></div>
-          <div class="ov-sub"></div>
-          <button type="button" class="btn ov-btn"></button>
-        </div>
-      </div>
-      <div class="arc-controls">
-        <button type="button" class="btn btn-ghost sm" id="cn-prev"></button>
-        <button type="button" class="btn btn-ghost sm" id="cn-next"></button>
-        <button type="button" class="btn btn-ghost sm" id="cn-sound" aria-label="Sound">🔊</button>
-      </div>
-    </section>
-
-    <!-- Gece Bekçisi: arena -->
-    <section class="arc-panel card" id="pl-arena">
-      <div class="arc-hud">
-        <span><small id="ar-lbl-score"></small> <b id="ar-score">0</b></span>
-        <span><small id="ar-lbl-time"></small> <b id="ar-time">0:00</b></span>
-        <span><small id="ar-lbl-level"></small> <b id="ar-level">1</b></span>
-        <span><b id="ar-hp" class="lives"></b></span>
-        <span><small id="ar-lbl-best"></small> <b id="ar-best">0</b></span>
-      </div>
-      <div class="arc-stage">
-        <canvas id="ar-canvas" aria-label="Night Watch arena"></canvas>
-        <div class="arc-overlay" id="ar-overlay">
-          <div class="ov-title"></div>
-          <div class="ov-sub"></div>
-          <div class="ar-cards" id="ar-cards" hidden></div>
-          <button type="button" class="btn ov-btn"></button>
-        </div>
-      </div>
-      <div class="arc-controls">
-        <button type="button" class="btn btn-ghost sm" id="ar-sound" aria-label="Sound">🔊</button>
-      </div>
-    </section>
-
-    <!-- Panayır Poligonu -->
-    <section class="arc-panel card" id="pl-gallery">
-      <div class="arc-hud">
-        <span><small id="gl-lbl-score"></small> <b id="gl-score">0</b></span>
-        <span><small id="gl-lbl-time"></small> <b id="gl-time">60</b></span>
-        <span><small id="gl-lbl-combo"></small> <b id="gl-combo">–</b></span>
-        <span><small id="gl-lbl-best"></small> <b id="gl-best">0</b></span>
-      </div>
-      <div class="arc-stage">
-        <canvas id="gl-canvas" aria-label="Shooting gallery" style="cursor:none"></canvas>
-        <div class="arc-overlay" id="gl-overlay">
-          <div class="ov-title"></div>
-          <div class="ov-sub"></div>
-          <button type="button" class="btn ov-btn"></button>
-        </div>
-      </div>
-      <div class="arc-controls">
-        <button type="button" class="btn btn-ghost sm" id="gl-sound" aria-label="Sound">🔊</button>
-      </div>
-    </section>
-
-    <!-- Mesafe Avı: nişancı -->
-    <section class="arc-panel card" id="pl-shooter">
-      <div class="arc-hud">
-        <span><small id="sh-lbl-score"></small> <b id="sh-score">0</b></span>
-        <span><small id="sh-lbl-wave"></small> <b id="sh-wave">0</b></span>
-        <span><b id="sh-lives" class="lives"></b></span>
-        <span><small id="sh-lbl-best"></small> <b id="sh-best">0</b></span>
-        <span hidden><small id="sh-lbl-km"></small> <b id="sh-km"></b></span>
-      </div>
-      <div class="arc-stage" style="max-width:420px">
-        <canvas id="sh-canvas" aria-label="Distance Hunt"></canvas>
-        <div class="arc-overlay" id="sh-overlay">
-          <div class="ov-title"></div>
-          <div class="ov-sub"></div>
-          <button type="button" class="btn ov-btn"></button>
-        </div>
-      </div>
-      <div class="arc-controls">
-        <button type="button" class="btn btn-ghost sm" id="sh-sound" aria-label="Sound">🔊</button>
-      </div>
-    </section>
-
-    <!-- 0) Vapur güvertesi: martılara simit -->
-    <section class="arc-panel card" id="pl-deck">
-      <div class="arc-hud">
-        <span class="deck-war" hidden><small data-i18n="ist.play.deck.score"></small> <b id="deck-score">0</b></span>
-        <span class="deck-war" hidden><small data-i18n="ist.play.deck.waveHud"></small> <b id="deck-wave">0</b></span>
-        <span class="deck-war" hidden><small data-i18n="ist.play.deck.simit"></small> <b id="deck-simits" class="lives"></b></span>
-        <span class="deck-war" hidden><small data-i18n="ist.play.deck.best"></small> <b id="deck-best">0</b></span>
-        <span class="deck-calm" hidden><small data-i18n="ist.play.deck.love"></small> <b id="deck-love">0</b></span>
-        <span class="deck-calm" hidden><small data-i18n="ist.play.deck.caught"></small> <b id="deck-caught">0</b></span>
-      </div>
-      <div class="arc-stage deck-stage">
-        <canvas id="deck-canvas" width="800" height="500" aria-label="Ferry deck"></canvas>
-        <div class="arc-overlay" id="deck-overlay">
-          <div class="ov-title" id="deck-ov-title"></div>
-          <div class="ov-sub" id="deck-ov-sub"></div>
-          <div class="deck-modes">
-            <button type="button" class="deck-mode" data-mode="calm"><b data-i18n="ist.play.deck.calm"></b><small data-i18n="ist.play.deck.calmDesc"></small></button>
-            <button type="button" class="deck-mode war" data-mode="war"><b data-i18n="ist.play.deck.war"></b><small data-i18n="ist.play.deck.warDesc"></small></button>
-          </div>
-        </div>
-        <div class="deck-note" id="deck-note" hidden></div>
-      </div>
-      <p class="arc-how" id="deck-how"></p>
-      <div class="arc-controls">
-        <button type="button" class="btn btn-ghost sm" id="deck-sound" aria-label="Sound">🔊</button>
-        <button type="button" class="btn btn-ghost sm" id="deck-menu" data-i18n="ist.play.deck.menu"></button>
-      </div>
-    </section>
 
     <!-- 1) Hikâye -->
     <section class="arc-panel play-panel" id="pl-story">
@@ -229,11 +187,6 @@
   <script src="translations-play.js"></script>
   <script src="site-config.js"></script>
   <script src="site.js"></script>
-  <script src="deck.js"></script>
-  <script src="shooter.js"></script>
-  <script src="gallery.js"></script>
-  <script src="arena.js"></script>
-  <script src="cannon.js"></script>
   <script src="story.js"></script>
   <script src="stars.js"></script>
   <script src="lantern.js"></script>
@@ -251,20 +204,16 @@
         names.forEach(function (k) {
           document.getElementById('pl-' + k).classList.toggle('active', k === n);
         });
-        if (n !== 'deck' && window.istDeckPause) window.istDeckPause();
-        if (n !== 'shooter' && window.istShooterPause) window.istShooterPause();
-        if (n !== 'gallery' && window.istGalleryPause) window.istGalleryPause();
-        if (n !== 'arena' && window.istArenaPause) window.istArenaPause();
-        if (n !== 'cannon' && window.istCannonPause) window.istCannonPause();
         try { history.replaceState(null, '', '#' + n); } catch (e) { /* sessiz */ }
-        var cur = document.querySelector('.arc-tab.active'); if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) { /* sessiz */ } }
+        var cur = document.querySelector('.arc-tab.active'); if (cur) { var box = cur.parentNode; box.scrollLeft = cur.offsetLeft - box.offsetLeft - (box.clientWidth - cur.clientWidth) / 2; }
       }
-      tabs.forEach(function (b) { b.addEventListener('click', function () { activate(b.dataset.game); }); });
+      tabs.forEach(function (b) { b.addEventListener('click', function () { activate(b.dataset.game); document.getElementById('pl-' + b.dataset.game).scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }); });
       var h = (location.hash || '').replace('#', '');
-      activate(names.indexOf(h) > -1 ? h : 'cannon');
+      activate(names.indexOf(h) > -1 ? h : 'ebru');
     })();
   </script>
   <script src="i18n.js"></script>
+  <script src="fx.js"></script>
 </body>
 
 </html>

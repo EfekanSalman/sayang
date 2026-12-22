@@ -1,0 +1,48 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: #140d1c; color: #f3e9dc; font-family: Manrope, system-ui, sans-serif; overscroll-behavior: none; }
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.bar { position: fixed; z-index: 5; top: calc(8px + env(safe-area-inset-top)); left: 10px; right: 10px; display: flex; gap: 8px; pointer-events: none; }
+.bar-gap { flex: 1; }
+.chip { pointer-events: auto; font: 600 12px Manrope, sans-serif; color: #f3e9dc; background: rgba(18, 10, 26, .62); border: 1px solid rgba(243, 233, 220, .22); border-radius: 99px; padding: 8px 14px; text-decoration: none; cursor: pointer; }
+.screen { position: fixed; inset: 0; z-index: 4; overflow-y: auto; touch-action: pan-y; display: flex; padding: 58px 14px 24px; background: rgba(14, 8, 22, .82); animation: fade .35s ease both; }
+@keyframes fade { from { opacity: 0; } }
+.panel { margin: auto; width: min(620px, 100%); text-align: center; }
+.kicker { font: 800 11px Manrope, sans-serif; letter-spacing: .28em; text-transform: uppercase; color: #ffb48a; }
+h1, h2 { font-family: Fraunces, Georgia, serif; font-style: italic; font-weight: 300; line-height: 1.05; }
+h1 { font-size: clamp(46px, min(13vw, 14vh), 100px); margin: 8px 0; color: #ffe3c2; }
+h2 { font-size: clamp(30px, 7vw, 50px); margin: 6px 0; }
+.lead { color: #d8cbdd; line-height: 1.55; max-width: 440px; margin: 0 auto; font-size: 14px; }
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
+.btn { font: 800 14px Manrope, sans-serif; color: #f3e9dc; background: rgba(243, 233, 220, .08); border: 1px solid rgba(243, 233, 220, .24); border-radius: 99px; padding: 13px 24px; cursor: pointer; text-decoration: none; }
+.btn.main { background: linear-gradient(120deg, #ffd2a8, #ff7f8b); color: #1a0b14; border-color: transparent; }
+.btn:disabled { opacity: .4; cursor: default; }
+.stats { display: flex; justify-content: center; gap: 22px; margin-top: 10px; }
+.stats b { display: block; font: italic 300 34px Fraunces, serif; color: #ffd2a8; }
+.stats small { font-size: 11px; color: #cbbdd2; }
+.polaroid { display: inline-block; margin-top: 16px; padding: 10px 10px 8px; background: #fdf8ef; color: #3a2430; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); transform: rotate(-2.5deg); max-width: 100%; }
+.polaroid canvas { display: block; width: 260px; max-width: 100%; height: auto; }
+.polaroid figcaption { font: 600 20px/1.15 Caveat, cursive; padding-top: 6px; max-width: 260px; }
+.album { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin-top: 14px; }
+.album .polaroid { margin: 0; }
+.album .polaroid canvas { width: 100%; }
+.album figcaption { font-size: 16px; }
+.say { margin: 14px auto 0; max-width: 420px; text-align: left; display: grid; gap: 8px; }
+.say p { padding: 9px 14px; border-radius: 16px; background: rgba(243, 233, 220, .1); font-size: 14px; line-height: 1.45; }
+.say p:nth-child(even) { justify-self: end; background: rgba(255, 127, 139, .2); }
+.say b { display: block; font-size: 11px; color: #ffb48a; }
+.coins { font: 800 15px Manrope, sans-serif; color: #ffd76e; margin-top: 4px; }
+.tabs { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.tabs .btn { padding: 9px 18px; }
+.tabs .btn[aria-pressed="true"] { background: #f3e9dc; color: #1a0b14; }
+.shop { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 14px; }
+.item { border: 1px solid rgba(243, 233, 220, .18); background: rgba(243, 233, 220, .06); border-radius: 18px; padding: 12px; text-align: center; display: flex; flex-direction: column; gap: 8px; }
+.item b { font-size: 14px; }
+.item small { font-size: 12px; color: #cbbdd2; line-height: 1.4; flex: 1; }
+.item .btn { padding: 8px 12px; font-size: 13px; }
+.swatches { display: flex; justify-content: center; gap: 8px; }
+.sw { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .25); cursor: pointer; }
+.sw[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 3px #ff7f8b; }
+canvas.preview { display: block; margin: 12px auto 0; width: 100%; max-width: 420px; height: 170px; border-radius: 18px; }
+@media (prefers-reduced-motion: reduce) { .screen { animation: none; } .polaroid { transform: none; } }

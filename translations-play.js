@@ -7,8 +7,8 @@
 
   var play = {
     tr: {
-      page: { play: { title: 'Sana Özel Oyunlar', sub: 'Martılara simit at, yıldızları birleştir, dilek tut. Sadece sen ve ben.' } },
-      world: { arcade: { title: 'Sana Özel Oyunlar', text: 'Martılara simit at, hikâye, yıldızlar, dilek feneri ve ebru.' } },
+      page: { play: { title: 'Sana Özel Oyunlar', sub: 'Gökyüzünde savaş, sokakta dövüş, bir de sakin köşe. Sadece ikimiz.' } },
+      world: { arcade: { title: 'Sana Özel Oyunlar', text: 'Gökyüzü savaşı, sokak dövüşü, hikâye, yıldızlar, fener ve ebru.' } },
       play: {
         tabs: { deck: 'Vapur', story: 'Hikâye', stars: 'Yıldızlar', lantern: 'Dilek Feneri', ebru: 'Ebru' },
         deck: {
@@ -44,8 +44,8 @@
       }
     },
     id: {
-      page: { play: { title: 'Permainan Khusus Untukmu', sub: 'Lempar simit ke camar, hubungkan bintang, buat harapan. Hanya kita berdua.' } },
-      world: { arcade: { title: 'Permainan Khusus Untukmu', text: 'Lempar simit ke camar, cerita, bintang, lentera, dan ebru.' } },
+      page: { play: { title: 'Permainan Khusus Untukmu', sub: 'Perang di langit, duel di jalanan, dan sudut tenang. Hanya kita berdua.' } },
+      world: { arcade: { title: 'Permainan Khusus Untukmu', text: 'Perang langit, duel jalanan, cerita, bintang, lentera, dan ebru.' } },
       play: {
         tabs: { deck: 'Feri', story: 'Cerita', stars: 'Bintang', lantern: 'Lentera', ebru: 'Ebru' },
         deck: {
@@ -81,8 +81,8 @@
       }
     },
     en: {
-      page: { play: { title: 'Games Made For You', sub: 'Toss simit to seagulls, connect the stars, make a wish. Just you and me.' } },
-      world: { arcade: { title: 'Games Made For You', text: 'Toss simit to seagulls, a story, stars, a lantern and ebru.' } },
+      page: { play: { title: 'Games Made For You', sub: 'A war in the sky, a street duel and a quiet corner. Just you and me.' } },
+      world: { arcade: { title: 'Games Made For You', text: 'Sky war, street duel, a story, stars, a lantern and ebru.' } },
       play: {
         tabs: { deck: 'Ferry', story: 'Story', stars: 'Stars', lantern: 'Lantern', ebru: 'Ebru' },
         deck: {

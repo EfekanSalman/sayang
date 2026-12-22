@@ -7,84 +7,70 @@
   <title data-i18n="future.title">Rencana Masa Depan</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,200..600;1,9..144,200..600&family=Manrope:wght@400..800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="pages/future.css">
 </head>
 
-<body>
+<body class="cinema">
   <header class="site-header" data-site-header></header>
-  <main class="container future-section">
-    <section class="card">
-      <h2 data-i18n="future.h2">Papan Impian</h2>
-      <div class="timeline">
 
-        <div class="timeline-item">
-          <div class="dot"></div>
-          <div class="bubble">
-            <span class="badge" data-i18n="future.badges.bigDream">Impian Besar</span>
-            <p data-i18n="future.items.newCountry">🌍 Melihat negara baru bersama.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="dot"></div>
-          <div class="bubble">
-            <span class="badge" data-i18n="future.badges.smallJoy">Kebahagiaan Kecil</span>
-            <p data-i18n="future.items.sweetDate">🍰 Kencan manis dan jalan-jalan malam.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="dot"></div>
-          <div class="bubble">
-            <span class="badge" data-i18n="future.badges.surprise">Kejutan</span>
-            <p data-i18n="future.items.gifts">🎁 Surat dan hadiah kecil untuk satu sama lain.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="dot"></div>
-          <div class="bubble">
-            <span class="badge" data-i18n="future.badges.adventure">Petualangan</span>
-            <p data-i18n="future.items.camping">🏞️ Berkemah di gunung → berbincang di bawah bintang.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="dot"></div>
-          <div class="bubble">
-            <span class="badge" data-i18n="future.badges.art">Seni</span>
-            <p data-i18n="future.items.painting">🎨 Melukis atau membuat kerajinan tangan bersama → lalu saling memberi
-              hadiah.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="dot"></div>
-          <div class="bubble">
-            <span class="badge" data-i18n="future.badges.music">Musik</span>
-            <p data-i18n="future.items.playlist">🎶 Membuat dan mendengarkan daftar lagu bersama → biarkan setiap lagu
-              menjadi kenangan kita.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="dot"></div>
-          <div class="bubble">
-            <span class="badge" data-i18n="future.badges.bigDream">Impian</span>
-            <p data-i18n="future.items.stargazing">🚀 Menatap langit → membuat permintaan pada bintang-bintang.</p>
-          </div>
-        </div>
-
+  <main class="dream-main">
+    <section class="d-sky" id="d-sky">
+      <canvas aria-hidden="true"></canvas>
+      <svg class="d-lines" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="d-stars" id="d-stars"></div>
+      <div class="d-read" aria-live="polite">
+        <small id="d-count"></small>
+        <span class="d-badge" id="d-badge"></span>
+        <p id="d-text"></p>
       </div>
     </section>
+
+    <section class="d-index">
+      <h2 data-i18n="future.h2">Papan Impian</h2>
+      <ol id="d-list">
+        <li>
+          <span class="d-badge" data-i18n="future.badges.bigDream"></span>
+          <p data-i18n="future.items.newCountry"></p>
+        </li>
+        <li>
+          <span class="d-badge" data-i18n="future.badges.smallJoy"></span>
+          <p data-i18n="future.items.sweetDate"></p>
+        </li>
+        <li>
+          <span class="d-badge" data-i18n="future.badges.surprise"></span>
+          <p data-i18n="future.items.gifts"></p>
+        </li>
+        <li>
+          <span class="d-badge" data-i18n="future.badges.adventure"></span>
+          <p data-i18n="future.items.camping"></p>
+        </li>
+        <li>
+          <span class="d-badge" data-i18n="future.badges.art"></span>
+          <p data-i18n="future.items.painting"></p>
+        </li>
+        <li>
+          <span class="d-badge" data-i18n="future.badges.music"></span>
+          <p data-i18n="future.items.playlist"></p>
+        </li>
+        <li>
+          <span class="d-badge" data-i18n="future.badges.bigDream"></span>
+          <p data-i18n="future.items.stargazing"></p>
+        </li>
+      </ol>
+    </section>
   </main>
+
   <footer class="site-footer" data-site-footer></footer>
   <script src="translations.js"></script>
   <script src="translations-ist.js"></script>
   <script src="site-config.js"></script>
   <script src="site.js"></script>
+  <script src="pages/future.js"></script>
   <script src="i18n.js"></script>
+  <script src="fx.js"></script>
 </body>
 
 </html>

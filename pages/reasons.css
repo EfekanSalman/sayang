@@ -1,0 +1,32 @@
+/* reasons.css — the love jar (body.jar-page) */
+body.jar-page .page-banner { display: none; }
+body.jar-page { overflow-x: clip; }
+body.jar-page main.vessel { max-width: 1240px; margin: -74px auto 0; padding: 100px clamp(20px, 4vw, 40px) 30px; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 30px; align-items: center; }
+.vessel-copy h1 { margin: 16px 0 20px; font-size: clamp(52px, 8.4vw, 128px); line-height: .92; font-style: italic; font-weight: 300; }
+.vessel-copy > p { color: var(--muted); max-width: 36ch; font-size: 17px; margin: 0; }
+.vessel-count { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 34px 0 28px; padding: 18px 0; border-block: 1px solid var(--card-border); max-width: 420px; }
+.vessel-count b { font: 200 72px/1 var(--font-display); letter-spacing: -.04em; }
+.vessel-count > span { font: 200 30px var(--font-display); color: var(--muted); }
+.vessel-count small { margin-left: auto; font-size: 10.5px; font-weight: 800; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+.vessel-stage { position: relative; height: min(78vh, 720px); min-height: 460px; }
+#jarCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; touch-action: manipulation; }
+.vessel-hint { position: absolute; left: 0; right: 0; bottom: -6px; text-align: center; margin: 0; font: italic 300 16px var(--font-display); color: var(--gold-2); pointer-events: none; }
+
+.slip { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 22px; background: rgba(4,5,12,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); perspective: 1200px; animation: slipFade .4s var(--ease) backwards; }
+.slip[hidden] { display: none; }
+.slip-paper { position: relative; width: min(620px, 100%); padding: clamp(36px, 7vw, 68px) clamp(24px, 6vw, 60px) 34px; border-radius: 6px; text-align: center; color: #2a1720;
+  background: linear-gradient(180deg, rgba(120,70,30,.10), transparent 1px) 0 33.3% / 100% 33.3%, linear-gradient(170deg, #fffaf0, #f0ddc0);
+  box-shadow: 0 50px 120px -30px rgba(0,0,0,.9), 0 0 90px rgba(255,171,118,.25); transform-origin: top; animation: unfold .9s var(--ease) backwards; }
+.slip-paper small { display: block; font: 800 11px var(--font-body); letter-spacing: .34em; color: #b4564a; }
+.slip-paper p { margin: 22px 0 30px; font: italic 300 clamp(27px, 4.6vw, 46px)/1.22 var(--font-display); color: #2a1720; text-wrap: balance; overflow-wrap: break-word; }
+.slip-paper button { border: 0; border-bottom: 1px solid currentColor; background: none; color: #7a3c46; font: 700 13px var(--font-body); letter-spacing: .08em; cursor: pointer; padding: 6px 2px; }
+@keyframes slipFade { from { opacity: 0; } }
+@keyframes unfold { from { opacity: 0; transform: translateY(60px) rotateX(-85deg) scale(.6); } }
+
+@media (max-width: 860px) {
+  body.jar-page main.vessel { grid-template-columns: minmax(0, 1fr); padding-top: 112px; gap: 14px; }
+  .vessel-count { margin: 22px 0 18px; }
+  .vessel-count b { font-size: 52px; }
+  .vessel-stage { height: 480px; min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .slip, .slip-paper { animation: none; } }

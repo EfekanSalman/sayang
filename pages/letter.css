@@ -1,0 +1,95 @@
+/* letter.html — wax-sealed envelope, handwritten sheet, "open when" cards */
+.letter-page .letter-main { max-width: 1000px; }
+.letter-stage { position: relative; padding: 20px 0 10px; }
+.letter-stage .dust { position: absolute; inset: -40px 0 0; width: 100%; height: calc(100% + 40px); pointer-events: none; }
+.letter-stage::before { content: ""; position: absolute; left: 50%; top: 0; width: min(900px, 100%); height: 620px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(255, 171, 118, 0.2), rgba(255, 111, 125, 0.07) 55%, transparent); pointer-events: none; }
+
+.env { position: relative; max-width: 720px; margin: 0 auto; }
+.env-wrap, .letter { display: grid; transition: grid-template-rows 1s var(--ease), opacity 0.6s; }
+.env-wrap { grid-template-rows: 1fr; }
+.env-clip, .sheet-clip { min-height: 0; }
+.letter { grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 1.2s var(--ease), opacity 0.8s, visibility 0s 1.2s; cursor: auto; }
+.sheet-clip { overflow: hidden; }
+
+.env-body { position: relative; width: min(600px, 100%); aspect-ratio: 1.55; margin: 120px auto 30px; perspective: 1400px; cursor: pointer; transition: transform 0.8s var(--ease); }
+.env-body:hover { transform: translateY(-8px) rotate(-0.6deg); }
+.env-back, .env-front, .env-flap, .env-sheet, .env-to { position: absolute; }
+.env-back { inset: 0; border-radius: 12px; background: linear-gradient(180deg, #8d4a52, #b5706a); box-shadow: 0 50px 90px -30px rgba(0, 0, 0, 0.85), 0 0 90px -20px rgba(255, 171, 118, 0.35); }
+.env-sheet { left: 5%; right: 5%; top: 6%; bottom: 8%; z-index: 1; border-radius: 6px; background: linear-gradient(#fffaf0, #f1e2ca); padding: 9% 9%; transition: transform 0.9s var(--ease); }
+.env-sheet i { display: block; height: 2px; margin-bottom: 7%; background: rgba(74, 44, 58, 0.22); }
+.env-sheet i:nth-child(1) { width: 34%; } .env-sheet i:nth-child(4) { width: 58%; }
+.env-front { inset: 0; z-index: 2; border-radius: 12px; overflow: hidden; clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); background: linear-gradient(150deg, #f8e6d2, #e3bfa9); }
+.env-front::before { content: ""; position: absolute; inset: 0; background: linear-gradient(32deg, transparent 49.8%, rgba(110, 50, 50, 0.18) 50%, transparent 50.6%) left bottom / 50% 62% no-repeat, linear-gradient(-32deg, transparent 49.8%, rgba(110, 50, 50, 0.18) 50%, transparent 50.6%) right bottom / 50% 62% no-repeat; }
+.env-to { left: 0; right: 0; bottom: 9%; z-index: 3; margin: 0; text-align: center; font-family: var(--font-hand); font-size: clamp(26px, 6vw, 40px); color: #5b2a38; pointer-events: none; }
+.env-flap { left: 0; top: 0; width: 100%; height: 58%; z-index: 4; transform-origin: top; transform-style: preserve-3d; transition: transform 0.85s cubic-bezier(0.55, 0, 0.2, 1), z-index 0s 0.4s; }
+.env-flap .face { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 53% 97%, 50% 100%, 47% 97%); backface-visibility: hidden; }
+.env-flap .out { background: linear-gradient(180deg, #fbebd8, #e9c5ac); filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.3)); }
+.env-flap .in { background: linear-gradient(0deg, #8d4a52, #a9626a); transform: rotateX(180deg); clip-path: polygon(0 100%, 100% 100%, 53% 3%, 50% 0, 47% 3%); }
+
+.wax { position: absolute; left: 50%; top: 56%; z-index: 6; width: 88px; height: 88px; margin: -44px 0 0 -44px; padding: 0; border: 0; border-radius: 50%; background: none; box-shadow: 0 8px 18px rgba(60, 0, 20, 0.45); cursor: pointer; transition: transform 0.4s var(--ease); }
+.wax:hover { transform: scale(1.08) rotate(-6deg); }
+.wax:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 5px; }
+.wax .half { position: absolute; inset: 0; border-radius: 46% 54% 50% 50% / 52% 47% 53% 48%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 88' fill='none' stroke='%23ffd9d2' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='44' cy='44' r='29' opacity='.35'/%3E%3Cpath opacity='.85' d='M44 63V47M44 47c-10 0-14-8-13-20 6 2 10 5 13 9 3-4 7-7 13-9 1 12-3 20-13 20zM44 61c-7-1-11-5-12-10 6 0 11 4 12 10zm0 0c7-1 11-5 12-10-6 0-11 4-12 10z'/%3E%3C/svg%3E") center / cover, radial-gradient(circle at 34% 28%, #ff7b78, #b81f3e 58%, #6d0c26); box-shadow: inset 0 3px 6px rgba(255, 255, 255, 0.35), inset 0 -5px 10px rgba(50, 0, 14, 0.5); transition: transform 0.7s var(--ease), opacity 0.6s 0.15s; }
+.wax .l { clip-path: polygon(0 0, 55% 0, 46% 26%, 57% 46%, 43% 68%, 52% 100%, 0 100%); }
+.wax .r { clip-path: polygon(55% 0, 100% 0, 100% 100%, 52% 100%, 43% 68%, 57% 46%, 46% 26%); }
+
+/* stages (set by letter.js) */
+.env.crack .wax { pointer-events: none; }
+.env.crack .wax .l { transform: translate(-30px, 26px) rotate(-28deg); opacity: 0; }
+.env.crack .wax .r { transform: translate(30px, 34px) rotate(32deg); opacity: 0; }
+.env.flap .env-flap { transform: rotateX(178deg); z-index: 0; }
+.env.rise .env-sheet { transform: translateY(-46%); }
+.env.rise .env-body, .env.flap .env-body { cursor: default; }
+.env.read .env-wrap { grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 1s var(--ease), opacity 0.5s, visibility 0s 1s; }
+.env.read .env-clip { overflow: hidden; }
+.env.read .letter { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows 1.2s var(--ease), opacity 0.8s 0.2s, visibility 0s; }
+
+.sheet { position: relative; margin: 24px 0 30px; padding: clamp(28px, 6vw, 64px) clamp(22px, 7vw, 76px) clamp(36px, 6vw, 60px); border-radius: 6px; color: #3d2532; background: radial-gradient(120% 70% at 50% 0, #fffaf0, #f3e4cb); box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.9), 0 0 120px -30px rgba(255, 171, 118, 0.4), inset 0 0 60px rgba(150, 100, 60, 0.18); font-family: var(--font-hand); font-size: clamp(22px, 3.4vw, 28px); line-height: 1.5; overflow-wrap: anywhere; }
+.sheet:focus { outline: none; }
+.sheet-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
+.sheet .route { margin: 8px 0 0; color: #9a5a4a; font: 700 11px/1.6 var(--font-body); letter-spacing: 0.3em; text-transform: uppercase; }
+.postmark { flex: 0 0 96px; width: 96px; transform: rotate(-12deg); fill: none; stroke: #a8485a; stroke-width: 1.6; opacity: 0.7; }
+.postmark text { fill: #a8485a; stroke: none; font: 800 11px var(--font-body); letter-spacing: 2px; }
+.sheet h2 { margin: 0 0 14px; color: #2e1826; font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: clamp(40px, 7vw, 66px); line-height: 1.05; }
+.sheet p { margin: 0 0 18px; color: inherit; }
+.sheet ul { list-style: none; margin: 26px 0; padding: 22px 0; border-block: 1px solid rgba(120, 60, 60, 0.2); }
+.sheet li { position: relative; padding-left: 30px; margin: 6px 0; }
+.sheet li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 9px; height: 9px; transform: rotate(45deg); background: #c3465a; }
+.sheet .ps { font-size: 0.85em; color: #7a4a54; }
+.sheet .sign { margin: 26px 0 0; text-align: right; font-size: 1.3em; color: #8d1f3a; }
+
+.sheet .wd { opacity: 0; display: inline-block; white-space: pre-wrap; }
+.env.writing .sheet .wd { animation: ink 0.7s var(--ease) forwards; animation-delay: calc(var(--i) * 85ms + 500ms); }
+.env.done .sheet .wd { opacity: 1; animation: none; }
+@keyframes ink { from { opacity: 0; transform: translateY(5px); filter: blur(5px); } to { opacity: 1; transform: none; filter: none; } }
+
+.letter-actions { position: relative; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+
+/* open when */
+.when-sec { margin-top: 110px; text-align: center; }
+.when-sec h2 { font-style: italic; font-size: clamp(36px, 6vw, 66px); margin: 0 0 36px; }
+.when-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.when { position: relative; aspect-ratio: 3 / 4; padding: 0 14px 22px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border: 1px solid var(--card-border); border-radius: 18px; overflow: hidden; cursor: pointer; color: var(--text); font: inherit; background: radial-gradient(120% 80% at 50% 110%, rgba(255, 111, 125, 0.22), transparent 60%), linear-gradient(170deg, #1a1c3c, #0b0d1b); transition: transform 0.5s var(--ease), border-color 0.4s, box-shadow 0.5s var(--ease); }
+.when:hover, .when:focus-visible { transform: translateY(-10px); border-color: rgba(255, 171, 118, 0.55); box-shadow: 0 30px 60px -30px rgba(255, 111, 125, 0.7); }
+.when-flap { position: absolute; inset: 0 0 auto; height: 46%; background: linear-gradient(180deg, rgba(243, 233, 220, 0.14), rgba(243, 233, 220, 0.04)); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform 0.6s var(--ease); }
+.when:hover .when-flap { transform: scaleY(0.55); }
+.when-wax { position: absolute; top: calc(46% - 28px); left: 50%; width: 56px; height: 56px; margin-left: -28px; display: grid; place-items: center; border-radius: 46% 54% 50% 50%; color: #ffdcd5; font: italic 300 21px var(--font-display); background: radial-gradient(circle at 34% 28%, #ff7b78, #b81f3e 60%, #6d0c26); box-shadow: 0 8px 16px rgba(50, 0, 14, 0.55), inset 0 2px 4px rgba(255, 255, 255, 0.3); transition: transform 0.6s var(--ease); }
+.when:hover .when-wax { transform: translateY(-14px) rotate(-10deg); }
+.when-label { position: relative; font: italic 300 clamp(18px, 2.2vw, 24px)/1.2 var(--font-display); text-wrap: balance; }
+
+.letter-page .modal-overlay { z-index: 1000; }
+.letter-page .when-paper { color: #3d2532; background: radial-gradient(120% 70% at 50% 0, #fffaf0, #f3e4cb); border-radius: 8px; }
+.letter-page .when-paper h2 { font-family: var(--font-display); font-style: italic; font-weight: 300; color: #2e1826; }
+.letter-page .when-paper p, .letter-page .when-paper div { color: #3d2532; }
+
+@media (max-width: 720px) {
+  .when-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .env-body { margin-top: 80px; }
+  .wax { width: 68px; height: 68px; margin: -34px 0 0 -34px; }
+  .postmark { flex-basis: 74px; width: 74px; }
+  .when-sec { margin-top: 70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .env *, .when, .when * { transition: none !important; animation: none !important; }
+}
+.env.crack .wax { box-shadow: none; }

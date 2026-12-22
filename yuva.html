@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Rumah Kita</title>
+  <meta name="theme-color" content="#2a1a34">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..600;1,9..144,200..600&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="games/yuva.css">
+</head>
+
+<body>
+  <canvas id="yv-canvas" tabindex="0" aria-label="Rumah Kita"></canvas>
+
+  <header class="yv-top">
+    <a id="yv-back" href="oyunlar.html"></a>
+    <div class="yv-stats">
+      <span class="yv-h"><i aria-hidden="true"></i><b id="yv-hearts">0</b> <small id="yv-heartsl"></small></span>
+      <span id="yv-day"></span>
+    </div>
+    <div class="yv-right">
+      <button type="button" id="yv-sound"></button>
+      <button type="button" id="yv-menu"></button>
+    </div>
+  </header>
+
+  <div class="yv-toast" id="yv-toast" role="status" aria-live="polite"></div>
+  <div class="yv-hint" id="yv-hint" hidden></div>
+  <button type="button" class="yv-skip" id="yv-skip" hidden></button>
+
+  <footer class="yv-bottom">
+    <button type="button" id="yv-swap" class="yv-swap"></button>
+    <nav id="yv-rooms" class="yv-rooms"></nav>
+  </footer>
+
+  <div class="yv-sheet" id="yv-sheet" hidden></div>
+  <div class="yv-modal" id="yv-modal" hidden></div>
+
+  <script src="games/yuva-art.js"></script>
+  <script src="games/yuva.js"></script>
+</body>
+
+</html>

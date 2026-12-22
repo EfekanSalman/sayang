@@ -6,6 +6,8 @@
   'use strict';
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+  if (document.body.classList.contains('cinema')) return;   // landing page has its own scenes
+
   var canvas = document.createElement('canvas');
   var ctx = canvas.getContext('2d');
   canvas.setAttribute('aria-hidden', 'true');
@@ -13,7 +15,7 @@
   document.body.appendChild(canvas);
 
   var COLORS = ['#ff8fa3', '#f0517a', '#ffb26b', '#ffd9a8', '#ff6f91', '#ffc2cf'];
-  var COUNT = window.innerWidth < 700 ? 14 : 26;
+  var COUNT = window.innerWidth < 700 ? 6 : 10;
   var W = 0, H = 0, dpr = 1, petals = [], raf = null;
 
   function make(initial) {

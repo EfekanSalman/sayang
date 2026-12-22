@@ -89,7 +89,7 @@
 
   function renderClocks() {
     var now = new Date();
-    [['Makassar', TZ_PALU], ['Ist', TZ_IST]].forEach(function (z) {
+    [['Palu', TZ_PALU], ['Ist', TZ_IST]].forEach(function (z) {
       var p = zoneParts(z[1], now);
       var ph = dayPhase(p.h);
       var timeEl = $('#clock' + z[0]), phaseEl = $('#phase' + z[0]);

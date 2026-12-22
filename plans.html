@@ -7,192 +7,145 @@
   <title data-i18n="plans.title">Rencana Masa Depan</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,200..600;1,9..144,200..600&family=Manrope:wght@400..800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="pages/plans.css">
 </head>
 
-<body>
+<body class="cinema">
   <header class="site-header" data-site-header></header>
-  <main class="container">
-    <section class="card">
-      <h2 data-i18n="plans.h2">Rencana Masa Depan Kita ✨</h2>
 
-      <!-- Future Tree Visualization -->
-      <div id="future-tree-container" class="tree-container">
-        <div class="tree">
-          <!-- Trunk -->
-          <div class="trunk"></div>
-
-          <!-- Leaves/Fruits (Goals) -->
-          <!-- Positioned absolutely or flex relative to tree -->
-
-          <!-- Goal 1 -->
-          <div class="leaf goal-leaf" style="top: 20px; left: 50%;" data-tooltip="plans.items.bali">
-            🍎
-          </div>
-
-          <!-- Goal 2 -->
-          <div class="leaf goal-leaf" style="top: 80px; left: 30%;" data-tooltip="plans.items.home">
-            🏠
-          </div>
-
-          <!-- Goal 3 -->
-          <div class="leaf goal-leaf" style="top: 60px; left: 70%;" data-tooltip="plans.items.travel">
-            ✈️
-          </div>
-
-          <!-- Goal 4 -->
-          <div class="leaf goal-leaf" style="top: 150px; left: 40%;" data-tooltip="plans.items.wedding">
-            💍
-          </div>
-
-          <!-- Goal 5 -->
-          <div class="leaf goal-leaf" style="top: 120px; left: 60%;" data-tooltip="plans.items.family">
-            👨‍👩‍👧‍👦
-          </div>
-
-          <div class="foliage"></div>
-        </div>
-        <p class="center note" style="margin-top:20px;" data-i18n="plans.treeHint">Klik buah/daun untuk melihat impian
-          kita.</p>
-        <div id="tree-tooltip" class="tree-tooltip">...</div>
+  <main class="plan-main">
+    <section class="t-sec">
+      <h2 data-i18n="plans.h2">Rencana Masa Depan Kita</h2>
+      <p class="t-hint" data-i18n="plans.treeHint"></p>
+      <div class="t-stage" id="t-stage">
+        <svg viewBox="0 0 800 620" aria-hidden="true" id="t-svg"></svg>
       </div>
+      <p class="t-read" id="t-read" aria-live="polite">&nbsp;</p>
+    </section>
 
-      <div class="timeline">
-
-        <div class="timeline-item">
-          <div class="dot"></div>
-          <div class="bubble">
-            <span class="badge" data-i18n="plans.badges.close">Dekat</span>
-            <span class="badge" data-i18n="plans.badges.together">Bersama</span>
-            <p data-i18n="plans.items.visitVillage">🏡 Kunjungi desamu bersama — bertemu keluarga.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="dot"></div>
-          <div class="bubble">
-            <span class="badge" data-i18n="plans.badges.romantic">Romantis</span>
-            <p data-i18n="plans.items.bosphorus">🚤 Tur Bosporus Istanbul — berjalan di bawah cahaya malam.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="dot"></div>
-          <div class="bubble">
-            <span class="badge" data-i18n="plans.badges.warm">Hangat</span>
-            <p data-i18n="plans.items.tea">☕ Membuat teh bersama — duduk di kafe kecil.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="dot"></div>
-          <div class="bubble">
-            <span class="badge" data-i18n="plans.badges.dream">Impian</span>
-            <p data-i18n="plans.items.bali">🌅 Saksikan matahari terbenam di Bali — foto kita berdua dalam satu bingkai.
-            </p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="dot"></div>
-          <div class="bubble">
-            <span class="badge" data-i18n="plans.badges.heart">Hati</span>
-            <p data-i18n="plans.items.hug">🤗 Pelukan nyata — berpelukan erat dan lama.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="dot"></div>
-          <div class="bubble">
-            <span class="badge" data-i18n="plans.badges.romantic">Romantis</span>
-            <p data-i18n="plans.items.ferry">🚤 Tur Bosporus → dengan feri saat matahari terbenam atau di bawah cahaya
-              malam.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="dot"></div>
-          <div class="bubble">
-            <span class="badge" data-i18n="plans.badges.fun">Hiburan</span>
-            <p data-i18n="plans.items.funPark">🎡 Taman bermain / hiburan ringan → bersenang-senang bersama.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="dot"></div>
-          <div class="bubble">
-            <span class="badge" data-i18n="plans.badges.taste">Cita Rasa</span>
-            <p data-i18n="plans.items.cooking">🍲 Makan masakanmu → menyiapkan bersama.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="dot"></div>
-          <div class="bubble">
-            <span class="badge" data-i18n="plans.badges.family">Keluarga</span>
-            <p data-i18n="plans.items.familyVisit">🏡 Kunjungan keluarga di desamu → bertemu dengan keluarganya.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="dot"></div>
-          <div class="bubble">
-            <span class="badge" data-i18n="plans.badges.nature">Alam</span>
-            <p data-i18n="plans.items.beachWalk">🌅 Berjalan di pantai Makassar → saat matahari terbenam.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="dot"></div>
-          <div class="bubble">
-            <span class="badge" data-i18n="plans.badges.culture">Budaya</span>
-            <p data-i18n="plans.items.tradition">🎇 Festival tradisional / jalan-jalan di pasar → menikmati budaya
-              Indonesia bersama.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="dot"></div>
-          <div class="bubble">
-            <span class="badge" data-i18n="plans.badges.far">Jauh</span>
-            <p data-i18n="plans.items.travel">✈️ Saling mengunjungi.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="dot"></div>
-          <div class="bubble">
-            <span class="badge" data-i18n="plans.badges.celebration">Perayaan</span>
-            <p data-i18n="plans.items.birthday">🎂 Merayakan ulang tahun atau hari jadi bersama.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="dot"></div>
-          <div class="bubble">
-            <span class="badge" data-i18n="plans.badges.memory">Kenangan</span>
-            <p data-i18n="plans.items.photo">📸 Mengambil foto nyata → bingkai nyata yang pertama.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="dot"></div>
-          <div class="bubble">
-            <span class="badge" data-i18n="plans.badges.dream">Impian</span>
-            <p data-i18n="plans.items.baliDream">🌅 Matahari terbenam di Bali → rencana impian ikonik.</p>
-          </div>
-        </div>
-
-      </div>
+    <section class="road" id="road">
+      <svg class="r-path" aria-hidden="true"><path class="r-ghost"/><path class="r-ink"/></svg>
+      <ol>
+        <li class="r-card" data-art="home">
+          <i class="r-node" aria-hidden="true"></i>
+          <article>
+            <div class="r-badges"><span class="r-badge" data-i18n="plans.badges.close"></span><span class="r-badge" data-i18n="plans.badges.together"></span></div>
+            <p data-i18n="plans.items.visitVillage"></p>
+          </article>
+        </li>
+        <li class="r-card" data-art="water">
+          <i class="r-node" aria-hidden="true"></i>
+          <article>
+            <div class="r-badges"><span class="r-badge" data-i18n="plans.badges.romantic"></span></div>
+            <p data-i18n="plans.items.bosphorus"></p>
+          </article>
+        </li>
+        <li class="r-card" data-art="tea">
+          <i class="r-node" aria-hidden="true"></i>
+          <article>
+            <div class="r-badges"><span class="r-badge" data-i18n="plans.badges.warm"></span></div>
+            <p data-i18n="plans.items.tea"></p>
+          </article>
+        </li>
+        <li class="r-card" data-art="sunset">
+          <i class="r-node" aria-hidden="true"></i>
+          <article>
+            <div class="r-badges"><span class="r-badge" data-i18n="plans.badges.dream"></span></div>
+            <p data-i18n="plans.items.bali"></p>
+          </article>
+        </li>
+        <li class="r-card" data-art="heart">
+          <i class="r-node" aria-hidden="true"></i>
+          <article>
+            <div class="r-badges"><span class="r-badge" data-i18n="plans.badges.heart"></span></div>
+            <p data-i18n="plans.items.hug"></p>
+          </article>
+        </li>
+        <li class="r-card" data-art="water">
+          <i class="r-node" aria-hidden="true"></i>
+          <article>
+            <div class="r-badges"><span class="r-badge" data-i18n="plans.badges.romantic"></span></div>
+            <p data-i18n="plans.items.ferry"></p>
+          </article>
+        </li>
+        <li class="r-card" data-art="wheel">
+          <i class="r-node" aria-hidden="true"></i>
+          <article>
+            <div class="r-badges"><span class="r-badge" data-i18n="plans.badges.fun"></span></div>
+            <p data-i18n="plans.items.funPark"></p>
+          </article>
+        </li>
+        <li class="r-card" data-art="tea">
+          <i class="r-node" aria-hidden="true"></i>
+          <article>
+            <div class="r-badges"><span class="r-badge" data-i18n="plans.badges.taste"></span></div>
+            <p data-i18n="plans.items.cooking"></p>
+          </article>
+        </li>
+        <li class="r-card" data-art="home">
+          <i class="r-node" aria-hidden="true"></i>
+          <article>
+            <div class="r-badges"><span class="r-badge" data-i18n="plans.badges.family"></span></div>
+            <p data-i18n="plans.items.familyVisit"></p>
+          </article>
+        </li>
+        <li class="r-card" data-art="sunset">
+          <i class="r-node" aria-hidden="true"></i>
+          <article>
+            <div class="r-badges"><span class="r-badge" data-i18n="plans.badges.nature"></span></div>
+            <p data-i18n="plans.items.beachWalk"></p>
+          </article>
+        </li>
+        <li class="r-card" data-art="spark">
+          <i class="r-node" aria-hidden="true"></i>
+          <article>
+            <div class="r-badges"><span class="r-badge" data-i18n="plans.badges.culture"></span></div>
+            <p data-i18n="plans.items.tradition"></p>
+          </article>
+        </li>
+        <li class="r-card" data-art="plane">
+          <i class="r-node" aria-hidden="true"></i>
+          <article>
+            <div class="r-badges"><span class="r-badge" data-i18n="plans.badges.far"></span></div>
+            <p data-i18n="plans.items.travel"></p>
+          </article>
+        </li>
+        <li class="r-card" data-art="spark">
+          <i class="r-node" aria-hidden="true"></i>
+          <article>
+            <div class="r-badges"><span class="r-badge" data-i18n="plans.badges.celebration"></span></div>
+            <p data-i18n="plans.items.birthday"></p>
+          </article>
+        </li>
+        <li class="r-card" data-art="frame">
+          <i class="r-node" aria-hidden="true"></i>
+          <article>
+            <div class="r-badges"><span class="r-badge" data-i18n="plans.badges.memory"></span></div>
+            <p data-i18n="plans.items.photo"></p>
+          </article>
+        </li>
+        <li class="r-card" data-art="sunset">
+          <i class="r-node" aria-hidden="true"></i>
+          <article>
+            <div class="r-badges"><span class="r-badge" data-i18n="plans.badges.dream"></span></div>
+            <p data-i18n="plans.items.baliDream"></p>
+          </article>
+        </li>
+      </ol>
     </section>
   </main>
+
   <footer class="site-footer" data-site-footer></footer>
   <script src="translations.js"></script>
   <script src="translations-ist.js"></script>
   <script src="site-config.js"></script>
   <script src="site.js"></script>
+  <script src="pages/plans.js"></script>
   <script src="i18n.js"></script>
+  <script src="fx.js"></script>
 </body>
 
 </html>

@@ -3,274 +3,104 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="theme-color" content="#06070f">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title data-i18n="gamePage.title">Oyunlar & Aşk – 💖</title>
+    <title data-i18n="gamePage.title">Mini Oyunlar</title>
       <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,200..600;1,9..144,200..600&family=Manrope:wght@400..800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-    <style>
-        /* Specific styles for game hub */
-        .game-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-            margin-top: 24px;
-        }
-
-        .game-launcher {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--card-border);
-            border-radius: var(--radius);
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            transition: transform 0.2s, background 0.2s;
-            cursor: pointer;
-            text-align: center;
-            align-items: center;
-        }
-
-        .game-launcher:hover {
-            transform: translateY(-4px);
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .game-icon {
-            font-size: 48px;
-            margin-bottom: 8px;
-        }
-
-        .game-launcher h3 {
-            margin: 0;
-            color: var(--primary);
-        }
-
-        .game-launcher p {
-            font-size: 14px;
-            color: var(--muted);
-            margin: 0;
-        }
-
-        /* Modal Overlay */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(10, 6, 28, 0.92);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            display: none;
-            place-items: center;
-            padding: 20px;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .modal-overlay.active {
-            display: grid;
-            opacity: 1;
-        }
-
-        .modal-content {
-            background: var(--bg);
-            border: 1px solid var(--card-border);
-            border-radius: 20px;
-            width: 100%;
-            max-width: 600px;
-            padding: 30px;
-            position: relative;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-            transform: scale(0.95);
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-
-        .modal-overlay.active .modal-content {
-            transform: scale(1);
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            background: rgba(255, 255, 255, 0.1);
-            border: none;
-            color: var(--text);
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 18px;
-            display: grid;
-            place-items: center;
-        }
-
-        .close-modal:hover {
-            background: var(--primary);
-        }
-
-        /* Game Specific Styles inside Modal */
-        .game-view {
-            display: none;
-            /* Hidden by default, shown by JS */
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-            text-align: center;
-        }
-
-        .game-view.active {
-            display: flex;
-        }
-
-        /* Game 1 */
-        #heart-container {
-            display: grid;
-            place-items: center;
-            height: 150px;
-        }
-
-        .big-heart {
-            font-size: 80px;
-            cursor: pointer;
-            transition: transform 0.2s;
-            user-select: none;
-        }
-
-        /* Game 3 */
-        #catch-area {
-            width: 100%;
-            height: 300px;
-            border: 2px dashed var(--card-border);
-            position: relative;
-            background: rgba(255, 255, 255, 0.02);
-            border-radius: 12px;
-            overflow: hidden;
-        }
-
-        .falling-heart {
-            position: absolute;
-            font-size: 28px;
-            cursor: pointer;
-            user-select: none;
-            z-index: 10;
-        }
-
-        /* Game 6 Choices */
-        .sim-choice {
-            width: 100%;
-            padding: 16px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--card-border);
-            border-radius: 12px;
-            cursor: pointer;
-            text-align: left;
-            transition: all 0.2s;
-        }
-
-        .sim-choice:hover {
-            background: var(--primary);
-            border-color: transparent;
-        }
-    </style>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="pages/mini.css">
 </head>
 
-<body>
-    <header class="site-header" data-site-header></header>
+<body class="cinema mini-page">
+  <header class="site-header" data-site-header></header>
 
-    <main class="container">
+  <main class="mini-main">
+    <section class="mini-hero">
+      <p class="eyebrow">Istanbul &rarr; Makassar</p>
+      <h1 data-mini="title"></h1>
+      <p class="lead" data-mini="lead"></p>
+    </section>
 
-        <div class="game-grid">
-            <!-- Game 1 Launcher -->
-            <div class="game-launcher" onclick="openGame(1)">
-                <div class="game-icon">💗</div>
-                <h3 data-i18n="games.g1.title">Beni Ne Kadar Seviyorsun?</h3>
-                <p data-i18n="games.g1.desc">...</p>
-                <button class="btn" data-i18n="gamePage.playBtn">Oyna ▶️</button>
-            </div>
-
-            <!-- Game 2 Launcher -->
-            <div class="game-launcher" onclick="openGame(2)">
-                <div class="game-icon">🥰</div>
-                <h3 data-i18n="games.g2.title">Dürüstlük Testi</h3>
-                <p data-i18n="games.g2.desc">...</p>
-                <button class="btn" data-i18n="gamePage.playBtn">Oyna ▶️</button>
-            </div>
-
-            <!-- Game 4 Launcher -->
-            <div class="game-launcher" onclick="openGame(4)">
-                <div class="game-icon">🎰</div>
-                <h3 data-i18n="games.g4.title">Mesaj Makinesi</h3>
-                <p data-i18n="games.g4.desc">...</p>
-                <button class="btn" data-i18n="gamePage.playBtn">Oyna ▶️</button>
-            </div>
-
-            <!-- Game 5 Launcher -->
-            <div class="game-launcher" onclick="openGame(5)">
-                <div class="game-icon">🔓</div>
-                <h3 data-i18n="games.g5.title">Kalp Hackleme</h3>
-                <p data-i18n="games.g5.desc">...</p>
-                <button class="btn" data-i18n="gamePage.playBtn">Oyna ▶️</button>
-            </div>
-
-            <!-- Game 6 Launcher -->
-            <div class="game-launcher" onclick="openGame(6)">
-                <div class="game-icon">⏳</div>
-                <h3 data-i18n="games.g6.title">Gelecek Simülasyonu</h3>
-                <p data-i18n="games.g6.desc">...</p>
-                <button class="btn" data-i18n="gamePage.playBtn">Oyna ▶️</button>
-            </div>
-
-            <!-- Game 7 Launcher -->
-            <div class="game-launcher" onclick="openGame(7)">
-                <div class="game-icon">🕰️</div>
-                <h3 data-i18n="games.g7.title">Ne Zaman?</h3>
-                <p data-i18n="games.g7.desc">...</p>
-                <button class="btn" data-i18n="gamePage.playBtn">Oyna ▶️</button>
-            </div>
-
-            <!-- Game 8 Launcher: Catch the Love -->
-            <div class="game-launcher" onclick="openGame(8)">
-                <div class="game-icon">🧺❤️</div>
-                <h3 data-i18n="games.g8.title">Kalp Yakalama</h3>
-                <p data-i18n="games.g8.desc">Düşen aşkları topla!</p>
-                <button class="btn" data-i18n="gamePage.playBtn">Oyna ▶️</button>
-            </div>
-
-            <!-- Game 9 Launcher: Long Distance Runner -->
-            <div class="game-launcher" onclick="openGame(9)">
-                <div class="game-icon">🏃‍♀️💨</div>
-                <h3 data-i18n="games.g9.title">Aşk Yolu</h3>
-                <p data-i18n="games.g9.desc">İstanbul'dan Makassar'a koş!</p>
-                <button class="btn" data-i18n="gamePage.playBtn">Oyna ▶️</button>
-            </div>
-
-            <!-- Game 10 Launcher: Flappy Heart -->
-            <div class="game-launcher" onclick="openGame(10)">
-                <div class="game-icon">🕊️❤️</div>
-                <h3 data-i18n="games.g10.title">Flappy Heart</h3>
-                <p data-i18n="games.g10.desc">Kalbi engellerden koru!</p>
-                <button class="btn" data-i18n="gamePage.playBtn">Oyna ▶️</button>
-            </div>
+    <section class="arcade-stage" aria-labelledby="stageTitle">
+      <div class="stage-tabs" role="tablist">
+        <button type="button" role="tab" data-g="boss"><b>01</b><span data-mini="bossName"></span></button>
+        <button type="button" role="tab" data-g="glass"><b>02</b><span data-mini="glassName"></span></button>
+        <button type="button" role="tab" data-g="hammer"><b>03</b><span data-mini="hammerName"></span></button>
+      </div>
+      <div class="stage-head">
+        <h2 id="stageTitle"></h2>
+        <button type="button" class="snd" id="sndBtn" aria-pressed="true"></button>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="miniCanvas" tabindex="0"></canvas>
+        <div class="stage-cover" id="cover">
+          <p class="cover-title" id="coverTitle"></p>
+          <p class="cover-text" id="coverText"></p>
+          <button type="button" class="cover-btn" id="coverBtn"></button>
         </div>
-    </main>
+      </div>
+      <p class="stage-help" id="stageHelp"></p>
+    </section>
 
-    <footer class="site-footer" data-site-footer></footer>
+    <section class="jokes">
+      <h2 data-mini="jokes"></h2>
+      <div class="joke-list">
+        <button type="button" class="joke" onclick="openGame(1)">
+          <span class="joke-no">I</span>
+          <span class="joke-title" role="heading" aria-level="3" data-i18n="games.g1.title"></span>
+          <span class="joke-desc" data-i18n="games.g1.desc"></span>
+          <span class="joke-go" aria-hidden="true">&rarr;</span>
+        </button>
+        <button type="button" class="joke" onclick="openGame(2)">
+          <span class="joke-no">II</span>
+          <span class="joke-title" role="heading" aria-level="3" data-i18n="games.g2.title"></span>
+          <span class="joke-desc" data-i18n="games.g2.desc"></span>
+          <span class="joke-go" aria-hidden="true">&rarr;</span>
+        </button>
+        <button type="button" class="joke" onclick="openGame(4)">
+          <span class="joke-no">III</span>
+          <span class="joke-title" role="heading" aria-level="3" data-i18n="games.g4.title"></span>
+          <span class="joke-desc" data-i18n="games.g4.desc"></span>
+          <span class="joke-go" aria-hidden="true">&rarr;</span>
+        </button>
+        <button type="button" class="joke" onclick="openGame(5)">
+          <span class="joke-no">IV</span>
+          <span class="joke-title" role="heading" aria-level="3" data-i18n="games.g5.title"></span>
+          <span class="joke-desc" data-i18n="games.g5.desc"></span>
+          <span class="joke-go" aria-hidden="true">&rarr;</span>
+        </button>
+        <button type="button" class="joke" onclick="openGame(6)">
+          <span class="joke-no">V</span>
+          <span class="joke-title" role="heading" aria-level="3" data-i18n="games.g6.title"></span>
+          <span class="joke-desc" data-i18n="games.g6.desc"></span>
+          <span class="joke-go" aria-hidden="true">&rarr;</span>
+        </button>
+        <button type="button" class="joke" onclick="openGame(7)">
+          <span class="joke-no">VI</span>
+          <span class="joke-title" role="heading" aria-level="3" data-i18n="games.g7.title"></span>
+          <span class="joke-desc" data-i18n="games.g7.desc"></span>
+          <span class="joke-go" aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </section>
+  </main>
 
-    <!-- MODAL HUB -->
-    <div class="modal-overlay" id="modal-overlay">
-        <div class="modal-content">
-            <button class="close-modal" onclick="closeGame()">×</button>
+  <footer class="site-footer" data-site-footer></footer>
+
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <button class="close-modal" type="button" onclick="closeGame()" aria-label="&times;">&times;</button>
 
             <!-- Game 1 View -->
             <div id="view-game-1" class="game-view">
                 <h2 data-i18n="games.g1.q">Beni ne kadar seviyorsun?</h2>
                 <div id="heart-container">
-                    <div class="big-heart">💗</div>
+                    <div class="big-heart" aria-hidden="true"><svg viewBox="0 0 100 90"><path d="M50 86C12 60 2 42 2 27 2 12 13 3 26 3c10 0 19 6 24 15C55 9 64 3 74 3c13 0 24 9 24 24 0 15-10 33-48 59z"/></svg></div>
                 </div>
-                <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+                <div class="row">
                     <button class="btn" onclick="game1Choose('opt1')" data-i18n="games.g1.opt1">Çok</button>
                     <button class="btn" onclick="game1Choose('opt2')" data-i18n="games.g1.opt2">Çok çok</button>
                     <button class="btn" onclick="game1Choose('opt3')" data-i18n="games.g1.opt3">Tarifsiz</button>
@@ -280,13 +110,13 @@
             <!-- Game 2 View -->
             <div id="view-game-2" class="game-view">
                 <h2 data-i18n="games.g2.q">Beni seviyor musun?</h2>
-                <p id="game2-message" style="font-size:18px; min-height:24px; margin-bottom:20px;">...</p>
+                <p id="game2-message" aria-live="polite"></p>
                 <div id="game2-buttons"
-                    style="display:flex; gap:20px; align-items:center; justify-content:center; flex-wrap:wrap; transition:all 0.3s ease;">
+                   >
                     <button id="btn-yes" class="btn"
-                        style="background:var(--primary); transition:all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);"
+                       
                         onclick="game2Yes()" data-i18n="games.g2.yes">Evet</button>
-                    <button id="btn-unsure" class="btn" style="background:var(--muted); opacity:0.7"
+                    <button id="btn-unsure" class="btn"
                         onclick="game2Unsure()" data-i18n="games.g2.unsure">Kararsızım</button>
                 </div>
             </div>
@@ -294,8 +124,8 @@
             <!-- Game 4 View -->
             <div id="view-game-4" class="game-view">
                 <h2 data-i18n="games.g4.instruction">Şansına ne çıkacak?</h2>
-                <div id="rng-display"
-                    style="min-height:80px; font-size:20px; font-style:italic; padding:20px; border:1px solid var(--card-border); border-radius:12px; width:100%; display:grid; place-items:center;">
+                <div id="rng-display" aria-live="polite"
+                   >
                     ...
                 </div>
                 <button class="btn" onclick="game4Spin()" data-i18n="games.g4.spin">Çek</button>
@@ -304,10 +134,10 @@
             <!-- Game 5 View -->
             <div id="view-game-5" class="game-view">
                 <h2 data-i18n="games.g5.title">Kalp Hackleme</h2>
-                <div id="lock-icon" style="font-size:60px; filter:grayscale(1); transition:filter 0.5s">🔒❤️</div>
+                <div id="lock-icon" aria-hidden="true"><svg viewBox="0 0 80 96"><path class="shackle" d="M20 46V28a20 20 0 0 1 40 0v18" /><rect x="8" y="44" width="64" height="48" rx="14"/><path class="key" d="M40 80c-11-7-13-11-13-15a6.5 6.5 0 0 1 13-2 6.5 6.5 0 0 1 13 2c0 4-2 8-13 15z"/></svg></div>
                 <p id="hack-hint" data-i18n="games.g5.hint">İpucu...</p>
-                <div style="display:flex; gap:8px; width:100%;">
-                    <input type="text" id="hack-input" style="flex:1; padding:12px; border-radius:8px; border:none;"
+                <div class="hack-row">
+                    <input type="text" id="hack-input"
                         data-i18n="games.g5.placeholder">
                     <button class="btn" onclick="game5Check()" data-i18n="games.g5.check">Dene</button>
                 </div>
@@ -316,7 +146,7 @@
             <!-- Game 6 View -->
             <div id="view-game-6" class="game-view">
                 <h2 data-i18n="games.g6.title">Gelecek Simülasyonu</h2>
-                <div id="sim-content" style="width:100%;">
+                <div id="sim-content">
                     <!-- Content injected by JS -->
                     <button class="btn" onclick="initGame6()" data-i18n="games.g3.start">Başlat</button>
                 </div>
@@ -325,7 +155,7 @@
             <!-- Game 7 View -->
             <div id="view-game-7" class="game-view">
                 <h2 data-i18n="games.g7.q">Ne zaman özleyeceksin?</h2>
-                <div id="game7-options" style="width:100%; display:flex; flex-direction:column; gap:10px;">
+                <div id="game7-options" class="stack">
                     <button class="btn" onclick="game7Choose(1)" data-i18n="games.g7.opt1">3 saat</button>
                     <button class="btn" onclick="game7Choose(2)" data-i18n="games.g7.opt2">Akşam</button>
                     <button class="btn" onclick="game7Choose(3)" data-i18n="games.g7.opt3">Hemen</button>
@@ -334,44 +164,17 @@
                     style="display:none; font-size:20px; color:var(--primary); margin-top:20px; line-height:1.5;"></div>
             </div>
 
-            <!-- Game 8 View: Catch the Love -->
-            <div id="view-game-8" class="game-view">
-                <div style="display:flex; justify-content:space-between; width:100%; padding:0 10px;">
-                    <h2 data-i18n="games.g8.title">Kalp Yakalama</h2>
-                    <span id="g8-score">0</span>
-                </div>
-                <canvas id="g8-canvas" width="400" height="400"
-                    style="background: linear-gradient(to bottom, #1e293b, #0f172a); border-radius:12px; width:100%"></canvas>
-            </div>
-
-            <!-- Game 9 View: Long Distance Runner -->
-            <div id="view-game-9" class="game-view">
-                <h2 data-i18n="games.g9.title">Aşk Yolu</h2>
-                <canvas id="g9-canvas" width="600" height="200"
-                    style="background: linear-gradient(to right, #1e293b, #0f172a); border-radius:12px; width:100%"></canvas>
-            </div>
-
-            <!-- Game 10 View: Flappy Heart -->
-            <div id="view-game-10" class="game-view">
-                <div style="display:flex; justify-content:space-between; width:100%; padding:0 10px;">
-                    <h2 data-i18n="games.g10.title">Flappy Heart</h2>
-                    <span id="g10-score">0</span>
-                </div>
-                <canvas id="g10-canvas" width="400" height="500"
-                    style="background: linear-gradient(to bottom, #312e81, #1e1b4b); border-radius:12px; width:100%"></canvas>
-            </div>
-        </div>
     </div>
+  </div>
 
-    </div>
-    </div>
-
-    <script src="translations.js"></script>
+  <script src="translations.js"></script>
   <script src="translations-ist.js"></script>
   <script src="site-config.js"></script>
   <script src="site.js"></script>
-    <script src="i18n.js"></script>
-    <script src="romantic_games.js"></script>
+  <script src="i18n.js"></script>
+  <script src="romantic_games.js"></script>
+  <script src="pages/mini.js"></script>
+  <script src="fx.js"></script>
 </body>
 
 </html>

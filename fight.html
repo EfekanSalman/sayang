@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#06070f">
+  <title>10.421 — Dövüş</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="games/fight.css">
+</head>
+<body>
+  <canvas id="stage" aria-label="Fighting game"></canvas>
+
+  <header class="bar">
+    <a class="chip" id="backBtn" href="oyunlar.html"></a>
+    <span class="bar-gap"></span>
+    <button class="chip" id="soundBtn" type="button"></button>
+    <button class="chip" id="pauseBtn" type="button" hidden></button>
+  </header>
+
+  <div class="screen" id="screen" hidden></div>
+
+  <div class="touch" id="touch" hidden>
+    <div class="pad">
+      <button type="button" class="key up" data-key="up" aria-label="up"><svg viewBox="0 0 24 24"><path d="M12 5l8 12H4z"/></svg></button>
+      <button type="button" class="key left" data-key="left" aria-label="left"><svg viewBox="0 0 24 24"><path d="M5 12l12-8v16z"/></svg></button>
+      <button type="button" class="key down" data-key="down" aria-label="down"><svg viewBox="0 0 24 24"><path d="M12 19L4 7h16z"/></svg></button>
+      <button type="button" class="key right" data-key="right" aria-label="right"><svg viewBox="0 0 24 24"><path d="M19 12L7 20V4z"/></svg></button>
+    </div>
+    <div class="acts">
+      <button type="button" class="key special" data-key="special"></button>
+      <button type="button" class="key block" data-key="block"></button>
+      <button type="button" class="key punch" data-key="punch"></button>
+      <button type="button" class="key kick" data-key="kick"></button>
+    </div>
+  </div>
+
+  <script src="games/fight.js"></script>
+</body>
+</html>

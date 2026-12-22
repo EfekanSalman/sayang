@@ -98,30 +98,47 @@
     state.flipped = false;
   }
 
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function icon(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+  var I_PREV = icon('<path d="M19 12H5M11 6l-6 6 6 6"/>');
+  var I_NEXT = icon('<path d="M5 12h14M13 6l6 6-6 6"/>');
+  var I_SAY = icon('<path d="M4 9.5v5h3.5L13 19V5L7.500 9.5zM16.5 9a4.500 4.500 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>');
+
+  /* one tick per phrase; the current card stands taller */
   function renderProgress() {
     var n = P.filter(isLearned).length;
     $('#learn-progress-text').textContent = t('ist.learn.learned', { n: n, total: P.length });
-    $('#learn-progress-bar').style.width = (n / P.length * 100) + '%';
+    var bar = $('.lp-bar');
+    if (bar.childElementCount !== P.length) bar.innerHTML = new Array(P.length + 1).join('<i></i>');
+    var cur = state.mode === 'cards' ? state.deck[state.pos] : null;
+    P.forEach(function (p, i) {
+      bar.children[i].className = (isLearned(p) ? 'on' : '') + (p === cur ? ' here' : '');
+    });
   }
 
   /* ───────── kartlar ───────── */
-  function renderCards() {
+  function renderCards(dir) {
     var p = state.deck[state.pos];
     var box = $('#learn-cards');
     if (!p) { box.innerHTML = ''; return; }
+    var hadFocus = box.contains(document.activeElement) ? document.activeElement.id : null;
+    var no = (state.pos < 9 ? '0' : '') + (state.pos + 1);
     box.innerHTML =
+      '<div class="deck' + (dir ? ' flash-enter' : '') + '" style="--dir:' + (dir || 1) + '">' +
       '<div class="flash' + (state.flipped ? ' flipped' : '') + (isLearned(p) ? ' known' : '') + '" id="flash" tabindex="0" role="button" aria-label="' + esc(p.tr) + '">' +
       '<div class="flash-inner">' +
-      '<div class="flash-face front"><div class="flash-tr">' + esc(p.tr) + '</div><div class="flash-say">' + esc(p.say) + '</div><div class="flash-tip">' + esc(t('ist.learn.flip')) + '</div></div>' +
-      '<div class="flash-face back"><div class="flash-mean">' + esc(meaning(p)) + '</div><div class="flash-tr small">' + esc(p.tr) + '</div></div>' +
-      '</div></div>' +
-      '<div class="flash-count">' + (state.pos + 1) + ' / ' + state.deck.length + '</div>' +
+      '<div class="flash-face front"><span class="fl-no">' + no + '</span>' + (isLearned(p) ? '<span class="fl-mark">✦</span>' : '') +
+      '<div class="flash-tr' + (p.tr.length > 13 ? ' long' : '') + '" lang="tr">' + esc(p.tr) + '</div><div class="flash-say">' + esc(p.say) + '</div><div class="flash-tip">' + esc(t('ist.learn.flip')) + '</div></div>' +
+      '<div class="flash-face back"><span class="fl-no">' + no + '</span><div class="flash-mean">' + esc(meaning(p)) + '</div><div class="flash-tr small" lang="tr">' + esc(p.tr) + '</div></div>' +
+      '</div></div></div>' +
       '<div class="flash-actions">' +
-      '<button type="button" class="btn btn-ghost" id="fl-prev" aria-label="←">←</button>' +
-      '<button type="button" class="btn btn-ghost" id="fl-say">🔊 ' + esc(t('ist.learn.listen')) + '</button>' +
+      '<button type="button" class="btn btn-ghost fl-round" id="fl-prev" aria-label="←">' + I_PREV + '</button>' +
+      '<button type="button" class="btn btn-ghost" id="fl-say">' + I_SAY + ' ' + esc(t('ist.learn.listen')) + '</button>' +
       '<button type="button" class="btn" id="fl-know">' + (isLearned(p) ? '↺ ' + esc(t('ist.learn.again')) : '✓ ' + esc(t('ist.learn.know'))) + '</button>' +
-      '<button type="button" class="btn btn-ghost" id="fl-next" aria-label="→">→</button>' +
-      '</div>';
+      '<button type="button" class="btn btn-ghost fl-round" id="fl-next" aria-label="→">' + I_NEXT + '</button>' +
+      '</div>' +
+      '<div class="flash-count">' + (state.pos + 1) + ' / ' + state.deck.length + '</div>';
+    if (hadFocus) { var el = document.getElementById(hadFocus); if (el) el.focus({ preventScroll: true }); }
     renderProgress();
   }
 
@@ -130,7 +147,7 @@
     if (!state.deck.length) return;
     state.pos = (state.pos + d + state.deck.length) % state.deck.length;
     state.flipped = false;
-    renderCards();
+    renderCards(d);
   }
   function toggleKnown() {
     var p = state.deck[state.pos];
@@ -142,7 +159,33 @@
     renderProgress();
   }
 
-  $('#learn-cards').addEventListener('click', function (e) {
+  /* swipe left/right on touch, tilt towards the pointer on desktop */
+  var cardsBox = $('#learn-cards'), downX = null, downY = 0, swiped = false;
+  cardsBox.addEventListener('pointerdown', function (e) {
+    swiped = false;
+    downX = e.target.closest('#flash') ? e.clientX : null;
+    downY = e.clientY;
+  });
+  cardsBox.addEventListener('pointerup', function (e) {
+    if (downX === null) return;
+    var dx = e.clientX - downX, dy = e.clientY - downY;
+    downX = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { swiped = true; go(dx < 0 ? 1 : -1); }
+  });
+  cardsBox.addEventListener('pointermove', function (e) {
+    if (reduceMotion || e.pointerType !== 'mouse') return;
+    var f = e.target.closest('#flash');
+    if (!f) return;
+    var r = f.getBoundingClientRect();
+    f.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 9 + 'deg');
+    f.style.setProperty('--rx', (0.5 - (e.clientY - r.top) / r.height) * 8 + 'deg');
+  });
+  cardsBox.addEventListener('pointerout', function (e) {
+    var f = e.target.closest('#flash');
+    if (f && !f.contains(e.relatedTarget)) { f.style.removeProperty('--rx'); f.style.removeProperty('--ry'); }
+  });
+
+  cardsBox.addEventListener('click', function (e) {
     var id = e.target.closest('button');
     if (id) {
       if (id.id === 'fl-prev') go(-1);
@@ -151,16 +194,18 @@
       else if (id.id === 'fl-know') toggleKnown();
       return;
     }
+    if (swiped) { swiped = false; return; }
     if (e.target.closest('#flash')) flip();
   });
-  $('#learn-cards').addEventListener('keydown', function (e) {
+  cardsBox.addEventListener('keydown', function (e) {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.id === 'flash') { e.preventDefault(); flip(); }
   });
   document.addEventListener('keydown', function (e) {
-    if (state.mode !== 'cards') return;
+    if (state.mode !== 'cards' || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.target.matches('input,select,textarea')) return;
     if (e.key === 'ArrowRight') go(1);
     else if (e.key === 'ArrowLeft') go(-1);
+    else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && e.target.id === 'flash') { e.preventDefault(); flip(); }
   });
 
   /* ───────── test ───────── */
@@ -188,11 +233,12 @@
     var title = cur.rev ? t('ist.learn.quizQ2') : t('ist.learn.quizQ');
     box.innerHTML =
       '<div class="quiz-top"><span>' + (q.i + 1) + ' / ' + q.qs.length + '</span><span>✓ ' + q.score + '</span></div>' +
+      '<div class="quiz-line"><span style="width:' + ((q.i + 1) / q.qs.length * 100) + '%"></span></div>' +
       '<div class="quiz-q"><small>' + esc(title) + '</small><div class="quiz-prompt">' + esc(prompt) + '</div>' +
-      (cur.rev ? '' : '<button type="button" class="btn btn-ghost sm" id="quiz-say">🔊</button>') + '</div>' +
+      (cur.rev ? '' : '<button type="button" class="btn btn-ghost sm" id="quiz-say" aria-label="' + esc(t('ist.learn.listen')) + '">' + I_SAY + '</button>') + '</div>' +
       '<div class="quiz-opts">' +
       cur.opts.map(function (o, k) {
-        return '<button type="button" class="quiz-opt" data-k="' + k + '">' + esc(cur.rev ? o.tr : meaning(o)) + '</button>';
+        return '<button type="button" class="quiz-opt" data-k="' + k + '"><b>' + 'ABCD'.charAt(k) + '</b><span>' + esc(cur.rev ? o.tr : meaning(o)) + '</span></button>';
       }).join('') +
       '</div><div class="quiz-next"><button type="button" class="btn" id="quiz-next" hidden>' + esc(t('ist.learn.next')) + '</button></div>';
   }
@@ -227,11 +273,16 @@
   /* ───────── harfler ───────── */
   function renderLetters() {
     $('#learn-letters-grid').innerHTML = LETTERS.map(function (L) {
-      return '<div class="letter-card"><div class="lc-char">' + L.l.toUpperCase() + ' ' + L.l + '</div>' +
-        '<div class="lc-ex">' + esc(L.ex) + ' <span>(' + esc(L.say) + ')</span></div>' +
-        '<div class="lc-note">' + esc(L[state.ml]) + '</div></div>';
+      return '<button type="button" class="letter-card" data-say="' + esc(L.ex) + '">' +
+        '<span class="lc-char" lang="tr">' + L.l.toLocaleUpperCase('tr') + ' ' + L.l + '</span>' +
+        '<span class="lc-ex">' + esc(L.ex) + '<em>' + esc(L.say) + '</em></span>' +
+        '<span class="lc-note">' + esc(L[state.ml]) + '</span></button>';
     }).join('');
   }
+  $('#learn-letters-grid').addEventListener('click', function (e) {
+    var b = e.target.closest('.letter-card');
+    if (b) speak(b.dataset.say);
+  });
 
   /* ───────── sekmeler, filtreler ───────── */
   function setMode(m) {
@@ -248,6 +299,7 @@
     if (m === 'cards') renderCards();
     if (m === 'quiz') renderQuiz();
     if (m === 'letters') renderLetters();
+    renderProgress();
   }
 
   $$('.learn-mode').forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });

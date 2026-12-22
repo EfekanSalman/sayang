@@ -260,7 +260,7 @@ const translations = {
             brand: "Dijital Posta",
             stamp: "✉️",
             greeting: "Canım,",
-            p1: "Uzakta olsan da her sabah ilk ışıkta ismini fıdıldıyorum. Şehrin gürültüsünde bile kalbimin en sessiz yerindesin.",
+            p1: "Uzakta olsan da her sabah ilk ışıkta ismini fısıldıyorum. Şehrin gürültüsünde bile kalbimin en sessiz yerindesin.",
             p2: "Bir gün aynı pencereden bakacağız, aynı fincandan kahve içip aynı gökyüzü altında dilek dileyeceğiz.",
             check1: "Her mesafeyi adım adım kısaltacağım.",
             check2: "En güzel anları senin için biriktireceğim.",

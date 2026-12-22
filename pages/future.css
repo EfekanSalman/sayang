@@ -1,0 +1,33 @@
+/* future.html: dreams as a constellation */
+.dream-main { padding: 0 clamp(12px, 3vw, 32px) 40px; max-width: 1320px; margin: -40px auto 0; position: relative; z-index: 4; }
+.d-sky { position: relative; height: min(88vh, 820px); height: min(88svh, 820px); min-height: 620px; border-radius: 34px; overflow: hidden; border: 1px solid var(--card-border); box-shadow: var(--shadow); background: radial-gradient(120% 90% at 50% 100%, #3a2050 0%, #111544 40%, #06070f 80%); isolation: isolate; }
+.d-sky canvas, .d-lines { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.d-lines line { stroke: rgba(255, 210, 168, 0.16); stroke-width: 1; stroke-dasharray: 3 8; vector-effect: non-scaling-stroke; transition: stroke 1s; }
+.d-lines line.on { stroke: rgba(255, 210, 168, 0.85); stroke-dasharray: none; filter: drop-shadow(0 0 5px #ffab76); }
+.d-stars { position: absolute; inset: 0; }
+.d-star { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 50%; }
+.d-star::before { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: #fff6e8; box-shadow: 0 0 12px 4px rgba(255, 214, 170, 0.55), 0 0 44px 14px rgba(255, 150, 130, 0.22); transition: transform 0.6s var(--ease), background 0.4s; }
+.d-star::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; border: 1px solid rgba(255, 220, 190, 0.6); animation: dPulse 2.8s ease-out infinite; animation-delay: var(--d); }
+.d-star.on::before { background: var(--gold); }
+.d-star.on::after { animation: none; opacity: 0.35; }
+.d-star:hover::before, .d-star:focus-visible::before, .d-star.now::before { transform: scale(1.9); }
+.d-star.now::after { inset: -2px; opacity: 1; }
+@keyframes dPulse { from { transform: scale(0.4); opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
+.d-read { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 22px clamp(22px, 4vw, 40px); text-align: center; background: linear-gradient(transparent, rgba(5, 6, 14, 0.85) 45%); pointer-events: none; }
+.d-read small { display: block; font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.d-read p { margin: 8px auto 0; max-width: 24ch; min-height: 2.5em; font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: clamp(24px, 4vw, 48px); line-height: 1.2; text-wrap: balance; }
+.d-read p.in { animation: dIn 0.9s var(--ease); }
+@keyframes dIn { from { opacity: 0; transform: translateY(18px); filter: blur(8px); } }
+.d-badge { font-size: 11px; font-weight: 800; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+.d-index { padding: clamp(70px, 10vw, 140px) clamp(8px, 2vw, 20px) 30px; }
+.d-index h2 { font-style: italic; font-size: clamp(40px, 7vw, 96px); margin: 0 0 40px; line-height: 1; }
+.d-index ol { list-style: none; max-width: none; margin: 0; padding: 0; counter-reset: d; border-top: 1px solid var(--card-border); }
+.d-index li { counter-increment: d; display: grid; grid-template-columns: 56px minmax(140px, 0.5fr) minmax(0, 1.6fr); align-items: baseline; gap: 16px; padding: 30px 0; border-bottom: 1px solid var(--card-border); }
+.d-index li::before { content: "0" counter(d); font-size: 12px; letter-spacing: 0.2em; color: var(--muted); }
+.d-index li p { margin: 0; font-family: var(--font-display); font-weight: 300; font-size: clamp(22px, 3vw, 38px); line-height: 1.22; }
+@media (max-width: 700px) {
+  .dream-main { padding: 0 8px 30px; }
+  .d-sky { border-radius: 24px; }
+  .d-index li { grid-template-columns: 40px minmax(0, 1fr); gap: 8px; }
+  .d-index li p { grid-column: 2; }
+}

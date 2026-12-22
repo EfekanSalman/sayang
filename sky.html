@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#06070f">
+  <title>Langit Kita — Istanbul ⇄ Makassar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="games/sky.css">
+</head>
+<body>
+  <canvas id="sky" aria-label="Langit Kita"></canvas>
+  <nav class="bar">
+    <a class="ib" id="back" href="oyunlar.html" aria-label="back"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></a>
+    <span class="grow"></span>
+    <button class="ib" id="mute" type="button"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
+    <button class="ib" id="pause" type="button" hidden><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+  </nav>
+  <button id="bomb" type="button" hidden><svg viewBox="0 0 24 24"><circle cx="11" cy="14" r="7"/><path d="m15.5 9 2-2M18 3v2M21 6h-2M20.5 3.5 19 5"/></svg><b id="bombN">3</b></button>
+  <div id="ui" class="screen"></div>
+  <script src="games/sky.js"></script>
+</body>
+</html>

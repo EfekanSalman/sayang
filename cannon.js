@@ -1,6 +1,7 @@
 /*
   cannon.js — "Boğaz Topçusu": topla kule yıkma.
-  Geriye çek, bırak: simit fırlar. Kulelerdeki gölgeleri (👻) yık; sandıklar çöker, TNT zincirleme patlar.
+  Geriye çek, bırak: simit fırlar. Kulelerdeki gölgeleri yık; sandıklar çöker, cam kırılır, TNT zincirleme patlar.
+  Mühimmat: simit, nar (havada dokun: dağılır), durian (ağır, deler), havai fişek (çarpınca patlar).
   12 seviye, seviye başına 3 yıldız (az atışla). İlerleme cihazda saklanır.
 */
 (function () {
@@ -14,14 +15,29 @@
   var g = cv.getContext('2d'); g.scale(dpr, dpr);
 
   var TXT = {
-    tr: { title: 'Boğaz Topçusu', sub: 'Geriye çek, bırak! Tüm gölgeleri (👻) yık. Sandıklar çöker, 🧨 zincirleme patlar.', start: 'Başla', level: 'Seviye', shots: 'Atış', stars: 'Yıldız',
-      win: 'Gölgeler yıkıldı! ', lose: 'Mermin bitti…', next: 'Sonraki seviye', retry: 'Tekrar dene', replay: 'Tekrar oyna', prev: '◀ Önceki', nxt: 'Sonraki ▶', wind: 'Rüzgâr', allDone: 'Bütün seviyeler bitti! Boğaz senin 💖', pause: 'Duraklatıldı', go: 'Devam', locked: 'Önce önceki seviyeyi bitir' },
-    id: { title: 'Penembak Meriam Bosphorus', sub: 'Tarik ke belakang, lepas! Robohkan semua bayangan (👻). Peti runtuh, 🧨 meledak berantai.', start: 'Mulai', level: 'Level', shots: 'Tembakan', stars: 'Bintang',
-      win: 'Bayangan roboh! ', lose: 'Pelurumu habis…', next: 'Level berikutnya', retry: 'Coba lagi', replay: 'Main lagi', prev: '◀ Sebelumnya', nxt: 'Berikutnya ▶', wind: 'Angin', allDone: 'Semua level selesai! Bosphorus milikmu 💖', pause: 'Dijeda', go: 'Lanjut', locked: 'Selesaikan level sebelumnya dulu' },
-    en: { title: 'Bosphorus Cannoneer', sub: 'Pull back and release! Topple all the shadows (👻). Crates collapse, 🧨 chain-explode.', start: 'Start', level: 'Level', shots: 'Shots', stars: 'Stars',
-      win: 'Shadows toppled! ', lose: 'Out of ammo…', next: 'Next level', retry: 'Try again', replay: 'Play again', prev: '◀ Prev', nxt: 'Next ▶', wind: 'Wind', allDone: 'All levels done! The Bosphorus is yours 💖', pause: 'Paused', go: 'Resume', locked: 'Finish the previous level first' }
+    tr: { title: 'Boğaz Topçusu', sub: 'Geriye çek, bırak! Tüm gölgeleri yık. Alttan mühimmat seç: nar havada dokununca dağılır.', start: 'Başla', level: 'Seviye', shots: 'Atış', stars: 'Yıldız',
+      win: 'Gölgeler yıkıldı! ', lose: 'Mermin bitti…', next: 'Sonraki seviye', retry: 'Tekrar dene', replay: 'Tekrar oyna', prev: '◀ Önceki', nxt: 'Sonraki ▶', wind: 'Rüzgâr', allDone: 'Bütün seviyeler bitti! Boğaz senin', pause: 'Duraklatıldı', go: 'Devam', locked: 'Önce önceki seviyeyi bitir' },
+    id: { title: 'Penembak Meriam Bosphorus', sub: 'Tarik ke belakang, lepas! Robohkan semua bayangan. Pilih amunisi di bawah: delima pecah saat disentuh di udara.', start: 'Mulai', level: 'Level', shots: 'Tembakan', stars: 'Bintang',
+      win: 'Bayangan roboh! ', lose: 'Pelurumu habis…', next: 'Level berikutnya', retry: 'Coba lagi', replay: 'Main lagi', prev: '◀ Sebelumnya', nxt: 'Berikutnya ▶', wind: 'Angin', allDone: 'Semua level selesai! Bosphorus milikmu', pause: 'Dijeda', go: 'Lanjut', locked: 'Selesaikan level sebelumnya dulu' },
+    en: { title: 'Bosphorus Cannoneer', sub: 'Pull back and release! Topple all the shadows. Pick ammo below: tap the pomegranate mid-air to split it.', start: 'Start', level: 'Level', shots: 'Shots', stars: 'Stars',
+      win: 'Shadows toppled! ', lose: 'Out of ammo…', next: 'Next level', retry: 'Try again', replay: 'Play again', prev: '◀ Prev', nxt: 'Next ▶', wind: 'Wind', allDone: 'All levels done! The Bosphorus is yours', pause: 'Paused', go: 'Resume', locked: 'Finish the previous level first' }
   };
   function T() { return TXT[localStorage.getItem('lang')] || TXT.id; }
+  var AMMO_NAMES = { tr: ['Simit', 'Nar', 'Durian', 'Havai fişek'], id: ['Simit', 'Delima', 'Durian', 'Kembang api'], en: ['Simit', 'Pomegranate', 'Durian', 'Firework'] };
+  var AMMO = ['simit', 'nar', 'durian', 'fire'];
+  var ammoBtns = [].slice.call(document.querySelectorAll('#cn-ammo [data-ammo]'));
+  var ammoSel = 'simit', stock = {}, slowmo = 0;
+  function paintAmmo() {
+    var names = AMMO_NAMES[localStorage.getItem('lang')] || AMMO_NAMES.id;
+    ammoBtns.forEach(function (b) {
+      var k = b.dataset.ammo;
+      b.querySelector('span').textContent = names[AMMO.indexOf(k)];
+      b.querySelector('b').textContent = k === 'simit' ? '∞' : (stock[k] || 0);
+      b.disabled = k !== 'simit' && !stock[k];
+      b.setAttribute('aria-pressed', String(k === ammoSel));
+    });
+  }
+  ammoBtns.forEach(function (b) { b.addEventListener('click', function () { ammoSel = b.dataset.ammo; paintAmmo(); }); });
 
   var overlay = document.getElementById('cn-overlay');
   var ovT = overlay.querySelector('.ov-title'), ovS = overlay.querySelector('.ov-sub'), ovB = overlay.querySelector('.ov-btn');
@@ -54,7 +70,7 @@
     ghost: function () { beep(700, 0.25, 'triangle', 0.05, 2); },
     win: function () { beep(520, 0.4, 'triangle', 0.06, 2); }
   };
-  function paintSound() { soundBtn.textContent = muted ? '🔇' : '🔊'; }
+  function paintSound() { soundBtn.innerHTML = window.istSoundIcon ? window.istSoundIcon(muted) : (muted ? 'off' : 'on'); soundBtn.setAttribute('aria-pressed', String(!muted)); }
   soundBtn.addEventListener('click', function () { muted = !muted; save('ist_cn_muted', muted); paintSound(); });
   paintSound();
 
@@ -73,28 +89,31 @@
       }
       objs.push(mkObj('ghost', col, h));
     }
+    if (n >= 2) objs.forEach(function (o) { if (o.type === 'wood' && (o.col + o.gy * 3) % 4 === 1) o.type = 'glass'; });
     if (n >= 5) objs.push(mkObj('ghost', objs[0].col + 1 < 18 ? objs[0].col + 1 : objs[0].col - 1, 0));   // yerde duran gölge
     return { objs: objs, wind: n >= 4 ? Math.round((r() - 0.5) * 2 * Math.min(60, 12 * (n - 3))) : 0, shots: 4 + Math.floor(n / 4), par: 2 + Math.floor(n / 3) };
   }
   function mkObj(type, col, gy) { return { type: type, col: col, gy: gy, x: col * CELL + CELL / 2, y: GROUND - gy * CELL - CELL / 2, vy: 0, hp: type === 'stone' ? 2 : 1, flash: 0, dead: false }; }
 
   var st = 'idle', raf = null, last = 0, tm = 0;
-  var lv, L, objs, proj, parts, pops, shotsLeft, drag, aimV, settleT, shake, progress = store('ist_cannon', { done: 0, stars: {} }), shotsUsed, wavesT;
+  var lv, L, objs, projs, parts, pops, shotsLeft, drag, aimV, settleT, shake, progress = store('ist_cannon', { done: 0, stars: {} }), shotsUsed, wavesT;
 
   function load(n) {
-    lv = clamp(n, 1, MAXLV); L = buildLevel(lv); objs = L.objs; proj = null; parts = []; pops = []; shotsLeft = L.shots; shotsUsed = 0; drag = null; aimV = null; settleT = 0; shake = 0; wavesT = 0;
+    lv = clamp(n, 1, MAXLV); L = buildLevel(lv); objs = L.objs; projs = []; slowmo = 0; ammoSel = 'simit'; stock = { nar: 1, durian: 1, fire: 1 }; paintAmmo(); parts = []; pops = []; shotsLeft = L.shots; shotsUsed = 0; drag = null; aimV = null; settleT = 0; shake = 0; wavesT = 0;
     paintHud();
     prevBtn.disabled = lv <= 1; nextBtn.disabled = lv > progress.done || lv >= MAXLV;
   }
   function paintHud() {
     document.getElementById('cn-level').textContent = lv;
-    document.getElementById('cn-shots').textContent = new Array(shotsLeft + 1).join('🥯');
-    var s = (progress.stars[lv] || 0); document.getElementById('cn-stars').textContent = s ? new Array(s + 1).join('⭐') : '–';
+    var sh = ''; for (var i = 0; i < shotsLeft; i++) sh += '<i class="pip ring on"></i>'; document.getElementById('cn-shots').innerHTML = sh || '–';
+    var s = (progress.stars[lv] || 0); document.getElementById('cn-stars').textContent = s ? new Array(s + 1).join('★') : '–';
     document.getElementById('cn-wind').textContent = L.wind === 0 ? '–' : (L.wind > 0 ? '→ ' : '← ') + Math.abs(L.wind);
   }
   function showOverlay(a, b, c) { overlay.hidden = false; ovT.textContent = a; ovS.textContent = b; ovB.hidden = !c; ovB.textContent = c || ''; }
 
-  function burst(x, y, c, n, sp) { for (var i = 0; i < n; i++) { var a = rnd(0, 6.283), v = rnd(40, sp || 220); parts.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 80, life: rnd(0.3, 0.8), max: 0.8, c: c, s: rnd(2, 6) }); } }
+  function burst(x, y, c, n, sp) { for (var i = 0; i < n && parts.length < 420; i++) { var a = rnd(0, 6.283), v = rnd(40, sp || 220); parts.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 80, life: rnd(0.3, 0.8), max: 0.8, c: c, s: rnd(2, 6), a: rnd(0, 6.283), va: rnd(-10, 10) }); } }
+  function chunks(x, y, c, n) { for (var i = 0; i < n && parts.length < 420; i++) parts.push({ x: x + rnd(-14, 14), y: y + rnd(-14, 14), vx: rnd(-90, 220), vy: rnd(-300, -60), life: rnd(0.8, 1.5), max: 1, c: c, s: rnd(7, 13), a: rnd(0, 6.283), va: rnd(-9, 9) }); }
+  function dust(x, y) { for (var i = 0; i < 5 && parts.length < 420; i++) parts.push({ smoke: true, x: x + rnd(-16, 16), y: y + rnd(-10, 14), vx: rnd(-30, 30), vy: rnd(-40, -10), life: rnd(0.5, 1), max: 1, s: rnd(10, 20) }); }
   function pop(x, y, txt, c) { pops.push({ x: x, y: y, txt: txt, c: c, life: 0.9 }); }
 
   /* ── hasar ── */
@@ -103,12 +122,14 @@
     o.hp -= d; o.flash = 0.1;
     if (o.hp > 0) { SFX.crack(); burst(o.x, o.y, '#d9c7a0', 6); return; }
     o.dead = true;
-    if (o.type === 'ghost') { SFX.ghost(); burst(o.x, o.y, '#e9d5ff', 22, 260); pop(o.x, o.y - 20, '👻 ✨', '#e9d5ff'); }
+    if (o.type === 'ghost') { SFX.ghost(); burst(o.x, o.y, '#e9d5ff', 30, 300); pops.push({ ring: true, x: o.x, y: o.y, life: 0.3 }); pop(o.x, o.y - 20, '★', '#e9d5ff'); shake = Math.max(shake, 0.2);
+      if (!objs.some(function (p) { return p.type === 'ghost' && !p.dead; })) slowmo = 0.9; }
     else if (o.type === 'tnt') { explode(o); }
-    else { SFX.crack(); burst(o.x, o.y, o.type === 'stone' ? '#9a9ab8' : '#c48d55', 10); }
+    else if (o.type === 'glass') { beep(1500, 0.18, 'triangle', 0.05, 0.4); burst(o.x, o.y, '#cdefff', 26, 320); chunks(o.x, o.y, '#9fdcff', 5); }
+    else { SFX.crack(); var bc = o.type === 'stone' ? '#9a9ab8' : '#c48d55'; burst(o.x, o.y, bc, 10); chunks(o.x, o.y, bc, 5); dust(o.x, o.y); shake = Math.max(shake, 0.12); }
   }
   function explode(o) {
-    SFX.boom(); shake = 0.5; burst(o.x, o.y, '#ffb347', 40, 380);
+    SFX.boom(); shake = 0.6; burst(o.x, o.y, '#ffb347', 40, 380); burst(o.x, o.y, '#ff6f7d', 20, 300); dust(o.x, o.y); dust(o.x, o.y);
     pops.push({ ring: true, x: o.x, y: o.y, life: 0.4 });
     objs.forEach(function (p) { if (!p.dead && p !== o && Math.hypot(p.x - o.x, p.y - o.y) < 110) setTimeout(function () { damage(p, 2); settle(); }, 90); });
   }
@@ -128,51 +149,87 @@
       if (lv > progress.done) progress.done = lv;
       save('ist_cannon', progress); SFX.win(); st = 'won'; paintHud();
       var all = lv >= MAXLV;
-      showOverlay(T().win + new Array(stars + 1).join('⭐'), all ? T().allDone : T().level + ' ' + lv, all ? T().replay : T().next);
+      showOverlay(T().win + new Array(stars + 1).join('★'), all ? T().allDone : T().level + ' ' + lv, all ? T().replay : T().next);
       nextBtn.disabled = lv >= MAXLV; return true;
     }
-    if (shotsLeft <= 0 && !proj) { st = 'lost'; showOverlay(T().lose, T().level + ' ' + lv, T().retry); return true; }
+    if (shotsLeft <= 0 && !projs.length) { st = 'lost'; showOverlay(T().lose, T().level + ' ' + lv, T().retry); return true; }
     return false;
   }
 
   /* ── güncelleme ── */
+  function fireworks(q) {
+    q.dead = true; SFX.boom(); shake = 0.6; pops.push({ ring: true, x: q.x, y: q.y, life: 0.4 });
+    ['#ff6f9d', '#ffd54a', '#8fd8ff'].forEach(function (c) { burst(q.x, q.y, c, 26, 420); });
+    objs.slice().forEach(function (p) { var d = Math.hypot(p.x - q.x, p.y - q.y); if (!p.dead && d < 92) damage(p, d < 55 ? 3 : 1); });
+    settle();
+  }
+  function stepProj(q, dt) {
+    q.vy += 700 * dt; q.vx += L.wind * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.t += dt;
+    q.trail.push([q.x, q.y]); if (q.trail.length > 18) q.trail.shift();
+    var spd = Math.hypot(q.vx, q.vy), rad = q.kind === 'durian' ? 20 : q.kind === 'seed' ? 7 : 11;
+    for (var i = 0; i < objs.length; i++) {
+      var o = objs[i];
+      if (o.dead) continue;
+      var half = CELL / 2 - 2;
+      var nx = clamp(q.x, o.x - half, o.x + half), ny = clamp(q.y, o.y - half, o.y + half);
+      if (Math.hypot(q.x - nx, q.y - ny) >= rad) continue;
+      if (q.kind === 'fire') { fireworks(q); return; }
+      var d = q.kind === 'durian' ? 3 : spd > 520 ? 2 : 1; SFX.hit();
+      var wasHp = o.hp, glass = o.type === 'glass'; damage(o, d); settle();
+      if (o.dead && wasHp <= d) { var keep = q.kind === 'durian' ? 0.9 : glass ? 0.92 : 0.75; q.vx *= keep; q.vy *= keep; }
+      else { q.vx *= -0.25; q.vy = -Math.abs(q.vy) * 0.2; }
+      if (!glass) q.hits++;
+      if (q.hits >= (q.kind === 'durian' ? 7 : q.kind === 'seed' ? 2 : 3)) q.dead = true;
+      break;
+    }
+    if (q.y > GROUND - 8) {
+      if (q.kind === 'fire') { fireworks(q); return; }
+      if (q.kind === 'durian' && !q.bounces) { shake = 0.4; dust(q.x, GROUND - 6); SFX.boom(); }
+      q.y = GROUND - 8; q.vy *= -0.3; q.vx *= 0.6; q.bounces = (q.bounces || 0) + 1;
+    }
+    if (q.x > W + 60 || q.x < -60 || q.t > 6 || (q.bounces > 2 && Math.abs(q.vx) < 25)) q.dead = true;
+  }
+  function split() {
+    var q = null; projs.forEach(function (p) { if (p.kind === 'nar' && !p.dead) q = p; });
+    if (!q) return false;
+    q.dead = true; SFX.boom(); burst(q.x, q.y, '#ff4d6d', 24, 260);
+    for (var i = -2; i <= 2; i++) projs.push({ kind: 'seed', x: q.x, y: q.y, vx: q.vx * (1 - Math.abs(i) * 0.06) + i * 25, vy: q.vy + i * 105, t: 0, hits: 0, trail: [] });
+    return true;
+  }
   function update(dt) {
+    if (slowmo > 0) { slowmo -= dt; dt *= 0.35; }
     tm += dt; wavesT += dt;
     if (shake > 0) shake -= dt;
     objs.forEach(function (o) {
       if (o.flash > 0) o.flash -= dt;
       var ty = GROUND - o.gy * CELL - CELL / 2;
-      if (o.y < ty) { o.vy += 900 * dt; o.y = Math.min(ty, o.y + o.vy * dt); if (o.y >= ty) { if (o.vy > 260 && o.type !== 'ghost') { burst(o.x, ty + 18, '#d9c7a0', 4, 90); } o.vy = 0; } } else { o.y = ty; o.vy = 0; }
+      if (o.y < ty) { o.vy += 900 * dt; o.y = Math.min(ty, o.y + o.vy * dt); if (o.y >= ty) { if (o.vy > 260 && o.type !== 'ghost') { burst(o.x, ty + 18, '#d9c7a0', 4, 90); dust(o.x, ty + 16); } o.vy = 0; } } else { o.y = ty; o.vy = 0; }
     });
-    if (proj) {
-      proj.vy += 700 * dt; proj.vx += L.wind * dt; proj.x += proj.vx * dt; proj.y += proj.vy * dt; proj.t += dt;
-      proj.trail.push([proj.x, proj.y]); if (proj.trail.length > 18) proj.trail.shift();
-      var spd = Math.hypot(proj.vx, proj.vy);
-      for (var i = 0; i < objs.length; i++) {
-        var o = objs[i];
-        if (o.dead) continue;
-        var half = CELL / 2 - 2;
-        var nx = clamp(proj.x, o.x - half, o.x + half), ny = clamp(proj.y, o.y - half, o.y + half);
-        if (Math.hypot(proj.x - nx, proj.y - ny) < 11) {
-          var d = spd > 520 ? 2 : 1; SFX.hit();
-          var wasHp = o.hp; damage(o, d); settle();
-          if (o.dead && wasHp <= d) { proj.vx *= 0.75; proj.vy *= 0.75; }   // yıkarsa devam eder
-          else { proj.vx *= -0.25; proj.vy = -Math.abs(proj.vy) * 0.2; }
-          proj.hits = (proj.hits || 0) + 1;
-          if (proj.hits >= 3) proj.t = 99;
-          break;
-        }
-      }
-      if (proj.y > GROUND - 8) { proj.y = GROUND - 8; proj.vy *= -0.3; proj.vx *= 0.6; proj.bounces = (proj.bounces || 0) + 1; }
-      if (proj.x > W + 60 || proj.x < -60 || proj.t > 6 || (proj.bounces > 2 && Math.abs(proj.vx) < 25)) { proj = null; settleT = 0.9; }
+    if (projs.length) {
+      projs.slice().forEach(function (q) { if (!q.dead) stepProj(q, dt); });
+      projs = projs.filter(function (q) { return !q.dead; });
+      if (!projs.length) settleT = 0.9;
     } else if (settleT > 0) { settleT -= dt; if (settleT <= 0) endCheck(); }
-    parts = parts.filter(function (p) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 500 * dt; p.life -= dt; return p.life > 0; });
+    parts = parts.filter(function (p) { p.x += p.vx * dt; p.y += p.vy * dt; if (!p.smoke) { p.vy += 500 * dt; p.a += p.va * dt; if (p.y > GROUND - 4 && p.vy > 0) { p.y = GROUND - 4; p.vy *= -0.35; p.vx *= 0.7; p.va *= 0.6; } } p.life -= dt; return p.life > 0; });
     pops = pops.filter(function (p) { if (!p.ring) p.y -= 26 * dt; p.life -= dt; return p.life > 0; });
   }
 
   /* ── çizim ── */
   var skyline = (function () { var r = mulberry(7), a = [], x = 0; while (x < W) { var w = rnd(20, 50), h = rnd(30, 100); a.push([x, w, h, r() < 0.15]); x += w - 2; } return a; })();
-  function blockStyle(o) { return o.type === 'stone' ? ['#7d7d9c', '#a3a3c2'] : ['#b9824a', '#d6a56c']; }
+  function blockStyle(o) { return o.type === 'stone' ? ['#7d7d9c', '#a3a3c2'] : o.type === 'glass' ? ['rgba(143,216,255,.38)', '#cdefff'] : ['#b9824a', '#d6a56c']; }
+  function circle(x, y, r, c) { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill(); }
+  function shadowGhost(y) {
+    g.shadowColor = '#c084fc'; g.shadowBlur = 16; g.fillStyle = '#2a1145'; g.beginPath(); g.arc(0, y - 3, 16, Math.PI, 0); g.lineTo(16, y + 18);
+    for (var i = 0; i < 4; i++) g.quadraticCurveTo(12 - i * 8, y + 9, 8 - i * 8, y + 18);
+    g.closePath(); g.fill(); g.shadowBlur = 0; circle(-6, y - 4, 3.6, '#ffd2a8'); circle(6, y - 4, 3.6, '#ffd2a8');
+  }
+  function drawAmmo(kind) {
+    if (kind === 'simit') { g.lineWidth = 8; g.strokeStyle = '#c87a2c'; g.beginPath(); g.arc(0, 0, 9, 0, 6.283); g.stroke(); g.fillStyle = '#ffe9bd'; for (var i = 0; i < 9; i++) g.fillRect(Math.cos(i * 0.7) * 9 - 1, Math.sin(i * 0.7) * 9 - 1, 2.4, 2.4); }
+    else if (kind === 'nar') { circle(0, 0, 13, '#c5183c'); circle(-4, -4, 4, '#ff7a86'); g.fillStyle = '#8d0f30'; g.fillRect(-4, -18, 3, 7); g.fillRect(1, -18, 3, 7); }
+    else if (kind === 'seed') circle(0, 0, 6, '#ff3d63');
+    else if (kind === 'durian') { g.fillStyle = '#9a9a28'; g.beginPath(); for (var j = 0; j <= 24; j++) { var a = j / 24 * 6.283, r = j % 2 ? 15 : 21; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.fill(); circle(0, 0, 13, '#c9c74a'); }
+    else { g.fillStyle = '#e0415a'; g.fillRect(-13, -6, 22, 12); g.fillStyle = '#ffd2a8'; g.beginPath(); g.moveTo(9, -8); g.lineTo(20, 0); g.lineTo(9, 8); g.fill(); g.fillStyle = '#ffd54a'; g.fillRect(-13, -2, 22, 4); circle(-17, rnd(-3, 3), rnd(3, 6), '#ffb347'); }
+  }
 
   function draw() {
     var bg = g.createLinearGradient(0, 0, 0, GROUND);
@@ -195,8 +252,8 @@
       var half = CELL / 2 - 1;
       g.save(); g.translate(o.x, o.y);
       if (o.flash > 0) g.globalAlpha = 0.6;
-      if (o.type === 'ghost') { g.shadowColor = '#c084fc'; g.shadowBlur = 14; g.font = '38px serif'; g.fillText('👻', 0, 2 + Math.sin(tm * 3 + o.col) * 2); }
-      else if (o.type === 'tnt') { g.fillStyle = '#c0392b'; g.fillRect(-half, -half, half * 2, half * 2); g.strokeStyle = '#7b241c'; g.lineWidth = 2; g.strokeRect(-half, -half, half * 2, half * 2); g.font = '26px serif'; g.fillText('🧨', 0, 2); }
+      if (o.type === 'ghost') { shadowGhost(Math.sin(tm * 3 + o.col) * 2); }
+      else if (o.type === 'tnt') { g.fillStyle = '#c0392b'; g.fillRect(-half, -half, half * 2, half * 2); g.strokeStyle = '#7b241c'; g.lineWidth = 2; g.strokeRect(-half, -half, half * 2, half * 2); g.fillStyle = '#ffe9bd'; g.font = '800 13px Manrope, sans-serif'; g.fillText('TNT', 0, 1); }
       else { var c = blockStyle(o); g.fillStyle = c[0]; g.fillRect(-half, -half, half * 2, half * 2); g.strokeStyle = c[1]; g.lineWidth = 3; g.strokeRect(-half + 2, -half + 2, half * 2 - 4, half * 2 - 4);
         g.beginPath(); g.moveTo(-half + 4, -half + 4); g.lineTo(half - 4, half - 4); g.moveTo(half - 4, -half + 4); g.lineTo(-half + 4, half - 4); g.stroke();
         if (o.type === 'stone' && o.hp === 1) { g.strokeStyle = '#2a2a40'; g.lineWidth = 2; g.beginPath(); g.moveTo(-6, -half); g.lineTo(2, 0); g.lineTo(-4, half); g.stroke(); } }
@@ -221,13 +278,16 @@
       }
       g.globalAlpha = 1;
       g.strokeStyle = 'rgba(255,200,120,.8)'; g.lineWidth = 3; g.beginPath(); g.moveTo(CX, CY); g.lineTo(drag.px, drag.py); g.stroke();
-      g.font = '22px serif'; g.fillText('🥯', drag.px, drag.py);
+      g.save(); g.translate(drag.px, drag.py); drawAmmo(ammoSel); g.restore();
     }
-    if (proj) {
-      g.globalAlpha = 0.4; proj.trail.forEach(function (p, i) { g.fillStyle = '#ffe9b0'; g.beginPath(); g.arc(p[0], p[1], 2 + i / 6, 0, 6.283); g.fill(); }); g.globalAlpha = 1;
-      g.save(); g.translate(proj.x, proj.y); g.rotate(proj.t * 10); g.font = '24px serif'; g.fillText('🥯', 0, 1); g.restore();
-    }
-    parts.forEach(function (p) { g.globalAlpha = Math.max(0, p.life / p.max); g.fillStyle = p.c; g.fillRect(p.x, p.y, p.s, p.s); });
+    projs.forEach(function (q) {
+      g.globalAlpha = 0.4; q.trail.forEach(function (p, i) { g.fillStyle = q.kind === 'fire' ? '#ff8f7d' : '#ffe9b0'; g.beginPath(); g.arc(p[0], p[1], 2 + i / 6, 0, 6.283); g.fill(); }); g.globalAlpha = 1;
+      g.save(); g.translate(q.x, q.y); g.rotate(q.kind === 'fire' ? Math.atan2(q.vy, q.vx) : q.t * 10); drawAmmo(q.kind); g.restore();
+    });
+    parts.forEach(function (p) {
+      if (p.smoke) { g.globalAlpha = Math.max(0, p.life * 0.28); circle(p.x, p.y, p.s * (1.6 - p.life * 0.6), '#d8c4d8'); return; }
+      g.globalAlpha = Math.max(0, Math.min(1, p.life / p.max * 1.4)); g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.7); g.restore();
+    });
     g.globalAlpha = 1; g.font = 'bold 15px sans-serif';
     pops.forEach(function (p) {
       if (p.ring) { var k = 1 - p.life / 0.4; g.strokeStyle = 'rgba(255,190,90,' + (1 - k) + ')'; g.lineWidth = 6; g.beginPath(); g.arc(p.x, p.y, 20 + k * 100, 0, 6.283); g.stroke(); return; }
@@ -236,7 +296,7 @@
     g.globalAlpha = 1;
     g.restore();
 
-    if (L.wind) { g.font = '14px sans-serif'; g.fillStyle = 'rgba(255,255,255,.85)'; g.textAlign = 'left'; g.fillText('🌬️ ' + T().wind + ' ' + (L.wind > 0 ? '→' : '←') + ' ' + Math.abs(L.wind), 16, 24); }
+    if (L.wind) { g.font = '14px sans-serif'; g.fillStyle = 'rgba(255,255,255,.85)'; g.textAlign = 'left'; g.fillText(T().wind + ' ' + (L.wind > 0 ? '→' : '←') + ' ' + Math.abs(L.wind), 16, 24); }
   }
 
   function loop(ts) {
@@ -255,7 +315,9 @@
     aimV = { vx: -dx * 5.4, vy: -dy * 5.4 }; drag = { px: CX + dx, py: CY + dy, len: len };
   }
   cv.addEventListener('pointerdown', function (e) {
-    if (st !== 'play' || proj || shotsLeft <= 0 || settleT > 0) return;
+    if (st !== 'play') return;
+    if (projs.length) { split(); return; }
+    if (shotsLeft <= 0 || settleT > 0) return;
     var p = pos(e); if (p.x > W * 0.6) return;
     calc(p); try { cv.setPointerCapture(e.pointerId); } catch (x) {}
   });
@@ -264,7 +326,8 @@
     if (!drag) return;
     var d = drag, v = aimV; drag = null;
     if (d.len < 18) { aimV = null; return; }
-    proj = { x: CX, y: CY, vx: v.vx, vy: v.vy, t: 0, trail: [] };
+    projs = [{ kind: ammoSel, x: CX, y: CY, vx: v.vx, vy: v.vy, t: 0, hits: 0, trail: [] }];
+    if (ammoSel !== 'simit') { stock[ammoSel]--; ammoSel = 'simit'; paintAmmo(); }
     shotsLeft--; shotsUsed++; SFX.fire(); shake = 0.15; burst(CX + 40, CY - 10, '#fff', 10, 200); paintHud();
   }
   cv.addEventListener('pointerup', release);
@@ -276,11 +339,11 @@
     if (st === 'idle') start(Math.min(MAXLV, progress.done + 1));
     else if (st === 'won') start(lv >= MAXLV ? 1 : lv + 1);
     else if (st === 'lost') start(lv);
-    else if (st === 'paused') { st = 'play'; overlay.hidden = true; last = 0; }
+    else if (st === 'paused') { st = 'play'; overlay.hidden = true; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
   });
   prevBtn.addEventListener('click', function () { if (lv > 1) start(lv - 1); });
   nextBtn.addEventListener('click', function () { if (lv <= progress.done && lv < MAXLV) start(lv + 1); });
-  function pause() { if (st === 'play') { st = 'paused'; showOverlay(T().pause, '', T().go); } }
+  function pause() { cancelAnimationFrame(raf); if (st === 'play') { st = 'paused'; drag = null; aimV = null; showOverlay(T().pause, '', T().go); } }
 
   function labels() {
     var t = T();
@@ -288,8 +351,8 @@
     document.getElementById('cn-lbl-shots').textContent = t.shots;
     document.getElementById('cn-lbl-stars').textContent = t.stars;
     document.getElementById('cn-lbl-wind').textContent = t.wind;
-    prevBtn.textContent = t.prev; nextBtn.textContent = t.nxt;
-    if (st === 'idle') showOverlay(t.title, t.sub, t.start);
+    prevBtn.textContent = t.prev.replace('◀ ', '‹ '); nextBtn.textContent = t.nxt.replace(' ▶', ' ›'); paintAmmo();
+    if (st === 'idle') showOverlay(t.title, t.sub, t.start); else if (st === 'paused') showOverlay(t.pause, '', t.go);
   }
   document.addEventListener('langchange', labels);
   document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); });
